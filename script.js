@@ -90,98 +90,206 @@ const blogData = [
     }
 ];
 
+// Category colors mapping
+const categoryColors = {
+    'Culture': 'purple',
+    'Adventure': 'orange',
+    'Food': 'green',
+    'Travel': 'blue',
+    'Lifestyle': 'pink'
+};
+
+// Function to get category badge color
+function getCategoryBadgeClass(category) {
+    const colorMap = {
+        'Culture': 'bg-purple-100 text-purple-700',
+        'Adventure': 'bg-orange-100 text-orange-700',
+        'Food': 'bg-green-100 text-green-700',
+        'Travel': 'bg-blue-100 text-blue-700',
+        'Lifestyle': 'bg-pink-100 text-pink-700'
+    };
+    return colorMap[category] || 'bg-gray-100 text-gray-700';
+}
+
+// Generate URL slug from title
+function generateSlug(title) {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+}
+
 // Function to render featured blog posts
 function renderFeaturedPosts() {
     const featuredContainer = document.getElementById('featuredContainer');
+    if (!featuredContainer) return;
+
     const featuredPosts = blogData.filter(blog => blog.featured);
-    
+
     featuredPosts.forEach(blog => {
-        const featuredCard = document.createElement('div');
-        featuredCard.className = 'featured-card';
-        
-        featuredCard.innerHTML = `
-            <img src="${blog.image}" alt="${blog.title}" class="featured-image">
-            <div class="featured-content">
-                <h3 class="featured-title">${blog.title}</h3>
-                <div class="featured-meta">
-                    <span><i class="far fa-calendar"></i> ${blog.date}</span>
-                    <span><i class="far fa-user"></i> ${blog.author}</span>
-                    <span><i class="far fa-clock"></i> ${blog.readTime}</span>
+        const slug = generateSlug(blog.title);
+        const card = document.createElement('div');
+        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-purple-50';
+
+        card.innerHTML = `
+            <div class="relative overflow-hidden">
+                <img src="${blog.image}" alt="${blog.title}" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="absolute top-4 left-4">
+                    <span class="px-4 py-1.5 rounded-full text-sm font-semibold ${getCategoryBadgeClass(blog.category)} backdrop-blur-sm">
+                        ${blog.category}
+                    </span>
                 </div>
-                <p class="featured-excerpt">${blog.excerpt}</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors line-clamp-2">
+                    <a href="blog.html#${slug}">${blog.title}</a>
+                </h3>
+                <p class="text-gray-600 mb-4 line-clamp-3 leading-relaxed">${blog.excerpt}</p>
+                <div class="flex items-center text-sm text-gray-500 mb-4">
+                    <span class="flex items-center mr-4">
+                        <i class="far fa-user mr-2 text-purple-500"></i>
+                        ${blog.author}
+                    </span>
+                    <span class="flex items-center">
+                        <i class="far fa-clock mr-2 text-purple-500"></i>
+                        ${blog.readTime}
+                    </span>
+                </div>
+                <div class="pt-4 border-t border-purple-50">
+                    <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-purple-500/50 transition-all">
+                        Read Full Story
+                        <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
             </div>
         `;
-        
-        featuredContainer.appendChild(featuredCard);
+
+        featuredContainer.appendChild(card);
     });
 }
 
-// Function to render regular blog posts
-function renderBlogPosts() {
-    const blogContainer = document.getElementById('blogContainer');
-    const regularPosts = blogData.filter(blog => !blog.featured);
-    
-    regularPosts.forEach(blog => {
-        const blogCard = document.createElement('div');
-        blogCard.className = 'blog-card';
-        
-        blogCard.innerHTML = `
-            <img src="${blog.image}" alt="${blog.title}" class="blog-image">
-            <div class="blog-content">
-                <h3 class="blog-title">${blog.title}</h3>
-                <div class="blog-meta">
-                    <span><i class="far fa-calendar"></i> ${blog.date}</span>
-                    <span><i class="far fa-user"></i> ${blog.author}</span>
-                    <span><i class="far fa-clock"></i> ${blog.readTime}</span>
-                </div>
-                <p class="blog-excerpt">${blog.excerpt}</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        `;
-        
-        blogContainer.appendChild(blogCard);
+// Mobile menu toggle
+function setupMobileMenu() {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+    }
+}
+
+// Contact form submission
+function setupContactForm() {
+    const contactForm = document.getElementById('contactForm');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Show success message
+            alert('Thank you for your message! We will get back to you soon.');
+
+            // Reset form
+            contactForm.reset();
+
+            // In a real application, you would send this data to a server
+            console.log('Form submitted:', formData);
+        });
+    }
+}
+
+// Smooth scroll for navigation links
+function setupSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && href.length > 1) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const navHeight = 64; // Height of fixed nav
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
     });
 }
 
-// Update the setupMobileNavigation function
-function setupMobileNavigation() {
-    const hamburger = document.querySelector('.hamburger');
-    const mobileNav = document.createElement('div');
-    mobileNav.className = 'mobile-nav';
-    
-    // Create mobile navigation content without auth buttons
-    mobileNav.innerHTML = `
-        <ul class="mobile-nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Categories</a></li>
-            <li><a href="#">Trending</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-    `;
-    
-    document.body.appendChild(mobileNav);
-    
-    const overlay = document.createElement('div');
-    overlay.className = 'overlay';
-    document.body.appendChild(overlay);
-    
-    hamburger.addEventListener('click', function() {
-        hamburger.classList.toggle('active');
-        mobileNav.classList.toggle('active');
-        overlay.classList.toggle('active');
-    });
-    
-    overlay.addEventListener('click', function() {
-        hamburger.classList.remove('active');
-        mobileNav.classList.remove('active');
-        overlay.classList.remove('active');
+// Add scroll effect to navbar
+function setupNavbarScroll() {
+    const nav = document.querySelector('nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+            nav.classList.add('shadow-lg');
+        } else {
+            nav.classList.remove('shadow-lg');
+        }
+
+        lastScroll = currentScroll;
     });
 }
+
+// Add CSS for blob animation
+function addBlobAnimation() {
+    if (!document.getElementById('blob-animation-styles')) {
+        const style = document.createElement('style');
+        style.id = 'blob-animation-styles';
+        style.textContent = `
+            @keyframes blob {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                25% { transform: translate(20px, -50px) scale(1.1); }
+                50% { transform: translate(-20px, 20px) scale(0.9); }
+                75% { transform: translate(50px, 50px) scale(1.05); }
+            }
+            .animate-blob {
+                animation: blob 7s infinite;
+            }
+            .animation-delay-2000 {
+                animation-delay: 2s;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     renderFeaturedPosts();
-    renderBlogPosts();
-    setupMobileNavigation();
+    setupMobileMenu();
+    setupContactForm();
+    setupSmoothScroll();
+    setupNavbarScroll();
+    addBlobAnimation();
 });
