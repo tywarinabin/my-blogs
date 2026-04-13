@@ -198,6 +198,7 @@ function setupMobileMenu() {
 // Contact form submission
 function setupContactForm() {
     const contactForm = document.getElementById('contactForm');
+    const notification = document.getElementById('successNotification');
 
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
@@ -210,8 +211,15 @@ function setupContactForm() {
                 message: document.getElementById('message').value
             };
 
-            // Show success message
-            alert('Thank you for your message! We will get back to you soon.');
+            // Show custom success notification
+            if (notification) {
+                notification.classList.remove('hidden');
+
+                // Auto-hide after 4 seconds
+                setTimeout(() => {
+                    notification.classList.add('hidden');
+                }, 4000);
+            }
 
             // Reset form
             contactForm.reset();
@@ -261,7 +269,7 @@ function setupNavbarScroll() {
     });
 }
 
-// Add CSS for blob animation
+// Add CSS for animations
 function addBlobAnimation() {
     if (!document.getElementById('blob-animation-styles')) {
         const style = document.createElement('style');
@@ -278,6 +286,19 @@ function addBlobAnimation() {
             }
             .animation-delay-2000 {
                 animation-delay: 2s;
+            }
+            @keyframes slideIn {
+                0% {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            .animate-slideIn {
+                animation: slideIn 0.5s ease-out;
             }
         `;
         document.head.appendChild(style);

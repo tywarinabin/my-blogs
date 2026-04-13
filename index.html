@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bloggy Nepal - Discover Stories from Nepal</title>
+  <title>Inside Nabin - Personal Blog</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -272,6 +272,23 @@
       </div>
     </div>
   </footer>
+
+  <!-- Custom Success Notification -->
+  <div id="successNotification" class="hidden fixed top-24 right-4 z-50 animate-slideIn">
+    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-4 rounded-2xl shadow-2xl max-w-sm">
+      <div class="flex items-center space-x-3">
+        <div class="flex-shrink-0">
+          <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+            <i class="fas fa-check text-xl"></i>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg">Congratulations!</h4>
+          <p class="text-sm text-purple-100">Thanks for reaching out! We'll get back to you soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
