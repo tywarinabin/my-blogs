@@ -123,6 +123,18 @@ function generateSlug(title) {
         .replace(/(^-|-$)/g, '');
 }
 
+// Get category icon
+function getCategoryIcon(category) {
+    const icons = {
+        'Culture': 'fa-om',
+        'Adventure': 'fa-hiking',
+        'Food': 'fa-utensils',
+        'Travel': 'fa-plane-departure',
+        'Lifestyle': 'fa-heart'
+    };
+    return icons[category] || 'fa-bookmark';
+}
+
 // Get slug from URL hash
 function getSlugFromURL() {
     // Try hash first (for GitHub Pages)
@@ -158,6 +170,7 @@ function renderBlogPost() {
 
     // Hide loading, show content
     document.getElementById('loadingState').classList.add('hidden');
+    document.getElementById('breadcrumbs').classList.remove('hidden');
     document.getElementById('blogHeader').classList.remove('hidden');
     document.getElementById('blogImageContainer').classList.remove('hidden');
     document.getElementById('blogContent').classList.remove('hidden');
@@ -167,13 +180,23 @@ function renderBlogPost() {
     // Set page title
     document.title = `${blog.title} - Inside Nabin`;
 
+    // Render breadcrumbs
+    const breadcrumbCategory = document.getElementById('breadcrumbCategory');
+    breadcrumbCategory.innerHTML = `
+        <a href="category.html?category=${blog.category}" class="text-gray-500 hover:text-purple-600 transition-colors">
+            ${blog.category}
+        </a>
+    `;
+    document.getElementById('breadcrumbTitle').textContent = blog.title;
+
     // Render category badge
     const config = categoryConfig[blog.category];
     const categoryBadge = document.getElementById('categoryBadge');
     categoryBadge.innerHTML = `
-        <span class="inline-block px-4 py-2 rounded-full text-sm font-semibold ${config.bgClass} ${config.textClass}">
+        <a href="category.html?category=${blog.category}" class="inline-flex items-center px-5 py-2.5 rounded-full text-sm font-bold ${config.bgClass} ${config.textClass} hover:shadow-lg transition-all">
+            <i class="fas ${getCategoryIcon(blog.category)} mr-2"></i>
             ${blog.category}
-        </span>
+        </a>
     `;
 
     // Render header
@@ -217,25 +240,40 @@ function renderRelatedPosts(currentBlog) {
         const slug = generateSlug(blog.title);
         const config = categoryConfig[blog.category];
         const card = document.createElement('div');
-        card.className = 'group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-purple-50';
+        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100';
 
         card.innerHTML = `
-            <div class="relative overflow-hidden">
-                <img src="${blog.image}" alt="${blog.title}" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="relative overflow-hidden h-56">
+                <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
                 <div class="absolute top-4 left-4">
-                    <span class="px-3 py-1.5 rounded-full text-xs font-semibold ${config.bgClass} ${config.textClass} backdrop-blur-sm">
+                    <span class="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold ${config.bgClass} ${config.textClass} backdrop-blur-md shadow-lg">
+                        <i class="fas ${getCategoryIcon(blog.category)} mr-2"></i>
                         ${blog.category}
                     </span>
                 </div>
             </div>
             <div class="p-6">
-                <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors line-clamp-2">
-                    <a href="blog.html#${slug}">${blog.title}</a>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors line-clamp-2">
+                    ${blog.title}
                 </h3>
-                <p class="text-gray-600 text-sm mb-4 line-clamp-2">${blog.excerpt}</p>
-                <a href="blog.html#${slug}" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-700 transition-colors text-sm">
-                    Read More
-                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                <p class="text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed">${blog.excerpt}</p>
+
+                <!-- Meta Info -->
+                <div class="flex items-center text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">
+                    <div class="flex items-center mr-4">
+                        <i class="far fa-user text-purple-500 mr-1.5"></i>
+                        <span>${blog.author}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="far fa-clock text-purple-500 mr-1.5"></i>
+                        <span>${blog.readTime}</span>
+                    </div>
+                </div>
+
+                <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all">
+                    Continue Reading
+                    <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform"></i>
                 </a>
             </div>
         `;

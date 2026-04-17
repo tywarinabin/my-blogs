@@ -111,6 +111,18 @@ function getCategoryBadgeClass(category) {
     return colorMap[category] || 'bg-gray-100 text-gray-700';
 }
 
+// Get category icon
+function getCategoryIcon(category) {
+    const icons = {
+        'Culture': 'fa-om',
+        'Adventure': 'fa-hiking',
+        'Food': 'fa-utensils',
+        'Travel': 'fa-plane-departure',
+        'Lifestyle': 'fa-heart'
+    };
+    return icons[category] || 'fa-bookmark';
+}
+
 // Generate URL slug from title
 function generateSlug(title) {
     return title
@@ -129,39 +141,58 @@ function renderFeaturedPosts() {
     featuredPosts.forEach(blog => {
         const slug = generateSlug(blog.title);
         const card = document.createElement('div');
-        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-purple-50';
+        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border border-gray-100';
 
         card.innerHTML = `
-            <div class="relative overflow-hidden">
-                <img src="${blog.image}" alt="${blog.title}" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative overflow-hidden h-72">
+                <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
                 <div class="absolute top-4 left-4">
-                    <span class="px-4 py-1.5 rounded-full text-sm font-semibold ${getCategoryBadgeClass(blog.category)} backdrop-blur-sm">
+                    <span class="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold ${getCategoryBadgeClass(blog.category)} backdrop-blur-md shadow-lg">
+                        <i class="fas ${getCategoryIcon(blog.category)} mr-2"></i>
                         ${blog.category}
                     </span>
                 </div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h3 class="text-2xl font-bold text-white mb-2 line-clamp-2 drop-shadow-lg">
+                        ${blog.title}
+                    </h3>
+                </div>
             </div>
             <div class="p-6">
-                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors line-clamp-2">
-                    <a href="blog.html#${slug}">${blog.title}</a>
-                </h3>
-                <p class="text-gray-600 mb-4 line-clamp-3 leading-relaxed">${blog.excerpt}</p>
-                <div class="flex items-center text-sm text-gray-500 mb-4">
-                    <span class="flex items-center mr-4">
-                        <i class="far fa-user mr-2 text-purple-500"></i>
-                        ${blog.author}
-                    </span>
-                    <span class="flex items-center">
-                        <i class="far fa-clock mr-2 text-purple-500"></i>
-                        ${blog.readTime}
-                    </span>
+                <p class="text-gray-600 mb-5 line-clamp-3 leading-relaxed">${blog.excerpt}</p>
+
+                <!-- Meta Info -->
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-4 mb-5">
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center text-gray-700">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 shadow-sm">
+                                <i class="far fa-user text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium">Author</p>
+                                <p class="font-bold">${blog.author}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 shadow-sm">
+                                <i class="far fa-clock text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium">Duration</p>
+                                <p class="font-bold">${blog.readTime}</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="pt-4 border-t border-purple-50">
-                    <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-purple-500/50 transition-all">
-                        Read Full Story
-                        <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform"></i>
-                    </a>
-                </div>
+
+                <a href="blog.html#${slug}" class="group/btn relative inline-flex items-center justify-center w-full px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 text-white font-bold rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/50">
+                    <span class="relative z-10 flex items-center">
+                        Read Full Article
+                        <i class="fas fa-arrow-right ml-3 group-hover/btn:translate-x-2 transition-transform duration-300"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></div>
+                </a>
             </div>
         `;
 

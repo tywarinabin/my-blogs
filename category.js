@@ -98,6 +98,18 @@ function generateSlug(title) {
         .replace(/(^-|-$)/g, '');
 }
 
+// Get category icon
+function getCategoryIcon(category) {
+    const icons = {
+        'Culture': 'fa-om',
+        'Adventure': 'fa-hiking',
+        'Food': 'fa-utensils',
+        'Travel': 'fa-plane-departure',
+        'Lifestyle': 'fa-heart'
+    };
+    return icons[category] || 'fa-bookmark';
+}
+
 // Category configurations
 const categoryConfig = {
     'Culture': {
@@ -162,26 +174,26 @@ function renderCategoryHeader(category) {
         // Show all categories
         headerContainer.innerHTML = `
             <div class="max-w-7xl mx-auto text-center">
-                <div class="inline-block mb-6 px-4 py-2 bg-purple-100 rounded-full">
-                    <span class="text-purple-600 font-semibold text-sm">📚 All Categories</span>
+                <div class="inline-block mb-3 px-3 py-1.5 bg-purple-100 rounded-full">
+                    <span class="text-purple-600 font-semibold text-xs">📚 All Categories</span>
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">All Stories</h1>
-                <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-indigo-600 mx-auto rounded-full mb-6"></div>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Browse the complete collection of articles and discover new perspectives</p>
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">All Stories</h1>
+                <div class="w-16 h-1 bg-gradient-to-r from-purple-600 to-indigo-600 mx-auto rounded-full mb-3"></div>
+                <p class="text-sm text-gray-600 max-w-2xl mx-auto">Browse the complete collection of articles</p>
             </div>
         `;
         document.title = `All Stories - Inside Nabin`;
     } else {
         headerContainer.innerHTML = `
             <div class="max-w-7xl mx-auto text-center">
-                <div class="inline-block mb-6">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br ${config.gradient} rounded-3xl shadow-xl shadow-${config.shadow}">
-                        <i class="fas ${config.icon} text-4xl text-white"></i>
+                <div class="inline-block mb-3">
+                    <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br ${config.gradient} rounded-2xl shadow-lg shadow-${config.shadow}">
+                        <i class="fas ${config.icon} text-2xl text-white"></i>
                     </div>
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">${category}</h1>
-                <div class="w-20 h-1 bg-gradient-to-r ${config.gradient} mx-auto rounded-full mb-6"></div>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">${config.description}</p>
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">${category}</h1>
+                <div class="w-16 h-1 bg-gradient-to-r ${config.gradient} mx-auto rounded-full mb-3"></div>
+                <p class="text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">${config.description}</p>
             </div>
         `;
         document.title = `${category} - Inside Nabin`;
@@ -211,53 +223,55 @@ function renderBlogPosts(category) {
     blogContainer.classList.remove('hidden');
     emptyState.classList.add('hidden');
 
-    // Add article count badge before the grid
-    const countBadge = document.createElement('div');
-    countBadge.className = 'text-center mb-8';
-    countBadge.innerHTML = `
-        <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-100 to-indigo-100 rounded-full border-2 border-purple-200">
-            <i class="fas fa-newspaper text-purple-600 mr-2"></i>
-            <span class="font-semibold text-gray-900">${posts.length} ${posts.length === 1 ? 'Article' : 'Articles'}</span>
-        </div>
-    `;
-    blogContainer.parentElement.insertBefore(countBadge, blogContainer);
+    // Update result count in header
+    const resultCount = document.getElementById('resultCount');
+    if (resultCount) {
+        resultCount.innerHTML = `
+            <span class="inline-flex items-center px-3 py-1 bg-purple-100 rounded-full">
+                <span class="font-bold text-purple-900 text-xs">${posts.length}</span>
+                <span class="text-purple-600 ml-1 text-xs">${posts.length === 1 ? 'post' : 'posts'}</span>
+            </span>
+        `;
+    }
 
     posts.forEach(blog => {
         const slug = generateSlug(blog.title);
         const card = document.createElement('div');
-        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-purple-50';
+        card.className = 'group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100';
 
         card.innerHTML = `
-            <div class="relative overflow-hidden">
-                <img src="${blog.image}" alt="${blog.title}" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div class="absolute top-4 left-4">
-                    <span class="px-4 py-1.5 rounded-full text-sm font-semibold ${getCategoryBadgeClass(blog.category)} backdrop-blur-sm">
+            <div class="relative overflow-hidden h-48">
+                <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute top-2 left-2">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${getCategoryBadgeClass(blog.category)} backdrop-blur-sm">
+                        <i class="fas ${getCategoryIcon(blog.category)} mr-1 text-xs"></i>
                         ${blog.category}
                     </span>
                 </div>
             </div>
-            <div class="p-6">
-                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors line-clamp-2">
-                    <a href="blog.html#${slug}">${blog.title}</a>
+            <div class="p-4">
+                <h3 class="text-sm font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors line-clamp-2 leading-snug">
+                    ${blog.title}
                 </h3>
-                <p class="text-gray-600 mb-4 line-clamp-3 leading-relaxed">${blog.excerpt}</p>
-                <div class="flex items-center text-sm text-gray-500 mb-4">
-                    <span class="flex items-center mr-4">
-                        <i class="far fa-user mr-2 text-purple-500"></i>
-                        ${blog.author}
-                    </span>
-                    <span class="flex items-center">
-                        <i class="far fa-clock mr-2 text-purple-500"></i>
-                        ${blog.readTime}
-                    </span>
+                <p class="text-xs text-gray-600 mb-3 line-clamp-2 leading-relaxed">${blog.excerpt}</p>
+
+                <!-- Meta Info -->
+                <div class="flex items-center justify-between text-xs text-gray-500 mb-3 pb-3 border-b border-gray-100">
+                    <div class="flex items-center">
+                        <i class="far fa-user text-purple-500 mr-1"></i>
+                        <span class="truncate">${blog.author.split(' ')[0]}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="far fa-clock text-purple-500 mr-1"></i>
+                        <span>${blog.readTime}</span>
+                    </div>
                 </div>
-                <div class="pt-4 border-t border-purple-50">
-                    <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-purple-500/50 transition-all">
-                        Read Full Story
-                        <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform"></i>
-                    </a>
-                </div>
+
+                <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold rounded-lg hover:shadow-lg hover:shadow-purple-500/40 transition-all">
+                    Read More
+                    <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform text-xs"></i>
+                </a>
             </div>
         `;
 
@@ -302,21 +316,21 @@ function highlightActivePill(activeCategory) {
 
         if ((isAllStories && !activeCategory) || pillCategory === activeCategory) {
             // Active state
-            pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white border-transparent shadow-lg shadow-purple-500/30';
+            pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-gradient-to-r from-purple-600 to-indigo-600 text-white border-transparent shadow-md';
         } else {
             // Inactive state - restore category-specific colors
             if (pillCategory === 'Culture') {
-                pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-white text-purple-600 border-purple-200 hover:border-purple-400 hover:shadow-md';
+                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-purple-600 border-purple-200 hover:border-purple-400 hover:shadow-md';
             } else if (pillCategory === 'Adventure') {
-                pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-white text-orange-600 border-orange-200 hover:border-orange-400 hover:shadow-md';
+                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-orange-600 border-orange-200 hover:border-orange-400 hover:shadow-md';
             } else if (pillCategory === 'Food') {
-                pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-white text-green-600 border-green-200 hover:border-green-400 hover:shadow-md';
+                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-green-600 border-green-200 hover:border-green-400 hover:shadow-md';
             } else if (pillCategory === 'Travel') {
-                pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-white text-blue-600 border-blue-200 hover:border-blue-400 hover:shadow-md';
+                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-blue-600 border-blue-200 hover:border-blue-400 hover:shadow-md';
             } else if (pillCategory === 'Lifestyle') {
-                pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-white text-pink-600 border-pink-200 hover:border-pink-400 hover:shadow-md';
+                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-pink-600 border-pink-200 hover:border-pink-400 hover:shadow-md';
             } else if (isAllStories) {
-                pill.className = 'px-6 py-2.5 rounded-full font-semibold transition-all border-2 bg-white text-purple-600 border-purple-200 hover:border-purple-400 hover:shadow-md';
+                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-purple-600 border-purple-200 hover:border-purple-400 hover:shadow-md';
             }
         }
     });
