@@ -6,7 +6,6 @@ const blogData = [
         excerpt: "A journey through the lesser-known spiritual sites that hold centuries of history and culture.",
         image: "https://images.unsplash.com/photo-1547996167-8d47df8e304c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 15, 2023",
-        author: "Anita Sharma",
         readTime: "5 min read",
         category: "Culture",
         featured: true
@@ -17,7 +16,6 @@ const blogData = [
         excerpt: "Everything you need to know before embarking on one of the world's most famous treks.",
         image: "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 10, 2023",
-        author: "Rajiv Thapa",
         readTime: "8 min read",
         category: "Adventure",
         featured: true
@@ -28,7 +26,6 @@ const blogData = [
         excerpt: "Learn the secrets behind Nepal's favorite dumplings and their cultural significance.",
         image: "https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 5, 2023",
-        author: "Sita Gurung",
         readTime: "6 min read",
         category: "Food",
         featured: true
@@ -39,7 +36,6 @@ const blogData = [
         excerpt: "What it's like to call one of Nepal's most beautiful cities home.",
         image: "https://images.unsplash.com/photo-1624797492863-45f18bd9376f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "May 28, 2023",
-        author: "Bikash Rai",
         readTime: "7 min read",
         category: "Lifestyle",
         featured: false
@@ -50,7 +46,6 @@ const blogData = [
         excerpt: "A look at the vibrant festivals that define Nepali culture throughout the year.",
         image: "https://images.unsplash.com/photo-1605001011156-cbf0b0f67a51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1474&q=80",
         date: "May 22, 2023",
-        author: "Priya Karki",
         readTime: "4 min read",
         category: "Culture",
         featured: false
@@ -61,7 +56,6 @@ const blogData = [
         excerpt: "Spotting rhinos, tigers and exotic birds in Nepal's premier wildlife destination.",
         image: "https://images.unsplash.com/photo-1598894595350-70d01baccabd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "May 15, 2023",
-        author: "Nabin Chaudhary",
         readTime: "9 min read",
         category: "Adventure",
         featured: false
@@ -72,7 +66,6 @@ const blogData = [
         excerpt: "Exploring the rich flavors and traditions of Kathmandu's indigenous Newari community.",
         image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1071&q=80",
         date: "May 10, 2023",
-        author: "Ramesh Maharjan",
         readTime: "5 min read",
         category: "Food",
         featured: false
@@ -83,7 +76,6 @@ const blogData = [
         excerpt: "Tips for minimizing your environmental impact while exploring Nepal's natural beauty.",
         image: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
         date: "May 5, 2023",
-        author: "Sunita Basnet",
         readTime: "6 min read",
         category: "Travel",
         featured: false
@@ -174,26 +166,26 @@ function renderCategoryHeader(category) {
         // Show all categories
         headerContainer.innerHTML = `
             <div class="max-w-7xl mx-auto text-center">
-                <div class="inline-block mb-3 px-3 py-1.5 bg-purple-100 rounded-full">
-                    <span class="text-purple-600 font-semibold text-xs">📚 All Categories</span>
+                <div class="inline-block mb-2 px-3 py-1.5 bg-purple-100 rounded-full">
+                    <span class="text-purple-700 font-semibold text-[11px] sm:text-xs">All Categories</span>
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">All Stories</h1>
-                <div class="w-16 h-1 bg-gradient-to-r from-purple-600 to-indigo-600 mx-auto rounded-full mb-3"></div>
-                <p class="text-sm text-gray-600 max-w-2xl mx-auto">Browse the complete collection of articles</p>
+                <h1 class="text-2xl sm:text-4xl font-bold text-gray-900 mb-2">All Stories</h1>
+                <div class="w-14 h-1 bg-gradient-to-r from-purple-600 to-indigo-600 mx-auto rounded-full mb-2"></div>
+                <p class="text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto">Browse the complete collection of articles</p>
             </div>
         `;
         document.title = `All Stories - Inside Nabin`;
     } else {
         headerContainer.innerHTML = `
             <div class="max-w-7xl mx-auto text-center">
-                <div class="inline-block mb-3">
-                    <div class="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br ${config.gradient} rounded-2xl shadow-lg shadow-${config.shadow}">
-                        <i class="fas ${config.icon} text-2xl text-white"></i>
+                <div class="inline-block mb-2">
+                    <div class="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br ${config.gradient} rounded-2xl shadow-lg shadow-${config.shadow}">
+                        <i class="fas ${config.icon} text-lg sm:text-2xl text-white"></i>
                     </div>
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">${category}</h1>
-                <div class="w-16 h-1 bg-gradient-to-r ${config.gradient} mx-auto rounded-full mb-3"></div>
-                <p class="text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">${config.description}</p>
+                <h1 class="text-2xl sm:text-4xl font-bold text-gray-900 mb-2">${category}</h1>
+                <div class="w-14 h-1 bg-gradient-to-r ${config.gradient} mx-auto rounded-full mb-2"></div>
+                <p class="text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">${config.description}</p>
             </div>
         `;
         document.title = `${category} - Inside Nabin`;
@@ -210,6 +202,7 @@ function getCategoryBadgeClass(category) {
 function renderBlogPosts(category) {
     const blogContainer = document.getElementById('blogContainer');
     const emptyState = document.getElementById('emptyState');
+    blogContainer.innerHTML = '';
 
     // Filter posts by category
     let posts = category ? blogData.filter(blog => blog.category === category) : blogData;
@@ -227,54 +220,41 @@ function renderBlogPosts(category) {
     const resultCount = document.getElementById('resultCount');
     if (resultCount) {
         resultCount.innerHTML = `
-            <span class="inline-flex items-center px-3 py-1 bg-purple-100 rounded-full">
-                <span class="font-bold text-purple-900 text-xs">${posts.length}</span>
-                <span class="text-purple-600 ml-1 text-xs">${posts.length === 1 ? 'post' : 'posts'}</span>
+            <span class="inline-flex items-center px-2.5 sm:px-3 py-1 bg-purple-50 border border-purple-200 rounded-md">
+                <span class="font-semibold text-purple-900 text-[11px] sm:text-xs">${posts.length} ${posts.length === 1 ? 'post' : 'posts'}</span>
             </span>
         `;
     }
 
-    posts.forEach(blog => {
+    posts.forEach((blog, index) => {
         const slug = generateSlug(blog.title);
         const card = document.createElement('div');
-        card.className = 'group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100';
+        card.className = 'group bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-4.5 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 animate-fade-in-up hover:border-purple-200';
 
         card.innerHTML = `
-            <div class="relative overflow-hidden h-48">
-                <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div class="absolute top-2 left-2">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${getCategoryBadgeClass(blog.category)} backdrop-blur-sm">
-                        <i class="fas ${getCategoryIcon(blog.category)} mr-1 text-xs"></i>
-                        ${blog.category}
-                    </span>
-                </div>
+            <div class="mb-3">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold ${getCategoryBadgeClass(blog.category)}">
+                    ${blog.category}
+                </span>
             </div>
-            <div class="p-4">
-                <h3 class="text-sm font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors line-clamp-2 leading-snug">
+            <h3 class="text-sm sm:text-base font-semibold text-gray-900 mb-2 line-clamp-2 leading-snug">
                     ${blog.title}
-                </h3>
-                <p class="text-xs text-gray-600 mb-3 line-clamp-2 leading-relaxed">${blog.excerpt}</p>
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">${blog.excerpt}</p>
 
-                <!-- Meta Info -->
-                <div class="flex items-center justify-between text-xs text-gray-500 mb-3 pb-3 border-b border-gray-100">
-                    <div class="flex items-center">
-                        <i class="far fa-user text-purple-500 mr-1"></i>
-                        <span class="truncate">${blog.author.split(' ')[0]}</span>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="far fa-clock text-purple-500 mr-1"></i>
-                        <span>${blog.readTime}</span>
-                    </div>
-                </div>
-
-                <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold rounded-lg hover:shadow-lg hover:shadow-purple-500/40 transition-all">
-                    Read More
-                    <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform text-xs"></i>
-                </a>
+            <div class="flex items-center flex-wrap gap-1.5 text-[11px] sm:text-xs text-gray-600 mb-4 pb-3 border-b border-gray-100">
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-gray-50 border border-gray-200">${blog.date}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-gray-50 border border-gray-200">${blog.readTime}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-gray-50 border border-gray-200">${blog.category}</span>
             </div>
+
+            <a href="blog.html#${slug}" class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-purple-50 text-purple-700 border border-purple-200 text-xs sm:text-sm font-semibold rounded-lg hover:bg-purple-100 transition-colors">
+                Read more
+                <i class="fas fa-arrow-right ml-2 text-[10px] sm:text-xs"></i>
+            </a>
         `;
 
+        card.style.animationDelay = `${Math.min(index * 40, 200)}ms`;
         blogContainer.appendChild(card);
     });
 }
@@ -307,37 +287,51 @@ function setupMobileMenu() {
 
 // Highlight active category pill
 function highlightActivePill(activeCategory) {
-    // Remove all active styles first
-    const allPills = document.querySelectorAll('section a[href*="category.html"]');
+    const allPills = document.querySelectorAll('#filterOptions .filter-option');
 
     allPills.forEach(pill => {
-        const pillCategory = pill.href.split('category=')[1];
-        const isAllStories = !pill.href.includes('category=');
+        const pillCategory = pill.dataset.category || '';
+        const isAllStories = pillCategory === '';
+        const isActive = (isAllStories && !activeCategory) || pillCategory === activeCategory;
+        const checkIcon = pill.querySelector('.filter-check i');
+        const checkBox = pill.querySelector('.filter-check');
 
-        if ((isAllStories && !activeCategory) || pillCategory === activeCategory) {
-            // Active state
-            pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-gradient-to-r from-purple-600 to-indigo-600 text-white border-transparent shadow-md';
+        if (isActive) {
+            pill.className = 'filter-option inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-semibold text-xs transition-all duration-200 border bg-purple-50 text-purple-700 border-purple-200 shadow-sm';
+            checkBox.className = 'filter-check w-3.5 h-3.5 rounded-sm border border-purple-500 bg-purple-600 flex items-center justify-center transition-colors duration-200';
+            checkIcon.className = 'fas fa-check text-[9px] text-white';
         } else {
-            // Inactive state - restore category-specific colors
-            if (pillCategory === 'Culture') {
-                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-purple-600 border-purple-200 hover:border-purple-400 hover:shadow-md';
-            } else if (pillCategory === 'Adventure') {
-                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-orange-600 border-orange-200 hover:border-orange-400 hover:shadow-md';
-            } else if (pillCategory === 'Food') {
-                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-green-600 border-green-200 hover:border-green-400 hover:shadow-md';
-            } else if (pillCategory === 'Travel') {
-                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-blue-600 border-blue-200 hover:border-blue-400 hover:shadow-md';
-            } else if (pillCategory === 'Lifestyle') {
-                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-pink-600 border-pink-200 hover:border-pink-400 hover:shadow-md';
-            } else if (isAllStories) {
-                pill.className = 'inline-flex items-center px-4 py-1.5 rounded-lg font-semibold text-xs transition-all border bg-white text-purple-600 border-purple-200 hover:border-purple-400 hover:shadow-md';
-            }
+            pill.className = 'filter-option inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-medium text-xs transition-all duration-200 border bg-white text-gray-700 border-gray-200 hover:border-purple-300';
+            checkBox.className = 'filter-check w-3.5 h-3.5 rounded-sm border border-gray-300 bg-white flex items-center justify-center transition-colors duration-200';
+            checkIcon.className = 'fas fa-check text-[9px] text-transparent';
         }
     });
 }
 
+function addMicroAnimations() {
+    if (document.getElementById('category-micro-animations')) return;
+    const style = document.createElement('style');
+    style.id = 'category-micro-animations';
+    style.textContent = `
+        @keyframes fadeInUpSoft {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUpSoft 320ms ease-out both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up {
+                animation: none;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    addMicroAnimations();
     const category = getURLParameter('category');
     renderCategoryHeader(category);
     renderBlogPosts(category);

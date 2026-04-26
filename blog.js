@@ -6,7 +6,6 @@ const blogData = [
         excerpt: "A journey through the lesser-known spiritual sites that hold centuries of history and culture.",
         image: "https://images.unsplash.com/photo-1547996167-8d47df8e304c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 15, 2023",
-        author: "Nabin Tiwari",
         readTime: "5 min read",
         category: "Culture",
         featured: true,
@@ -35,7 +34,6 @@ const blogData = [
         excerpt: "Everything you need to know before embarking on one of the world's most famous treks.",
         image: "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 10, 2023",
-        author: "Nabin Tiwari",
         readTime: "8 min read",
         category: "Adventure",
         featured: true,
@@ -65,7 +63,6 @@ const blogData = [
         excerpt: "Learn the secrets behind Nepal's favorite dumplings and their cultural significance.",
         image: "https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 5, 2023",
-        author: "Nabin Tiwari",
         readTime: "6 min read",
         category: "Food",
         featured: true,
@@ -201,9 +198,9 @@ function renderBlogPost() {
 
     // Render header
     document.getElementById('blogTitle').textContent = blog.title;
-    document.getElementById('blogAuthor').textContent = blog.author;
     document.getElementById('blogDate').textContent = blog.date;
     document.getElementById('blogReadTime').textContent = blog.readTime;
+    document.getElementById('blogCategoryMeta').textContent = blog.category;
 
     // Render image
     const blogImage = document.getElementById('blogImage');
@@ -215,6 +212,7 @@ function renderBlogPost() {
 
     // Render related posts
     renderRelatedPosts(blog);
+    setupShareMenu(blog);
 }
 
 // Show error state
@@ -226,6 +224,7 @@ function showError() {
 // Render related posts
 function renderRelatedPosts(currentBlog) {
     const relatedContainer = document.getElementById('relatedPostsContainer');
+    relatedContainer.innerHTML = '';
     const relatedPosts = blogData
         .filter(blog => blog.id !== currentBlog.id && blog.category === currentBlog.category)
         .slice(0, 2);
@@ -240,45 +239,88 @@ function renderRelatedPosts(currentBlog) {
         const slug = generateSlug(blog.title);
         const config = categoryConfig[blog.category];
         const card = document.createElement('div');
-        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100';
+        card.className = 'group bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100';
 
         card.innerHTML = `
-            <div class="relative overflow-hidden h-56">
-                <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-                <div class="absolute top-4 left-4">
-                    <span class="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold ${config.bgClass} ${config.textClass} backdrop-blur-md shadow-lg">
-                        <i class="fas ${getCategoryIcon(blog.category)} mr-2"></i>
-                        ${blog.category}
-                    </span>
-                </div>
+            <div class="mb-3">
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold ${config.bgClass} ${config.textClass}">
+                    ${blog.category}
+                </span>
             </div>
-            <div class="p-6">
-                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors line-clamp-2">
+            <h3 class="text-sm sm:text-base font-bold text-gray-900 mb-2 line-clamp-2">
                     ${blog.title}
-                </h3>
-                <p class="text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed">${blog.excerpt}</p>
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-600 mb-3 line-clamp-2 leading-relaxed">${blog.excerpt}</p>
 
-                <!-- Meta Info -->
-                <div class="flex items-center text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">
-                    <div class="flex items-center mr-4">
-                        <i class="far fa-user text-purple-500 mr-1.5"></i>
-                        <span>${blog.author}</span>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="far fa-clock text-purple-500 mr-1.5"></i>
-                        <span>${blog.readTime}</span>
-                    </div>
-                </div>
-
-                <a href="blog.html#${slug}" class="group/btn inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-500/50 transition-all">
-                    Continue Reading
-                    <i class="fas fa-arrow-right ml-2 group-hover/btn:translate-x-1 transition-transform"></i>
-                </a>
+            <div class="flex items-center gap-2 text-[11px] sm:text-xs text-gray-500 mb-4 pb-3 border-b border-gray-100 whitespace-nowrap overflow-hidden">
+                <span class="truncate">${blog.date}</span>
+                <span class="text-gray-300">|</span>
+                <span class="truncate">${blog.readTime}</span>
             </div>
+
+            <a href="blog.html#${slug}" class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-purple-50 text-purple-700 border border-purple-200 text-xs sm:text-sm font-semibold rounded-lg hover:bg-purple-100 transition-colors">
+                Read more
+            </a>
         `;
 
         relatedContainer.appendChild(card);
+    });
+}
+
+function setupShareMenu(blog) {
+    const toggleBtn = document.getElementById('shareToggleBtn');
+    const menu = document.getElementById('shareOptionsMenu');
+    const shareNativeBtn = document.getElementById('shareNativeBtn');
+    const shareWhatsapp = document.getElementById('shareWhatsapp');
+    const shareEmail = document.getElementById('shareEmail');
+    const shareCopyLinkBtn = document.getElementById('shareCopyLinkBtn');
+
+    if (!toggleBtn || !menu) return;
+
+    const shareUrl = window.location.href;
+    const shareText = `${blog.title} - Inside Nabin`;
+    const encodedText = encodeURIComponent(shareText);
+    const encodedUrl = encodeURIComponent(shareUrl);
+
+    shareWhatsapp.href = `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
+    shareEmail.href = `mailto:?subject=${encodedText}&body=${encodedText}%0A${encodedUrl}`;
+
+    toggleBtn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+    });
+
+    shareNativeBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: blog.title,
+                    text: shareText,
+                    url: shareUrl
+                });
+            } catch (error) {
+                // User cancelled sharing; no action needed.
+            }
+        }
+        menu.classList.add('hidden');
+    });
+
+    shareCopyLinkBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            shareCopyLinkBtn.textContent = 'Link copied';
+            setTimeout(() => {
+                shareCopyLinkBtn.textContent = 'Copy link';
+            }, 1200);
+        } catch (error) {
+            // Clipboard may fail in unsupported contexts.
+        }
+        menu.classList.add('hidden');
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target) && !toggleBtn.contains(event.target)) {
+            menu.classList.add('hidden');
+        }
     });
 }
 

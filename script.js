@@ -6,7 +6,6 @@ const blogData = [
         excerpt: "A journey through the lesser-known spiritual sites that hold centuries of history and culture.",
         image: "https://images.unsplash.com/photo-1547996167-8d47df8e304c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 15, 2023",
-        author: "Anita Sharma",
         readTime: "5 min read",
         category: "Culture",
         featured: true
@@ -17,7 +16,6 @@ const blogData = [
         excerpt: "Everything you need to know before embarking on one of the world's most famous treks.",
         image: "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 10, 2023",
-        author: "Rajiv Thapa",
         readTime: "8 min read",
         category: "Adventure",
         featured: true
@@ -28,7 +26,6 @@ const blogData = [
         excerpt: "Learn the secrets behind Nepal's favorite dumplings and their cultural significance.",
         image: "https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "June 5, 2023",
-        author: "Sita Gurung",
         readTime: "6 min read",
         category: "Food",
         featured: true
@@ -39,7 +36,6 @@ const blogData = [
         excerpt: "What it's like to call one of Nepal's most beautiful cities home.",
         image: "https://images.unsplash.com/photo-1624797492863-45f18bd9376f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "May 28, 2023",
-        author: "Bikash Rai",
         readTime: "7 min read",
         category: "Lifestyle",
         featured: false
@@ -50,7 +46,6 @@ const blogData = [
         excerpt: "A look at the vibrant festivals that define Nepali culture throughout the year.",
         image: "https://images.unsplash.com/photo-1605001011156-cbf0b0f67a51?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1474&q=80",
         date: "May 22, 2023",
-        author: "Priya Karki",
         readTime: "4 min read",
         category: "Culture",
         featured: false
@@ -61,7 +56,6 @@ const blogData = [
         excerpt: "Spotting rhinos, tigers and exotic birds in Nepal's premier wildlife destination.",
         image: "https://images.unsplash.com/photo-1598894595350-70d01baccabd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
         date: "May 15, 2023",
-        author: "Nabin Chaudhary",
         readTime: "9 min read",
         category: "Adventure",
         featured: false
@@ -72,7 +66,6 @@ const blogData = [
         excerpt: "Exploring the rich flavors and traditions of Kathmandu's indigenous Newari community.",
         image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1071&q=80",
         date: "May 10, 2023",
-        author: "Ramesh Maharjan",
         readTime: "5 min read",
         category: "Food",
         featured: false
@@ -83,7 +76,6 @@ const blogData = [
         excerpt: "Tips for minimizing your environmental impact while exploring Nepal's natural beauty.",
         image: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
         date: "May 5, 2023",
-        author: "Sunita Basnet",
         readTime: "6 min read",
         category: "Travel",
         featured: false
@@ -141,57 +133,32 @@ function renderFeaturedPosts() {
     featuredPosts.forEach(blog => {
         const slug = generateSlug(blog.title);
         const card = document.createElement('div');
-        card.className = 'group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border border-gray-100';
+        card.className = 'group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100';
 
         card.innerHTML = `
-            <div class="relative overflow-hidden h-72">
-                <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-                <div class="absolute top-4 left-4">
-                    <span class="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold ${getCategoryBadgeClass(blog.category)} backdrop-blur-md shadow-lg">
-                        <i class="fas ${getCategoryIcon(blog.category)} mr-2"></i>
+            <div class="h-44 sm:h-48 bg-gradient-to-br from-gray-50 to-gray-100 border-b border-gray-100 flex items-center justify-center">
+                <div class="text-center px-4">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400">
+                        <i class="fas fa-image text-sm"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-500 font-medium">Default cover placeholder</p>
+                </div>
+            </div>
+            <div class="p-4 sm:p-6">
+                <div class="mb-3">
+                    <span class="inline-flex items-center px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold ${getCategoryBadgeClass(blog.category)}">
+                        <i class="fas ${getCategoryIcon(blog.category)} mr-1.5"></i>
                         ${blog.category}
                     </span>
                 </div>
-                <div class="absolute bottom-4 left-4 right-4">
-                    <h3 class="text-2xl font-bold text-white mb-2 line-clamp-2 drop-shadow-lg">
-                        ${blog.title}
-                    </h3>
-                </div>
-            </div>
-            <div class="p-6">
-                <p class="text-gray-600 mb-5 line-clamp-3 leading-relaxed">${blog.excerpt}</p>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 line-clamp-2">
+                    ${blog.title}
+                </h3>
+                <p class="text-sm sm:text-base text-gray-600 mb-5 line-clamp-3 leading-relaxed">${blog.excerpt}</p>
 
-                <!-- Meta Info -->
-                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-4 mb-5">
-                    <div class="flex items-center justify-between text-sm">
-                        <div class="flex items-center text-gray-700">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 shadow-sm">
-                                <i class="far fa-user text-purple-600"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-gray-500 font-medium">Author</p>
-                                <p class="font-bold">${blog.author}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center text-gray-700">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 shadow-sm">
-                                <i class="far fa-clock text-purple-600"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-gray-500 font-medium">Duration</p>
-                                <p class="font-bold">${blog.readTime}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="blog.html#${slug}" class="group/btn relative inline-flex items-center justify-center w-full px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 text-white font-bold rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/50">
-                    <span class="relative z-10 flex items-center">
-                        Read Full Article
-                        <i class="fas fa-arrow-right ml-3 group-hover/btn:translate-x-2 transition-transform duration-300"></i>
-                    </span>
-                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></div>
+                <a href="blog.html#${slug}" class="inline-flex items-center justify-center w-full px-5 py-2.5 text-sm font-semibold text-purple-700 bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100 transition-colors duration-200">
+                    Read more
+                    <i class="fas fa-arrow-right ml-2 text-xs"></i>
                 </a>
             </div>
         `;
