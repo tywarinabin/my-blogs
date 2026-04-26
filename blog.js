@@ -85,6 +85,173 @@ const blogData = [
             <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">Serving and Enjoying</h2>
             <p class="mb-6">Momos are traditionally served with a spicy tomato-based achaar (chutney). The ritual of eating momos is social - best enjoyed hot, straight from the steamer, surrounded by friends and family, creating memories one dumpling at a time.</p>
         `
+    },
+    {
+        id: 4,
+        title: "Complete Nepali Hindu Wedding Ritual Guide with Sacred Mantras",
+        excerpt: "A deeply detailed step-by-step Nepali marriage guide with authentic mantras for bride and groom, including Ganesh Puja, Sindoor, and full-day rituals.",
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1470&auto=format&fit=crop",
+        date: "April 26, 2026",
+        readTime: "12 min read",
+        category: "Culture",
+        featured: true,
+        content: `
+            <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                विवाह केवल एउटा कार्यक्रम होइन, यो एक संस्कार हो जहाँ धर्म, जिम्मेवारी र प्रेम एकसाथ जोडिन्छन्।
+                एक अनुभवी नेपाली पुरोहितको रूपमा म स्पष्ट भन्छु—सही मन्त्र, सही भावना र सही विधि भए विवाह जीवनभर सफल हुन्छ।
+            </p>
+    
+            <blockquote class="border-l-4 border-orange-600 pl-6 my-8 italic text-gray-700 bg-orange-50 py-4 rounded-r-lg">
+                "विवाहमा मन्त्र भनेको code जस्तै हो — सही लेखे जीवन राम्रो चल्छ, गलत भए समस्या आउँछ।"
+            </blockquote>
+    
+            <!-- 1. MORNING PUJA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🌅 1. Morning Shuddhi (शुद्धिकरण पूजा)</h2>
+            <p class="mb-6">👉 <strong>दुलाहा र दुलही दुवैले भन्नु पर्ने मन्त्र</strong></p>
+    
+            <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-500 mb-8">
+                <p class="italic">ॐ अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा।<br/>
+                यः स्मरेत् पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः॥</p>
+                <p class="mt-3">👉 नेपाली अर्थ: भगवानलाई सम्झिँदा शरीर र मन दुबै शुद्ध हुन्छ।</p>
+            </div>
+    
+            <!-- 2. GANESH PUJA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🙏 2. Ganesh Puja (गणेश पूजा)</h2>
+            <p class="mb-6">👉 <strong>पुरोहित बोल्छन्, दुलाहा-दुलही दोहोर्याउँछन्</strong></p>
+    
+            <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-600 mb-8">
+                <p class="italic">ॐ गं गणपतये नमः</p>
+                <p class="mt-3">👉 अर्थ: सबै बाधा हटाइदिनुहोस्।</p>
+            </div>
+    
+            <!-- 3. BRIDE MANTRA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">👰 3. Bride Mantra (दुलही - लक्ष्मी स्वरूप)</h2>
+            <p class="mb-6">👉 <strong>दुलहीले भन्नु पर्ने मन्त्र</strong></p>
+    
+            <div class="bg-pink-50 p-6 rounded-lg border-l-4 border-pink-500 mb-8">
+                <p class="italic">ॐ श्री महालक्ष्म्यै नमः</p>
+                <p class="mt-2 italic">ॐ नमः लक्ष्म्यै नमः</p>
+                <p class="mt-3">👉 अर्थ: म घरमा लक्ष्मीको रूपमा सुख, शान्ति र समृद्धि ल्याउँछु।</p>
+            </div>
+    
+            <!-- 4. GROOM MANTRA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🤵 4. Groom Mantra (दुलाहा - विष्णु स्वरूप)</h2>
+            <p class="mb-6">👉 <strong>दुलाहाले भन्नु पर्ने मन्त्र</strong></p>
+    
+            <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500 mb-8">
+                <p class="italic">ॐ क्लीं कृष्णाय नमः</p>
+                <p class="mt-3">👉 अर्थ: म प्रेम, जिम्मेवारी र संरक्षण दिन्छु।</p>
+            </div>
+
+            <!-- 4.1 NAVAGRAHA SHANTI -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🪔 4.1 Navagraha Shanti (नवग्रह शान्ति)</h2>
+            <p class="mb-6">👉 <strong>विवाहअघि ग्रह शान्ति गरिन्छ</strong> ताकि दाम्पत्य जीवनमा अनावश्यक बाधा कम होस्। यो पूजा विशेषगरी नेपालका परम्परागत परिवारमा धेरै महत्वपूर्ण मानिन्छ।</p>
+
+            <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-500 mb-8">
+                <p class="italic">ॐ आदित्याय नमः। ॐ सोमाय नमः। ॐ भौमाय नमः॥</p>
+                <p class="mt-2 italic">ॐ बुधाय नमः। ॐ गुरवे नमः। ॐ शुक्राय नमः॥</p>
+                <p class="mt-2 italic">ॐ शनैश्चराय नमः। ॐ राहवे नमः। ॐ केतवे नमः॥</p>
+                <p class="mt-3">👉 अर्थ: नवग्रहहरूको कृपा प्राप्त होस्, जीवनमा सन्तुलन र शान्ति रहोस्।</p>
+            </div>
+
+            <!-- 4.2 KULDEVATA PUJA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🏡 4.2 Kuldevata Smaran (कुलदेवता स्मरण)</h2>
+            <p class="mb-6">👉 <strong>दुवै पक्षले आफ्ना कुलदेवता/कुलदेवीको आशीर्वाद माग्छन्</strong>। नेपाली विवाहमा यो भावनात्मक र आध्यात्मिक रूपमा गहिरो चरण हो।</p>
+
+            <div class="bg-emerald-50 p-6 rounded-lg border-l-4 border-emerald-500 mb-8">
+                <p class="italic">ॐ कुलदेवताभ्यो नमः</p>
+                <p class="mt-2 italic">ॐ मातृदेव्यै नमः, ॐ पितृदेवताभ्यो नमः</p>
+                <p class="mt-3">👉 अर्थ: हाम्रा पुर्खा र कुलदेवताले यस वैवाहिक जीवनलाई संरक्षण र मार्गदर्शन गरून्।</p>
+            </div>
+
+            <!-- 4.3 AKSHATA ASHIRWAD -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🌾 4.3 Akshata Ashirwad (अक्षता आशीर्वाद)</h2>
+            <p class="mb-6">👉 परिवारका जेष्ठहरूले चामल (अक्षता) र फूलद्वारा आशीर्वाद दिन्छन्। यसले समृद्धि, स्थिरता र पारिवारिक एकता जनाउँछ।</p>
+
+            <div class="bg-lime-50 p-6 rounded-lg border-l-4 border-lime-500 mb-8">
+                <p class="italic">ॐ शुभम भवतु। ॐ सौभाग्यमस्तु। ॐ आयुष्मान् भव।</p>
+                <p class="mt-3">👉 अर्थ: वैवाहिक जीवन शुभ, सौभाग्यशाली र दीर्घायु होस्।</p>
+            </div>
+
+            <!-- 4.4 MANGAL SANKALPA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🤲 4.4 Mangal Sankalpa (मंगल संकल्प)</h2>
+            <p class="mb-6">👉 दुलाहा-दुलहीले मनमनै संकल्प गर्छन्—<strong>सुखमा मात्र होइन, कठिनाइमा पनि साथ नछोड्ने</strong>। यही चरणले विवाहलाई व्यवहारिक र यथार्थपरक बनाउँछ।</p>
+
+            <div class="bg-teal-50 p-6 rounded-lg border-l-4 border-teal-500 mb-8">
+                <p class="italic">धर्मे च अर्थे च कामे च नातिचरामि</p>
+                <p class="mt-3">👉 अर्थ: धर्म, अर्थ र जीवनका सबै चरणमा म तिमीलाई साथ दिन्छु, मर्यादा नछोडी।</p>
+            </div>
+    
+            <!-- 5. KANYADAAN -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🤝 5. Kanyadaan (कन्यादान)</h2>
+            <p class="mb-6">👉 <strong>बुबा/अभिभावक बोल्छन्, दुलाहा स्वीकार गर्छ</strong></p>
+    
+            <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-gray-500 mb-8">
+                <p class="italic">इयं कन्या सुवर्णा भवतः पत्नीत्वाय समर्पिता</p>
+                <p class="mt-3">👉 अर्थ: म मेरो छोरीलाई तिमीलाई सुम्पन्छु, उसको जिम्मेवारी लिऊ।</p>
+            </div>
+    
+            <!-- 6. PHERA -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🔥 6. Agni & Phera (अग्नि साक्षी)</h2>
+            <p class="mb-6">
+                👉 दुलाहा-दुलहीले अग्निको वरिपरि फेरा लगाउँछन्। यो जीवनभरको वाचा हो।
+            </p>
+    
+            <div class="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-500 mb-8">
+                <p class="italic">ॐ अग्नये स्वाहा</p>
+                <p class="mt-3">👉 अर्थ: अग्नि देवता हाम्रो साक्षी हुनुहोस्।</p>
+            </div>
+    
+            <!-- 7. SINDOOR -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">💍 7. Sindoor Ceremony (सिन्दूर हाल्ने)</h2>
+            <p class="mb-6">
+                👉 <strong>दुलाहाले मात्र बोल्ने मुख्य मन्त्र (सबैभन्दा महत्वपूर्ण)</strong><br/>
+                यो क्षणले विवाहलाई पूर्ण बनाउँछ — जिम्मेवारी, सुरक्षा र प्रेमको प्रतीक।
+            </p>
+    
+            <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500 mb-8">
+                <p class="font-semibold">🔸 Groom (दुलाहा):</p>
+                <p class="italic">ॐ सौभाग्यवती भव</p>
+                <p class="italic">ॐ क्लीं कृष्णाय नमः</p>
+                <p class="mt-2">👉 अर्थ: तिमी सधैं सौभाग्यशाली रहोस्, म तिमीलाई प्रेम र सुरक्षा दिन्छु।</p>
+            </div>
+    
+            <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500 mb-8">
+                <p class="font-semibold">🔸 Bride (दुलही मनमै जप गर्ने):</p>
+                <p class="italic">ॐ नमः लक्ष्म्यै नमः</p>
+                <p class="mt-2">👉 अर्थ: म यस घरमा लक्ष्मी भएर प्रवेश गर्छु।</p>
+            </div>
+    
+            <!-- 8. FINAL BLESSING -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">🪔 8. Final Ashirwad (अन्तिम आशीर्वाद)</h2>
+    
+            <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
+                <p class="italic">सदा सुखी भव। आयुष्मान भव।</p>
+                <p class="mt-3">👉 अर्थ: सधैं सुखी रह, दीर्घायु होऊ।</p>
+            </div>
+    
+            <!-- ITINERARY -->
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 mt-12">📅 Full Wedding Timeline</h2>
+    
+            <div class="bg-gray-50 p-6 rounded-lg mb-8">
+                <ul class="space-y-3">
+                    <li><strong>5:00 AM:</strong> स्नान, शुद्धिकरण</li>
+                    <li><strong>6:30 AM:</strong> Morning Puja</li>
+                    <li><strong>8:00 AM:</strong> Ganesh Puja</li>
+                    <li><strong>10:00 AM:</strong> जाँती आगमन</li>
+                    <li><strong>1:00 PM:</strong> कन्यादान</li>
+                    <li><strong>2:00 PM:</strong> फेरा (7 वाचा)</li>
+                    <li><strong>3:00 PM:</strong> सिन्दूर (मुख्य क्षण)</li>
+                    <li><strong>5:00 PM:</strong> आशीर्वाद</li>
+                    <li><strong>7:00 PM:</strong> भोज / Reception</li>
+                </ul>
+            </div>
+    
+            <p class="text-gray-700">
+                🔔 अन्तिम सल्लाह (Pandit Ji): विवाहमा सबैभन्दा महत्वपूर्ण कुरा मन्त्र होइन — 
+                <strong>सम्मान, धैर्य र विश्वास</strong> हो। मन्त्रले मार्ग देखाउँछ, तर जीवन तिमीहरूले आफैं बनाउने हो।
+            </p>
+        `
     }
 ];
 

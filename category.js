@@ -79,6 +79,16 @@ const blogData = [
         readTime: "6 min read",
         category: "Travel",
         featured: false
+    },
+    {
+        id: 3,
+        title: "Complete Nepali Hindu Wedding Ritual Guide with Sacred Mantras",
+        excerpt: "A deeply detailed step-by-step Nepali marriage guide with authentic mantras for bride and groom, including Ganesh Puja, Sindoor, and full-day rituals.",
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1470&auto=format&fit=crop",
+        date: "April 26, 2026",
+        readTime: "12 min read",
+        category: "Culture",
+        featured: false,
     }
 ];
 
