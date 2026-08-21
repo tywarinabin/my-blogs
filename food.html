@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Blog - Inside Nabin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-gray-800 relative bg-slate-50 min-h-screen">
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+    <div class="blob bg-orange-300 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
+    <div class="blob bg-amber-300 w-[600px] h-[600px] bottom-[-200px] right-[-100px]" style="animation-delay: -3s;"></div>
+  </div>
+
+  <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl glass rounded-full z-50 px-6 py-3 flex justify-between items-center">
+    <a href="index.html" class="flex items-center gap-3"><span class="font-bold text-xl text-orange-600"><i class="fas fa-arrow-left"></i> Back</span></a>
+    <span class="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-amber-600">Food</span>
+  </nav>
+
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl md:text-6xl font-bold mb-8 text-slate-800">Food</h1>
+      <div class="grid gap-8">
+        <article class="glass-card p-6 flex flex-col md:flex-row gap-6 items-center">
+          <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&h=400&fit=crop" class="w-full md:w-64 h-48 object-cover rounded-xl" alt="Food">
+          <div>
+            <h3 class="text-2xl font-bold mb-2">Mastering the Perfect Pasta</h3>
+            <p class="text-slate-500 mb-4">Secrets passed down from generations to make the perfect al dente pasta from scratch.</p>
+            <a href="#" class="text-orange-600 font-semibold hover:underline">Read Article</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
