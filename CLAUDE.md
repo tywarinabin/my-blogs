@@ -8,11 +8,7 @@ Personal blog website "Inside Nabin" built with Tailwind CSS and vanilla JavaScr
 
 ## Development
 
-Simply open `index.html` in a browser. For live reload, optionally run:
-```bash
-python -m http.server 8000
-# or
-npx http-server -p 8000
+Simply open `index.html` in a browser. For live reload, 
 ```
 
 ## File Structure
