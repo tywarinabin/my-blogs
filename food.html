@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="categories.js"></script>
 </head>
-<body class="font-sans text-gray-800 relative bg-slate-50 min-h-screen">
+<body class="font-sans text-gray-800 relative bg-slate-50 min-h-screen" data-category="food">
   <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
     <div class="blob bg-orange-300 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
     <div class="blob bg-amber-300 w-[600px] h-[600px] bottom-[-200px] right-[-100px]" style="animation-delay: -3s;"></div>
@@ -22,19 +23,18 @@
 
   <section class="pt-32 pb-20 px-6">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl md:text-6xl font-bold mb-8 text-slate-800">Food</h1>
-      <div class="grid gap-8">
-        <article class="glass-card p-6 flex flex-col md:flex-row gap-6 items-center relative">
-          <a href="blog.html#mastering-the-perfect-pasta" class="absolute inset-0 z-10"><span class="sr-only">Read article</span></a>
-          <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&h=400&fit=crop" class="w-full md:w-64 h-48 object-cover rounded-xl" alt="Food">
-          <div>
-            <h3 class="text-2xl font-bold mb-2">Mastering the Perfect Pasta</h3>
-            <p class="text-slate-500 mb-4">Secrets passed down from generations to make the perfect al dente pasta from scratch.</p>
-            <a href="blog.html#mastering-the-perfect-pasta" class="text-orange-600 font-semibold hover:underline relative z-20">Read Article</a>
-          </div>
-        </article>
-      </div>
+      <h1 id="category-title" class="text-4xl md:text-6xl font-bold mb-8 text-slate-800">Food</h1>
+      <div id="category-posts" class="grid gap-8"></div>
     </div>
   </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const categoryId = document.body.getAttribute('data-category');
+      const cat = getCategory(categoryId);
+      document.getElementById('category-title').textContent = cat.name;
+      renderCategoryPage('category-posts', categoryId);
+    });
+  </script>
 </body>
 </html>

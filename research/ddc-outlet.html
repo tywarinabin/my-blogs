@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDC Outlet Opportunity — Waling · Syangja · Pokhara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF7EF; --cream2:#F1EAD9;
+  --pasture:#1F4A38; --pasture-dk:#12291F;
+  --ghee:#C8963E; --ghee-lt:#E8C888;
+  --crimson:#9A1B2F; --slate:#33506B;
+  --ink:#1C201B; --ink-soft:#5B655B;
+  --line:rgba(28,32,27,.13); --white:#fff;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter','Noto Sans Devanagari',sans-serif; background:var(--pasture-dk); color:var(--ink);}
+::selection{background:var(--ghee-lt); color:var(--pasture-dk);}
+h1,h2,h3,.serif{font-family:'Fraunces','Noto Sans Devanagari',serif;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+#deck{height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory;}
+.slide{position:relative; width:100%; min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always;
+  background:var(--cream); padding:60px 8vw 52px; display:flex; flex-direction:column; justify-content:center;
+  border-bottom:1px solid var(--line);}
+.slide.dark{background:var(--pasture); color:var(--cream);}
+.slide.dark .ink-soft, .slide.dark p{color:rgba(250,247,239,.78);}
+.slide.crimson{background:var(--crimson); color:var(--cream);}
+.slide.crimson .ink-soft, .slide.crimson p{color:rgba(250,247,239,.82);}
+.slide.cover{background:var(--pasture-dk); color:var(--cream); justify-content:flex-end;}
+.slide-inner{max-width:1180px; margin:0 auto; width:100%;}
+
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--crimson); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.dark .eyebrow, .crimson .eyebrow{color:var(--ghee-lt);}
+.eyebrow .num{font-weight:600; color:var(--pasture); background:var(--ghee-lt); padding:2px 8px; border-radius:3px;}
+.dark .eyebrow .num, .crimson .eyebrow .num{background:rgba(255,255,255,.16); color:var(--cream);}
+.eyebrow::after{content:""; height:1px; flex:1; background:var(--line);}
+.dark .eyebrow::after, .crimson .eyebrow::after{background:rgba(255,255,255,.22);}
+
+h1.title{font-size:clamp(30px,4.4vw,54px); font-weight:600; line-height:1.06; letter-spacing:-.01em;}
+h2.head{font-size:clamp(26px,3.2vw,40px); font-weight:600; line-height:1.1; letter-spacing:-.01em; margin-bottom:20px;}
+p.lede{font-size:18px; line-height:1.55; color:var(--ink-soft); max-width:64ch; margin-top:14px;}
+.ink-soft{color:var(--ink-soft);}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+.card{background:var(--white); border:1px solid var(--line); border-radius:4px; padding:24px 22px;}
+.dark .card, .crimson .card{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18);}
+.card h3{font-size:16.5px; font-weight:600; margin-bottom:7px;}
+.card p{font-size:14px; line-height:1.5; color:var(--ink-soft);}
+.dark .card p, .crimson .card p{color:rgba(250,247,239,.78);}
+.card.flag-green{border-left:4px solid var(--pasture);}
+.card.flag-red{border-left:4px solid var(--crimson);}
+
+.stat{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px,3.2vw,42px); color:var(--pasture); line-height:1;}
+.dark .stat, .crimson .stat{color:var(--ghee-lt);}
+.stat-label{font-size:12.5px; color:var(--ink-soft); margin-top:7px;}
+.dark .stat-label, .crimson .stat-label{color:rgba(250,247,239,.72);}
+.divider{height:1px; background:var(--line); margin:24px 0;}
+.dark .divider, .crimson .divider{background:rgba(255,255,255,.2);}
+ul.check{list-style:none;}
+ul.check li{padding-left:24px; position:relative; margin-bottom:10px; font-size:14.5px; line-height:1.5;}
+ul.check li::before{content:"—"; position:absolute; left:0; color:var(--crimson); font-weight:600;}
+.dark ul.check li::before, .crimson ul.check li::before{color:var(--ghee-lt);}
+.tag{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; padding:4px 10px;
+  border:1px solid var(--line); border-radius:20px; margin:3px 5px 3px 0; color:var(--ink-soft);}
+.dark .tag, .crimson .tag{border-color:rgba(255,255,255,.3); color:rgba(250,247,239,.88);}
+
+.drip-rail{display:flex; flex-direction:column; padding-left:32px; margin-top:6px; position:relative;}
+.drip-rail::before{content:""; position:absolute; left:9px; top:8px; bottom:8px; width:2px;
+  background:repeating-linear-gradient(to bottom,var(--ghee) 0 6px,transparent 6px 12px);}
+.drip-step{position:relative; padding:14px 0 14px 18px; border-bottom:1px solid var(--line);}
+.dark .drip-step{border-color:rgba(255,255,255,.15);}
+.drip-step:last-child{border-bottom:none;}
+.drip-step::before{content:""; position:absolute; left:-32px; top:20px; width:11px; height:11px; border-radius:50%;
+  background:var(--pasture); border:2px solid var(--ghee);}
+.dark .drip-step::before{background:var(--cream);}
+.drip-step h3{font-size:15.5px; font-weight:600; margin-bottom:3px;}
+.drip-step p{font-size:13.5px; color:var(--ink-soft); line-height:1.5; max-width:66ch;}
+.dark .drip-step p{color:rgba(250,247,239,.78);}
+
+table.plain{width:100%; border-collapse:collapse; font-size:14px;}
+table.plain th{text-align:left; font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase;
+  letter-spacing:.06em; color:var(--ink-soft); padding:8px 10px; border-bottom:2px solid var(--pasture);}
+table.plain td{padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+.dark table.plain th, .crimson table.plain th{color:rgba(250,247,239,.72); border-bottom-color:var(--ghee-lt);}
+.dark table.plain td, .crimson table.plain td{border-bottom-color:rgba(255,255,255,.16);}
+tr.total td{font-weight:700; border-top:2px solid var(--pasture); border-bottom:none;}
+.dark tr.total td, .crimson tr.total td{border-top-color:var(--ghee-lt);}
+.note{font-size:12px; color:var(--ink-soft); margin-top:12px; line-height:1.5; border-left:2px solid var(--crimson); padding-left:11px;}
+.dark .note, .crimson .note{color:rgba(250,247,239,.68); border-color:var(--ghee-lt);}
+
+.swot-grid{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; height:100%;}
+.swot-cell{border-radius:5px; padding:20px 22px; border:1px solid var(--line);}
+.swot-cell h3{font-size:13px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;}
+.swot-s{background:#EDF3EE; border-color:#c9dccb;}
+.swot-w{background:#FBF1EC; border-color:#e9cdbc;}
+.swot-o{background:#EFF3F8; border-color:#c9d8e6;}
+.swot-t{background:#FAECEC; border-color:#e8bcbc;}
+.swot-cell h3.s{color:var(--pasture);} .swot-cell h3.w{color:#96502E;} .swot-cell h3.o{color:var(--slate);} .swot-cell h3.t{color:var(--crimson);}
+.swot-cell ul{list-style:none; font-size:13px; line-height:1.5;}
+.swot-cell ul li{margin-bottom:6px; padding-left:14px; position:relative;}
+.swot-cell ul li::before{content:"·"; position:absolute; left:0; font-weight:700;}
+
+.ridge{position:absolute; left:0; right:0; bottom:0; width:100%; height:110px; opacity:.5;}
+.langbtn{position:fixed; top:18px; right:56px; z-index:60; font-family:'JetBrains Mono',monospace; font-size:11.5px;
+  letter-spacing:.05em; background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.35);
+  border-radius:20px; padding:7px 14px; cursor:pointer;}
+.langbtn:hover{background:rgba(255,255,255,.2);}
+
+#navdots{position:fixed; right:20px; top:50%; transform:translateY(-50%); z-index:50; display:flex; flex-direction:column; gap:5px;}
+#navdots button{width:6px; height:6px; border-radius:50%; border:none; background:rgba(255,255,255,.35); cursor:pointer; padding:0; transition:all .2s;}
+#navdots button.active{background:var(--ghee); width:8px; height:8px;}
+#counter{position:fixed; left:22px; bottom:20px; z-index:50; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:rgba(255,255,255,.62);}
+#brandmark{position:fixed; left:22px; top:20px; z-index:50; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.55);}
+.arrows{position:fixed; right:18px; bottom:18px; z-index:50; display:flex; gap:8px;}
+.arrows button{width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,255,255,.32); background:rgba(255,255,255,.07); color:#fff; cursor:pointer; font-size:14px;}
+.arrows button:hover{background:rgba(255,255,255,.16);}
+@media print{ #navdots,#counter,#brandmark,.arrows,.langbtn{display:none;} #deck{height:auto; overflow:visible;} .slide{page-break-after:always; min-height:100vh;} }
+@media (max-width:820px){ .grid2,.grid3,.grid4,.swot-grid{grid-template-columns:1fr;} .slide{padding:54px 6vw 46px;} #navdots{display:none;} .langbtn{right:16px;} }
+</style>
+</head>
+<body>
+
+<!-- Site Back Nav -->
+<nav style="position:fixed; top:0; left:0; right:0; z-index:70; display:flex; align-items:center; justify-content:space-between; padding:12px 22px; background:rgba(18,41,31,.92); border-bottom:1px solid rgba(200,150,62,.25);">
+  <a href="../categories.html" style="display:flex; align-items:center; gap:8px; color:#FAF7EF; text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.05em; opacity:.85;">
+    <span style="font-size:14px;">←</span> Back to Inside Nabin
+  </a>
+  <a href="../index.html" style="font-weight:700; color:#C8963E; text-decoration:none; font-family:'Fraunces',serif; font-size:15px;">
+    Inside Nabin
+  </a>
+</nav>
+
+<div id="brandmark">DDC Outlet Feasibility · Waling</div>
+<button class="langbtn" id="langBtn">नेपालीमा हेर्नुहोस्</button>
+<div id="counter">01 / 40</div>
+<div id="navdots"></div>
+<div class="arrows"><button id="prevBtn">↑</button><button id="nextBtn">↓</button></div>
+
+<div id="deck">
+
+<!-- 1 COVER -->
+<section class="slide cover">
+  <svg class="ridge" viewBox="0 0 1200 140" preserveAspectRatio="none"><polyline points="0,140 0,90 90,50 180,80 260,30 340,70 430,20 520,65 610,35 700,75 800,25 900,60 1000,15 1080,55 1160,30 1200,60 1200,140" fill="none" stroke="#C8963E" stroke-width="2" opacity="0.55"/><polyline points="0,140 0,110 120,75 240,100 360,60 480,95 600,55 720,90 840,50 960,85 1080,45 1200,80 1200,140" fill="#12291F" stroke="none" opacity="0.9"/></svg>
+  <div class="slide-inner" style="padding-bottom:70px;">
+    <div class="eyebrow"><span class="num">01</span><span class="tr" data-np="व्यापार सम्भाव्यता प्रतिवेदन">Business Feasibility Brief</span></div>
+    <h1 class="title"><span class="tr" data-np="वालिङ, स्याङ्जा र पोखरामा">Opening a DDC outlet in</span><br><span class="tr" data-np="डीडीसी आउटलेट सञ्चालन">Waling, Syangja &amp; Pokhara</span></h1>
+    <p class="lede tr" data-np="दुग्ध विकास संस्थान (डीडीसी) — नेपाल सरकारको दुग्ध संस्थान — कसरी काम गर्छ, गण्डकी प्रदेशमा खुद्रा अवसर, आउटलेट स्वीकृति प्रक्रिया, SWOT विश्लेषण, रातो/हरियो झण्डा जोखिम मूल्याङ्कन, र लागत अनुमान सहितको ४०-स्लाइड प्रतिवेदन।">A 40-slide business-analyst brief on Dairy Development Corporation (DDC) — how it works, the Gandaki Province retail opportunity, the outlet approval process, SWOT analysis, red/green-flag risk read, and a full cost estimate.</p>
+    <div class="divider"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <span class="tag tr" data-np="गण्डकी प्रदेश · वालिङ नगरपालिका">Gandaki Province · Waling Municipality</span>
+      <span class="tag tr" data-np="स्याङ्जा जिल्ला · पोखरा">Syangja District · Pokhara</span>
+      <span class="tag tr" data-np="अंग्रेजी / नेपाली">English / नेपाली</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CONTENTS -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">02</span><span class="tr" data-np="विषयसूची">Contents</span></div>
+    <h2 class="head tr" data-np="यस प्रतिवेदनमा के छ">What this deck covers</h2>
+    <div class="grid3">
+      <div>
+        <h3 class="serif tr" data-np="भाग १ · डीडीसी र बजार" style="font-size:15.5px; margin-bottom:8px; color:var(--pasture);">Part I · DDC &amp; Market</h3>
+        <ul class="check" style="font-size:13px;">
+          <li class="tr" data-np="डीडीसी के हो र यसको वर्तमान स्थिति">What DDC is &amp; where it stands</li>
+          <li class="tr" data-np="उत्पादन, व्यापार मोडेल, मार्जिन">Products, business model, margins</li>
+          <li class="tr" data-np="बजार परिदृश्य र हालको प्रभाव">Market landscape &amp; current impact</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="serif tr" data-np="भाग २-३ · वालिङ अवसर र SWOT" style="font-size:15.5px; margin-bottom:8px; color:var(--pasture);">Part II–III · Waling Opportunity &amp; SWOT</h3>
+        <ul class="check" style="font-size:13px;">
+          <li class="tr" data-np="वालिङ नगरपालिका प्रोफाइल र बजार">Waling municipality profile &amp; market</li>
+          <li class="tr" data-np="ग्राहक वर्ग र प्रतिस्पर्धा">Customer segments &amp; competition</li>
+          <li class="tr" data-np="SWOT र रातो/हरियो झण्डा">SWOT and red/green flags</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="serif tr" data-np="भाग ४-६ · प्रक्रिया, लागत, योजना" style="font-size:15.5px; margin-bottom:8px; color:var(--pasture);">Part IV–VI · Process, Cost, Plan</h3>
+        <ul class="check" style="font-size:13px;">
+          <li class="tr" data-np="व्यापार दर्ता र डीडीसी आवेदनको चरणबद्ध प्रक्रिया">Step-by-step registration &amp; DDC process</li>
+          <li class="tr" data-np="लागत अनुमान र नाफा सम्भावना">Cost estimate &amp; profitability</li>
+          <li class="tr" data-np="९०-दिने कार्ययोजना">90-day roadmap</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ABOUT DDC -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">03</span><span class="tr" data-np="भाग १ · डीडीसीको बारेमा">Part I · About DDC</span></div>
+    <h2 class="head tr" data-np="दुग्ध विकास संस्थान — एक झलक">Dairy Development Corporation, at a glance</h2>
+    <div class="grid2">
+      <div>
+        <p style="font-size:15.5px; line-height:1.6;" class="tr" data-np="डीडीसी नेपाल सरकारको पूर्ण स्वामित्वको सार्वजनिक संस्था हो, जुन दुग्ध विकास आयोग (१९५५) र दुग्ध विकास बोर्ड (१९६२) पछि निगम ऐन (२०२१ वि.सं. / १९६९ ई.) अन्तर्गत स्थापना भएको थियो। यसको उद्देश्य दुग्ध उत्पादकलाई उचित बजार र मूल्य सुनिश्चित गर्नु र शहरी क्षेत्रमा स्वच्छ दूध तथा दुग्ध पदार्थ आपूर्ति गर्नु हो।">DDC is a public enterprise wholly owned by the Government of Nepal, formed under the Corporation Act (2021 BS / 1969 AD) after a Dairy Development Commission (1955) and Board (1962). Its mandate: guarantee milk producers a fair market and price, and supply hygienic dairy products to urban centres.</p>
+        <p style="font-size:15.5px; line-height:1.6; margin-top:12px;" class="tr" data-np="डीडीसीले ३३ जिल्लाबाट गाई, भैंसी र नाक/चौंरी (हिमाली याक) को दूध किन्छ, र करिब ६०,००० किसानहरूबाट आपूर्ति हुन्छ — काठमाडौं, हेटौंडा, पोखरा, लुम्बिनी र मध्यपश्चिम लगायतका क्षेत्रीय दुग्ध आपूर्ति योजनाहरू मार्फत।">DDC buys milk of cow, buffalo, and nak/chauri (hill yak) from 33 districts, sourced from roughly 60,000 farmers — via regional schemes including Kathmandu, Hetauda, Pokhara, Lumbini and the Mid-West.</p>
+      </div>
+      <div class="grid2" style="gap:14px;">
+        <div class="card"><div class="stat">1969</div><div class="stat-label tr" data-np="स्थापना (२०२१ वि.सं.), नेपाल सरकारको संस्था">Established (2021 BS), Government of Nepal enterprise</div></div>
+        <div class="card"><div class="stat">~45%</div><div class="stat-label tr" data-np="नेपालको औपचारिक दुग्ध बजारमा अनुमानित हिस्सा">Estimated share of Nepal's formal dairy market</div></div>
+        <div class="card"><div class="stat">~60,000</div><div class="stat-label tr" data-np="डीडीसीलाई दूध आपूर्ति गर्ने किसान">Farmers supplying milk to DDC</div></div>
+        <div class="card"><div class="stat tr" data-np="काठमाडौं मुख्यालय">Kathmandu HQ</div><div class="stat-label tr" data-np="लैंचौर — पोखरा लगायत क्षेत्रीय योजना कार्यालयहरू सहित">Lainchour — with regional scheme offices, incl. Pokhara</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 DDC TODAY -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">04</span><span class="tr" data-np="भाग १ · डीडीसी आज">Part I · DDC Today</span></div>
+    <h2 class="head tr" data-np="खुद्रामा सक्रिय रूपमा पुनः लगानी गर्दै">A corporation actively re-investing in retail</h2>
+    <p class="lede tr" data-np="२०२६ डीडीसीका लागि असाधारण सक्रिय वर्ष रहेको छ — प्रधानमन्त्री कार्यालयबाट निर्देशित गुणस्तर र वितरण अभियान पछि खुद्रा विस्तार अभियान सुरु भएको छ। नयाँ आउटलेट प्रस्तावका लागि यो सबैभन्दा उपयुक्त समय हो।">2026 has been an unusually active year for DDC — a quality-and-distribution push directed from the Prime Minister's Office, followed by a retail expansion drive. This is the moment a new outlet proposal is most likely to get traction.</p>
+    <div class="divider"></div>
+    <div class="grid4">
+      <div class="card"><div class="stat">+50%</div><div class="stat-label tr" data-np="२०२६ मा वार्षिक बिक्री वृद्धि">YoY growth in DDC sales reported in 2026</div></div>
+      <div class="card"><div class="stat">+75%</div><div class="stat-label tr" data-np="गुणस्तर निर्देशन पछि दही उत्पादन वृद्धि">Yoghurt production growth after quality directive</div></div>
+      <div class="card"><div class="stat">+10</div><div class="stat-label tr" data-np="नयाँ वितरक, दैनिक ५० लाख थप बिक्री अनुमानित">New distributors, adding est. NPR 5M/day sales</div></div>
+      <div class="card"><div class="stat tr" data-np="३० आउटलेट">30 outlets</div><div class="stat-label tr" data-np="काठमाडौं उपत्यकामा खोलिएका नयाँ समर्पित आउटलेट">New dedicated retail outlets opened in Kathmandu Valley</div></div>
+    </div>
+    <p class="note tr" data-np="स्रोत: डीडीसी महाप्रबन्धकको वक्तव्य, रेडियो नेपाल / अनलाइनखबर / रिपब्लिका, जुलाई २०२६। औपचारिक प्रस्तावमा प्रयोग गर्नु अघि पुनः पुष्टि गर्नुहोस्।">Source: DDC General Manager statements, Radio Nepal / OnlineKhabar / myRepublica, July 2026. Re-verify before use in a formal proposal.</p>
+  </div>
+</section>
+
+<!-- 5 EXPANSION SIGNAL -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">05</span><span class="tr" data-np="भाग १ · विस्तार संकेत">Part I · Expansion Signal</span></div>
+    <h2 class="head tr" data-np="काठमाडौं उपत्यकादेखि बाँकी नेपालसम्म">From Kathmandu Valley to the rest of Nepal</h2>
+    <p class="lede tr" data-np="डीडीसीको नेतृत्वले नै भनेको छ — समर्पित आउटलेट मोडेल एक पाइलट हो: उपत्यकामा सफल भएमा, अन्य ठूला सहरहरूमा विस्तार हुनेछ। पोखरा — नेपालको दोस्रो ठूलो शहरी अर्थतन्त्र र पहिले नै डीडीसी दुग्ध आपूर्ति योजना भएको सहर — स्वाभाविक अर्को चरण हो।">DDC's own leadership has stated the dedicated-outlet model is a pilot: if it works in the Valley, it expands to major cities outside it next. Pokhara — Nepal's second-largest urban economy and an existing DDC scheme city — is a natural next step.</p>
+    <div class="grid3" style="margin-top:6px;">
+      <div class="card"><h3 class="tr" data-np="समर्पित एकल-ब्रान्ड आउटलेट">Dedicated single-brand outlets</h3><p class="tr" data-np="उच्च ओहोरदोहोर भएका व्यापारिक र आवासीय क्षेत्रमा केवल डीडीसी उत्पादन बेच्ने नयाँ खुद्रा ढाँचा।">New retail format stocking DDC products only, in high-footfall commercial and residential nodes.</p></div>
+      <div class="card"><h3 class="tr" data-np="वितरक सञ्जाल वृद्धि">Distributor network growth</h3><p class="tr" data-np="क्षेत्रगत टेण्डर मार्फत नियुक्त क्षेत्रीय वितरक र दूध ढुवानी सम्झौताको समानान्तर विस्तार।">Parallel expansion of appointed area distributors, tendered by area.</p></div>
+      <div class="card"><h3 class="tr" data-np="अनलाइन र सदस्यता डेलिभरी">Online &amp; subscription delivery</h3><p class="tr" data-np="डीडीसीले सदस्यता मोडेलमा घर डेलिभरी सेवा घोषणा गरेको छ, काठमाडौं उपत्यकाबाट सुरु।">DDC has announced subscription home-delivery, starting from Kathmandu Valley.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PRODUCT PORTFOLIO -->
+<section class="slide crimson">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">06</span><span class="tr" data-np="भाग १ · उत्पादन दायरा">Part I · Product Portfolio</span></div>
+    <h2 class="head tr" data-np="आउटलेटले वास्तवमा के बेच्ने हो">What an outlet would actually sell</h2>
+    <div class="grid4">
+      <div class="card"><h3 class="tr" data-np="तरल दूध">Liquid milk</h3><p class="tr" data-np="पास्चुराइज्ड गाई तथा भैंसी दूध, विभिन्न प्रकार">Pasteurized cow &amp; buffalo milk, standardized variants</p></div>
+      <div class="card"><h3 class="tr" data-np="दही र मही">Curd &amp; mahi</h3><p class="tr" data-np="दैनिक उच्च खपत हुने वस्तुहरू">High daily-repeat items</p></div>
+      <div class="card"><h3 class="tr" data-np="पनीर र चिज">Paneer &amp; cheese</h3><p class="tr" data-np="पहाडी योजनाबाट याक चिज — उच्च मार्जिन लाइन">Yak cheese from hill schemes — high-margin line</p></div>
+      <div class="card"><h3 class="tr" data-np="घ्यू र मक्खन">Ghee &amp; butter</h3><p class="tr" data-np="लामो अवधि टिक्ने, उच्च मूल्य वस्तु">Long shelf-life, higher basket value</p></div>
+      <div class="card"><h3 class="tr" data-np="आइसक्रिम">Ice cream</h3><p class="tr" data-np="सिजनल बिक्री बढाउने वस्तु">Seasonal volume driver</p></div>
+      <div class="card"><h3 class="tr" data-np="पाउडर र UHT लाइन">Powdered &amp; UHT lines</h3><p class="tr" data-np="कम कोल्ड-चेन भएको पहाडी आउटलेटका लागि उपयुक्त">Suited to a thinner-cold-chain hill outlet</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 BUSINESS MODEL -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">07</span><span class="tr" data-np="भाग १ · व्यापार मोडेल">Part I · Business Model</span></div>
+    <h2 class="head tr" data-np="दूध कसरी आम्दानीमा परिणत हुन्छ">How milk becomes revenue, end to end</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="१ · किसान संकलन">1 · Farmer collection</h3><p class="tr" data-np="सहकारी र व्यक्तिगत किसानले फ्याट/SNF गुणस्तरका आधारमा डीडीसी संकलन केन्द्रमा दूध बेच्छन्।">Cooperatives and individual farmers sell raw milk to DDC collection centres, priced on fat/SNF quality.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="२ · दुग्ध आपूर्ति योजना प्रशोधन">2 · Milk supply scheme processing</h3><p class="tr" data-np="पोखरा दुग्ध आपूर्ति योजना जस्ता क्षेत्रीय संयन्त्रले दूधलाई चिस्याई, प्रशोधन गरी प्याकेजिङ गर्छ।">Regional plants (e.g. Pokhara Milk Supply Scheme) chill, process and package milk.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="३ · वितरण">3 · Distribution</h3><p class="tr" data-np="उत्पादन नियुक्त क्षेत्रीय वितरक, दूध ढुवानीकर्ता र डीडीसीको आफ्नै लजिस्टिक्स मार्फत सर्छ।">Products move through appointed distributors, transporters, and DDC's own logistics.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="४ · खुद्रा — आउटलेट यहीँ पर्छ">4 · Retail — this is where an outlet sits</h3><p class="tr" data-np="डीडीसी स्वामित्वको समर्पित आउटलेट, नियुक्त वितरक, वा डिलर काउन्टर — डीडीसीले फरक-फरक समयमा तीनवटै मोडेल चलाएको छ।">A DDC-owned dedicated outlet, an appointed distributor, or a dealer counter — DDC has run all three models.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="५ · उपभोक्ता">5 · Consumer</h3><p class="tr" data-np="घरपरिवार, होटल/रेस्टुरेन्ट, र संस्थागत ग्राहकले दैनिक ताजा र दीर्घकालीन दुग्ध पदार्थ किन्छन्।">Household, hotel/restaurant, and institutional buyers purchase daily-fresh and long-life products.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 REVENUE STRUCTURE -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">08</span><span class="tr" data-np="भाग १ · आम्दानी संरचना">Part I · Revenue Structure</span></div>
+    <h2 class="head tr" data-np="आउटलेट सञ्चालकको मार्जिन कहाँबाट आउँछ">Where an outlet operator's margin comes from</h2>
+    <div class="grid2">
+      <div>
+        <p class="lede tr" data-np="डीडीसीको खुद्रा व्यवस्था सामान्यतया दुई संरचनामध्ये एक हो — वास्तविक सर्तहरू प्रत्येक टेण्डर/सूचना अनुसार फरक हुन्छन्, त्यसैले पुँजी लगानी गर्नु अघि स्थानीय योजना कार्यालयसँग पुष्टि गर्नुपर्छ।">DDC's retail arrangements are typically one of two structures — exact terms vary per tender, so confirm with the local scheme office before committing capital.</p>
+        <ul class="check" style="margin-top:16px;">
+          <li class="tr" data-np="डिलर/वितरक मार्जिन मोडेल — तोकिएको थोक मूल्यमा स्टक किनेर खुद्रा-थोक फरक कमाउने।"><strong>Dealer / distributor margin model</strong> — buy stock at fixed wholesale rate, earn the retail–wholesale spread.</li>
+          <li class="tr" data-np="व्यवस्थित समर्पित-आउटलेट मोडेल — डीडीसीको नयाँ ढाँचा, जहाँ भाडा, कर्मचारी, फिक्सचर सिधै संस्थासँग तय हुन्छ।"><strong>Managed dedicated-outlet model</strong> — DDC's newer format, structured directly with the corporation.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="tr" data-np="विशिष्ट दुग्ध खुद्रा मार्जिन दायरा (उद्योग सन्दर्भ)">Typical dairy retail margin bands (industry reference)</h3>
+        <table class="plain" style="margin-top:8px;">
+          <tr><th class="tr" data-np="उत्पादन">Product line</th><th class="tr" data-np="अनुमानित मार्जिन">Indicative margin</th></tr>
+          <tr><td class="tr" data-np="तरल दूध">Liquid milk</td><td>6 – 10%</td></tr>
+          <tr><td class="tr" data-np="दही / मही">Curd / mahi</td><td>10 – 15%</td></tr>
+          <tr><td class="tr" data-np="पनीर / चिज">Paneer / cheese</td><td>12 – 18%</td></tr>
+          <tr><td class="tr" data-np="घ्यू / मक्खन">Ghee / butter</td><td>10 – 14%</td></tr>
+          <tr><td class="tr" data-np="आइसक्रिम (सिजनल)">Ice cream (seasonal)</td><td>15 – 22%</td></tr>
+        </table>
+        <p class="note tr" data-np="केवल सन्दर्भका लागि — वास्तविक डीडीसी डिलर मार्जिन लिखित रूपमा योजना कार्यालयबाट प्राप्त गर्नुपर्छ।">Reference bands only — DDC's actual dealer margins must be obtained in writing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MARKET LANDSCAPE -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">09</span><span class="tr" data-np="भाग १ · बजार परिदृश्य">Part I · Market Landscape</span></div>
+    <h2 class="head tr" data-np="नेपालको दुग्ध बजारमा डीडीसीको स्थान">Where DDC sits in Nepal's dairy market</h2>
+    <table class="plain">
+      <tr><th class="tr" data-np="प्रतिस्पर्धी">Player</th><th class="tr" data-np="स्थिति">Position</th></tr>
+      <tr><td>DDC</td><td class="tr" data-np="सरकारी स्वामित्व, ~४५% औपचारिक बजार हिस्सा, विश्वसनीय पुरानो ब्रान्ड, हाल सक्रिय विस्तारमा">State-owned, ~45% formal market share, trusted legacy brand, currently expanding</td></tr>
+      <tr><td class="tr" data-np="निजी नेपाली डेरी (जस्तै नेपाल डेरी, स्थापना १९८०)">Private Nepali dairies (e.g. Nepal Dairy, est. 1980)</td><td class="tr" data-np="बाँकी ~५५% ओगट्छ, सहरी आधुनिक ट्रेड र प्याकेज्ड UHT लाइनमा बलियो">Cover the remaining ~55%, often stronger in urban modern-trade &amp; UHT lines</td></tr>
+      <tr><td class="tr" data-np="स्थानीय/अनब्रान्डेड दूध विक्रेता">Local/unbranded milk vendors</td><td class="tr" data-np="वालिङ जस्ता धेरै पहाडी सहरमा प्रभावशाली — डीडीसी आउटलेट यहाँ स्वच्छता र ब्रान्ड भरोसामा प्रतिस्पर्धा गर्छ">Dominant in many hill towns like Waling — a DDC outlet competes here on hygiene &amp; brand trust</td></tr>
+    </table>
+    <p class="note tr" data-np="वालिङ जस्तो सहरमा डीडीसी आउटलेटको फाइदा मूल्यमा भन्दा बढी निरन्तर गुणस्तर, स्वच्छता आश्वासन र पर्यटक/प्रवासी-सम्बद्ध परिवारले पहिले नै विश्वास गर्ने ब्रान्ड पहिचानमा हुन्छ।">A DDC outlet's edge in a town like Waling is less about price and more about consistent quality, hygiene assurance, and existing brand trust.</p>
+  </div>
+</section>
+
+<!-- 10 CURRENT IMPACT -->
+<section class="slide crimson">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">10</span><span class="tr" data-np="भाग १ · हालको प्रभाव">Part I · Current Impact</span></div>
+    <h2 class="head tr" data-np="प्रधानमन्त्री कार्यालयको निर्देशनले किन महत्व राख्छ">Why the PMO directive matters for a new outlet</h2>
+    <p class="lede tr" data-np="प्रधानमन्त्री कार्यालयको निर्देशन पछि, डीडीसीले कच्चा दूधको गुणस्तर मापदण्ड कडाइका साथ लागू गर्यो, शंकास्पद खेप हटायो, र फ्याट/SNF मापदण्ड परिमार्जन गर्यो — जसले उपभोक्ता विश्वास र बिक्री दुवैमा मापनयोग्य सुधार ल्यायो।">Following the Prime Minister's Office directive, DDC tightened raw-milk quality standards, removed suspicious consignments, and revised fat/SNF benchmarks — driving measurable gains in consumer trust and sales.</p>
+    <div class="grid3" style="margin-top:6px;">
+      <div class="card"><h3 class="tr" data-np="गुणस्तर सुधार">Quality uplift</h3><p class="tr" data-np="फ्याट/SNF मापदण्ड परिमार्जन, प्रधानमन्त्रीको समर्थन पछि सार्वजनिक विश्वास बढ्यो।">Fat/SNF standards revised; public trust rose after PM-level endorsement.</p></div>
+      <div class="card"><h3 class="tr" data-np="बिक्री गति">Sales momentum</h3><p class="tr" data-np="२०२६ मा बिक्रीमा +५०% वृद्धि, दहीमा +७५% — नयाँ आउटलेटका लागि अनुकूल समय।">+50% sales growth in 2026, +75% in yoghurt — a favourable window for a new outlet.</p></div>
+      <div class="card"><h3 class="tr" data-np="व्यापक असर">Ripple effect</h3><p class="tr" data-np="१० नयाँ वितरक थपिँदा दैनिक ~५० लाख थप बिक्री — क्षेत्रीय विस्तार वास्तविक भइरहेको संकेत।">10 new distributors added ~NPR 5M/day sales — a real sign of regional expansion, not just PR.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 GANDAKI/POKHARA OPPORTUNITY -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">11</span><span class="tr" data-np="भाग २ · गण्डकी प्रदेश किन">Part II · Why Gandaki Province</span></div>
+    <h2 class="head tr" data-np="पोखरा: स्थापित डीडीसी बजार, बढ्दो माग">Pokhara: an established DDC market with rising demand</h2>
+    <div class="grid2">
+      <div>
+        <p style="font-size:15.5px; line-height:1.6;" class="tr" data-np="पोखरामा पहिले नै आफ्नै डीडीसी दुग्ध आपूर्ति योजना छ (स्थापना १९८०), अर्थात् स्थानीय प्रशोधन क्षमता, किसान सम्पर्क, र ब्रान्ड पहिचान पहिले नै अवस्थित छ — नयाँ आउटलेटले खुद्रा खाली ठाउँ भर्ने मात्र हो, नयाँ बजार शून्यबाट बनाउने होइन।">Pokhara already has its own DDC milk supply scheme (est. 1980) — local processing capacity, farmer linkages, and brand recognition already exist. A new outlet fills a retail gap, not a market gap.</p>
+        <div class="divider"></div>
+        <ul class="check">
+          <li class="tr" data-np="नेपालको दोस्रो ठूलो शहरी अर्थतन्त्र र प्रमुख आन्तरिक/अन्तर्राष्ट्रिय पर्यटन केन्द्र">Nepal's second-largest urban economy and top tourism hub</li>
+          <li class="tr" data-np="घना होटल, रेस्टुरेन्ट र क्याफे आधार — घरपरिवार बाहेकको ठूलो थोक/संस्थागत खरिददार वर्ग">Dense hotel, restaurant and cafe base — a bulk/institutional buyer segment</li>
+          <li class="tr" data-np="बढ्दो आवासीय जनसंख्या र वर्षभरि ओहोरदोहोर हुने ताल छेउको व्यापारिक क्षेत्र">Growing residential population and year-round lakeside footfall</li>
+        </ul>
+      </div>
+      <div class="grid2" style="gap:14px;">
+        <div class="card"><div class="stat">1980</div><div class="stat-label tr" data-np="पोखरा दुग्ध आपूर्ति योजना स्थापना">Pokhara Milk Supply Scheme established</div></div>
+        <div class="card"><div class="stat">10,000 L</div><div class="stat-label tr" data-np="मौलिक योजना क्षमता (आधाररेखा, पछि विस्तारित)">Original scheme capacity (baseline, since expanded)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 WALING PROFILE -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">12</span><span class="tr" data-np="भाग २ · वालिङ किन">Part II · Why Waling</span></div>
+    <h2 class="head tr" data-np="वालिङ नगरपालिका — स्याङ्जाको मुख्य व्यापारिक केन्द्र">Waling Municipality — Syangja's main trading hub</h2>
+    <div class="grid2">
+      <div>
+        <p class="lede tr" data-np="'नेपालको गुलाबी सहर' उपनाम पाएको वालिङ आँधीखोला उपत्यकामा अवस्थित छ र सिद्धार्थ राजमार्गद्वारा काटिएको छ, जसले पोखरा र लुम्बिनीलाई जोड्छ। नेपाल सरकारले यसलाई स्मार्ट सिटीको रूपमा विकास गर्ने घोषणा गरेको छ, र यसले २०७३ (२०१७) मा नेपालको सबैभन्दा सफा सहरको उपाधि पाएको थियो।">Nicknamed the "Pink City of Nepal," Waling sits in the Andhikhola Valley and is cut through by the Siddhartha Highway connecting Pokhara and Lumbini. The Government of Nepal has designated it a Smart City, and it was named Nepal's Clean City for FY 2073 (2017).</p>
+        <ul class="check" style="margin-top:14px;">
+          <li class="tr" data-np="वालिङ बजार स्याङ्जा जिल्लाकै प्रमुख व्यापारिक केन्द्र हो">Waling bazaar is a major business centre of Syangja District</li>
+          <li class="tr" data-np="स्मार्ट वालिङ मोबाइल एपसहित डिजिटल शासनमा अग्रणी">Leading in digital governance, incl. a Smart Waling mobile app</li>
+          <li class="tr" data-np="वालिङ वाणिज्य तथा उद्योग संघ सक्रिय स्थानीय व्यापार निकाय">An active Waling Chamber of Commerce &amp; Industries</li>
+        </ul>
+      </div>
+      <div class="grid2" style="gap:14px;">
+        <div class="card"><div class="stat">51,243</div><div class="stat-label tr" data-np="जनसंख्या (जनगणना २०११), १४ वडा, १२८ वर्ग कि.मि.">Population (2011 census), 14 wards, 128 sq km</div></div>
+        <div class="card"><div class="stat">731–1,600m</div><div class="stat-label tr" data-np="उचाइ दायरा — बजार ८०० मि. मा अवस्थित">Elevation range — bazaar sits at 800m</div></div>
+        <div class="card"><div class="stat tr" data-np="स्मार्ट सिटी">Smart City</div><div class="stat-label tr" data-np="नेपाल सरकारद्वारा भविष्यको विकासका लागि तोकिएको">Government-designated for future development</div></div>
+        <div class="card"><div class="stat tr" data-np="सफा सहर">Clean City</div><div class="stat-label tr" data-np="आ.व. २०७३ मा राष्ट्रिय पुरस्कार जितेको">National award winner, FY 2073</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 WALING MARKET CURRENT -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">13</span><span class="tr" data-np="भाग २ · वालिङको हालको बजार">Part II · Waling Market, Current</span></div>
+    <h2 class="head tr" data-np="वालिङको आर्थिक जनगणना: व्यापारको वास्तविक चित्र">Waling's economic census: what the market actually looks like</h2>
+    <div class="grid4">
+      <div class="card"><div class="stat">1,437</div><div class="stat-label tr" data-np="वालिङमा दर्ता व्यापारिक प्रतिष्ठान (आर्थिक जनगणना २०१८)">Registered business establishments (2018 Economic Census)</div></div>
+      <div class="card"><div class="stat">4,210</div><div class="stat-label tr" data-np="यी प्रतिष्ठानहरूमा कार्यरत व्यक्ति">Persons engaged in these establishments</div></div>
+      <div class="card"><div class="stat">2.93</div><div class="stat-label tr" data-np="प्रति व्यापार औसत कर्मचारी संख्या">Average people engaged per business</div></div>
+      <div class="card"><div class="stat">22,000t</div><div class="stat-label tr" data-np="स्याङ्जाको सुन्तला उत्पादन (२०२३) — नेपालमा अग्रणी">Syangja's orange production (2023) — Nepal's leading district</div></div>
+    </div>
+    <p class="note tr" data-np="स्याङ्जाको अर्थतन्त्र मुख्यतः कृषिमा आधारित छ (धान, मकै, कोदो, फलफूल), र वालिङ यस कृषि क्षेत्रको व्यापारिक ढोका हो — डीडीसी आउटलेटका लागि दैनिक ग्राहक आधार दुवै कृषक परिवार र बजार-भ्रमण गर्ने उपभोक्ता हुन्।">Syangja's economy is primarily agricultural (rice, maize, millet, fruit); Waling is the commercial gateway to that farm belt — a DDC outlet's daily customer base spans both farming households and bazaar shoppers.</p>
+  </div>
+</section>
+
+<!-- 14 WALING CONNECTIVITY -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">14</span><span class="tr" data-np="भाग २ · वालिङको जडान">Part II · Waling Connectivity</span></div>
+    <h2 class="head tr" data-np="पोखरा र लुम्बिनी बीचको मार्गमा">On the corridor between Pokhara and Lumbini</h2>
+    <div class="grid3">
+      <div class="card"><h3 class="tr" data-np="पोखराबाट ६५ कि.मि.">65 km from Pokhara</h3><p class="tr" data-np="गण्डकी प्रदेशको राजधानी र नजिकको ठूलो डीडीसी प्रशोधन/आपूर्ति केन्द्र।">Gandaki Province's capital and the nearest major DDC processing/supply hub.</p></div>
+      <div class="card"><h3 class="tr" data-np="पुतलीबजार (स्याङ्जा सदरमुकाम) बाट २७ कि.मि.">27 km from Putalibazar (Syangja HQ)</h3><p class="tr" data-np="जिल्ला प्रशासन र दर्ता कार्यालयको नजिक पहुँच।">Close access to district administration and registration offices.</p></div>
+      <div class="card"><h3 class="tr" data-np="सिद्धार्थ राजमार्ग">Siddhartha Highway</h3><p class="tr" data-np="पोखरा र लुम्बिनीलाई जोड्ने राष्ट्रिय राजमार्ग वालिङ बजार भएर जान्छ — निरन्तर ढुवानी पहुँच सुनिश्चित।">The national highway linking Pokhara and Lumbini runs through Waling bazaar — steady transport access.</p></div>
+    </div>
+    <p class="note tr" data-np="आँधीखोला किनारमा अवस्थित वालिङ बजार भूगोलले पहाडी भए पनि, राजमार्ग पहुँचले दैनिक डीडीसी आपूर्ति ढुवानीलाई व्यावहारिक बनाउँछ।">Sitting on the Andhikhola riverbank, Waling's hill geography is offset by highway access that makes daily DDC supply runs practical.</p>
+  </div>
+</section>
+
+<!-- 15 IMPACT ON WALING -->
+<section class="slide crimson">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">15</span><span class="tr" data-np="भाग २ · वालिङमा प्रभाव">Part II · Impact on Waling</span></div>
+    <h2 class="head tr" data-np="डीडीसीको विस्तारले वालिङलाई कसरी छुन्छ">How DDC's expansion touches Waling specifically</h2>
+    <div class="grid2">
+      <div class="card"><h3 class="tr" data-np="आपूर्ति पक्ष लाभ">Supply-side advantage</h3><p class="tr" data-np="स्याङ्जा जिल्ला पोखरा योजनालाई दूध आपूर्ति गर्ने गण्डकी दुग्ध पट्टीमा पर्छ — काठमाडौंबाट आपूर्ति हुने आउटलेटभन्दा ताजा स्टक र छोटो ढुवानी समय हुन सक्छ।">Syangja district sits within the Gandaki dairy belt feeding the Pokhara scheme — potentially fresher stock and shorter transport lead-time than a Kathmandu-supplied outlet.</p></div>
+      <div class="card"><h3 class="tr" data-np="माग पक्ष खाली ठाउँ">Demand-side gap</h3><p class="tr" data-np="वालिङ जस्ता साना पहाडी सहर हाल मुख्यतः सामान्य खुद्रा पसलमार्फत सेवा पाइरहेका छन्, समर्पित दुग्ध आउटलेट होइन — डीडीसीको आफ्नै विस्तार तर्क (उपत्यका सफलता → अन्य सहर) ले जिल्ला सहरहरू प्रादेशिक राजधानीपछि आउने संकेत गर्छ।">Smaller hill towns like Waling are currently served mainly through general retailers — DDC's own expansion logic (Valley success → other cities) implies district towns follow provincial capitals.</p></div>
+    </div>
+    <p class="note tr" data-np="वालिङ बजारमा वर्तमान प्रतिस्पर्धी दुग्ध ब्रान्ड, ओहोरदोहोर, र मूल्य संवेदनशीलता क्षेत्रगत रूपमा पुष्टि गर्नुपर्छ।">Current competing brands on shelf, footfall, and price sensitivity in Waling bazaar should be field-verified before finalising site selection.</p>
+  </div>
+</section>
+
+<!-- 16 CUSTOMER SEGMENTS -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">16</span><span class="tr" data-np="भाग २ · ग्राहक वर्ग">Part II · Customer Segments</span></div>
+    <h2 class="head tr" data-np="काउन्टरमा वास्तवमा को खरिद गर्छ">Who actually buys at the counter</h2>
+    <div class="grid3">
+      <div class="card"><h3 class="tr" data-np="घरपरिवार">Households</h3><p class="tr" data-np="दैनिक दूध, दही र घ्यू खरिद — व्यापारको स्थिर, कम-मार्जिन, उच्च-फ्रिक्वेन्सी आधार।">Daily milk, curd and ghee purchases — the steady, low-margin, high-frequency base.</p></div>
+      <div class="card"><h3 class="tr" data-np="होटल, क्याफे र रेस्टुरेन्ट">Hotels, cafes &amp; restaurants</h3><p class="tr" data-np="ठोक दूध, क्रिम, पनीर र मक्खन — पोखरा गलियारामा विशेष बलियो; उच्च टिकट साइज।">Bulk milk, cream, paneer and butter — strong in Pokhara's tourism corridor; higher ticket size.</p></div>
+      <div class="card"><h3 class="tr" data-np="संस्था र मिठाई पसल">Institutions &amp; sweet shops</h3><p class="tr" data-np="स्कूल, छात्रावास, र स्थानीय मिठाई पसललाई नियमित घ्यू र पनीर आपूर्ति आवश्यक।">Schools, hostels, and local sweet shops needing consistent ghee and paneer supply.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 COMPETITION -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">17</span><span class="tr" data-np="भाग २ · प्रतिस्पर्धी परिदृश्य">Part II · Competitive Landscape</span></div>
+    <h2 class="head tr" data-np="वालिङ बजारमा हाल को बेच्दैछ">Who's already selling in Waling bazaar</h2>
+    <div class="grid2">
+      <ul class="check">
+        <li class="tr" data-np="साना सामान्य किराना र डेरी काउन्टरले प्याकेज्ड दूध र दुग्ध पदार्थ बेच्छन्, तर समर्पित ब्रान्डेड आउटलेट सीमित छ">Small general kirana and dairy counters sell packaged milk, but a dedicated branded outlet is rare</li>
+        <li class="tr" data-np="अनौपचारिक/अनब्रान्डेड दूध विक्रेता अझै धेरै घरपरिवारको पहिलो छनोट हो">Informal/unbranded milk vendors are still the first choice for many households</li>
+      </ul>
+      <ul class="check">
+        <li class="tr" data-np="निजी ब्रान्डको उपस्थिति सहरी पोखरामा बलियो तर वालिङ जस्तो साना सहरमा कमजोर">Private brand presence is strong in urban Pokhara but thinner in smaller towns like Waling</li>
+        <li class="tr" data-np="यसले डीडीसीलाई ब्रान्ड-विश्वासमा आधारित पहिलो-चालक फाइदा दिन्छ">This gives DDC a trust-based first-mover advantage if it moves early</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 18 DEMAND DRIVERS -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">18</span><span class="tr" data-np="भाग २ · माग चालकहरू">Part II · Demand Drivers</span></div>
+    <h2 class="head tr" data-np="पर्यटन र कृषिको संयोजन">Where tourism and agriculture reinforce each other</h2>
+    <div class="grid2">
+      <div class="card"><h3 class="tr" data-np="इको-टुरिजम वृद्धि">Growing eco-tourism</h3><p class="tr" data-np="पञ्चासे दृश्यावलोकन स्थल र गराउँसुर तथा अकाला मन्दिरहरूले स्याङ्जालाई बढ्दो पर्यटन गन्तव्य बनाइरहेका छन्, स्थानीय आतिथ्य व्यवसायलाई सहयोग गर्दै।">Panchase viewpoint and the Garaunsur/Akala temples are making Syangja a growing eco-tourism destination, feeding local hospitality demand.</p></div>
+      <div class="card"><h3 class="tr" data-np="कृषि-दुग्ध तालमेल">Agri-dairy synergy</h3><p class="tr" data-np="कृषिमा बलियो, सुन्तला उत्पादनमा अग्रणी जिल्लाको ग्रामीण आम्दानीले घरायसी दुग्ध खर्च क्षमता बढाउँछ।">A strong farm economy — the district's orange-growing leadership — supports rural household purchasing power for dairy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 SWOT -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">19</span><span class="tr" data-np="भाग ३ · SWOT विश्लेषण">Part III · SWOT Analysis</span></div>
+    <h2 class="head tr" data-np="वालिङ डीडीसी आउटलेट: SWOT">Waling DDC outlet: SWOT</h2>
+    <div class="swot-grid" style="min-height:420px;">
+      <div class="swot-cell swot-s"><h3 class="s tr" data-np="बलियो पक्ष">Strengths</h3><ul>
+        <li class="tr" data-np="राष्ट्रव्यापी विश्वसनीय सरकारी ब्रान्ड">Nationally trusted government brand</li>
+        <li class="tr" data-np="पोखरा प्रशोधन केन्द्रसँग नजिक">Close to Pokhara processing hub</li>
+        <li class="tr" data-np="वालिङ नै स्याङ्जाको मुख्य व्यापार केन्द्र">Waling itself is Syangja's main trading hub</li>
+      </ul></div>
+      <div class="swot-cell swot-w"><h3 class="w tr" data-np="कमजोर पक्ष">Weaknesses</h3><ul>
+        <li class="tr" data-np="साना सहरमा सीमित ओहोरदोहोर र थोक ग्राहक">Limited footfall &amp; bulk buyers vs. a city outlet</li>
+        <li class="tr" data-np="पहाडी मार्गमा कोल्ड-चेन जोखिम">Cold-chain risk on hill transport routes</li>
+        <li class="tr" data-np="डीडीसीको औपचारिक शुल्क तालिका सार्वजनिक छैन">No published official fee schedule from DDC</li>
+      </ul></div>
+      <div class="swot-cell swot-o"><h3 class="o tr" data-np="अवसर">Opportunities</h3><ul>
+        <li class="tr" data-np="डीडीसीको उपत्यकाबाहिर विस्तार योजना">DDC's stated plan to expand beyond the Valley</li>
+        <li class="tr" data-np="बढ्दो इको-टुरिजम र होटल माग">Rising eco-tourism &amp; hotel demand</li>
+        <li class="tr" data-np="स्मार्ट सिटी पूर्वाधार र नगरपालिका समर्थन">Smart City infrastructure &amp; municipal support</li>
+      </ul></div>
+      <div class="swot-cell swot-t"><h3 class="t tr" data-np="खतरा">Threats</h3><ul>
+        <li class="tr" data-np="अनौपचारिक/अनब्रान्डेड दूध विक्रेताको गहिरो जरा">Deeply rooted informal milk vendors</li>
+        <li class="tr" data-np="न्यूनतम उठाव सर्त पूरा नभएमा सम्झौता जोखिम">Contract risk if minimum off-take isn't met</li>
+        <li class="tr" data-np="सिजनल माग उतार-चढाव (पर्यटन, चाडपर्व)">Seasonal demand swings (tourism, festivals)</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 GREEN FLAGS -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">20</span><span class="tr" data-np="भाग ३ · हरियो झण्डा">Part III · Green Flags</span></div>
+    <h2 class="head tr" data-np="अगाडि बढ्नुपर्ने संकेतहरू">Signals that say go</h2>
+    <div class="grid2">
+      <div class="card flag-green"><h3 class="tr" data-np="🟢 सक्रिय राष्ट्रिय विस्तार">🟢 Active national expansion</h3><p class="tr" data-np="डीडीसी हाल विस्तार गर्दैछ, प्रस्ताव पेश गर्नु उपयुक्त समय।">DDC is actively expanding right now — a genuinely good time to propose.</p></div>
+      <div class="card flag-green"><h3 class="tr" data-np="🟢 पोखरामा पहिले नै पूर्वाधार">🟢 Infrastructure already in Pokhara</h3><p class="tr" data-np="प्रशोधन र आपूर्ति क्षमता नयाँ बनाउनु पर्दैन।">Processing and supply capacity doesn't need to be built from scratch.</p></div>
+      <div class="card flag-green"><h3 class="tr" data-np="🟢 नगरपालिका समर्थनकारी वातावरण">🟢 Supportive municipal environment</h3><p class="tr" data-np="वालिङको स्मार्ट सिटी दर्जा र सक्रिय वाणिज्य संघले व्यापार-मैत्री वातावरण संकेत गर्छ।">Waling's Smart City status and active Chamber of Commerce signal a business-friendly local government.</p></div>
+      <div class="card flag-green"><h3 class="tr" data-np="🟢 विश्वसनीय ब्रान्ड, कम मार्केटिङ खर्च">🟢 Trusted brand, low marketing cost</h3><p class="tr" data-np="डीडीसी पहिले नै परिचित छ — नयाँ ब्रान्ड निर्माण गर्नु पर्दैन।">DDC is already known — no need to build brand awareness from zero.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 RED FLAGS -->
+<section class="slide crimson">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">21</span><span class="tr" data-np="भाग ३ · रातो झण्डा">Part III · Red Flags</span></div>
+    <h2 class="head tr" data-np="सावधान रहनुपर्ने संकेतहरू">Signals that say slow down and verify</h2>
+    <div class="grid2">
+      <div class="card flag-red"><h3 class="tr" data-np="🔴 कुनै आधिकारिक वालिङ/स्याङ्जा सूचना छैन">🔴 No official Waling/Syangja notice yet</h3><p class="tr" data-np="हालसम्म वालिङ वा स्याङ्जाका लागि सार्वजनिक डीडीसी टेण्डर फेला परेन — प्रत्यक्ष सम्पर्क आवश्यक।">No public DDC tender for Waling or Syangja has been found yet — direct contact is required, not a wait-and-see approach.</p></div>
+      <div class="card flag-red"><h3 class="tr" data-np="🔴 अपारदर्शी लागत संरचना">🔴 Opaque cost structure</h3><p class="tr" data-np="सुरक्षा जमानत र मार्जिनका वास्तविक अंक सार्वजनिक छैनन् — यस प्रतिवेदनका अनुमान मात्र हुन्।">Actual security deposit and margin figures aren't public — this deck's numbers are planning estimates only.</p></div>
+      <div class="card flag-red"><h3 class="tr" data-np="🔴 साइट अस्वीकृतिको जोखिम">🔴 Site rejection risk</h3><p class="tr" data-np="डीडीसीले साइट उपयुक्तता निर्णयमा पूर्ण स्वेच्छाधिकार राख्छ — आवेदन गर्दैमा स्वीकृति सुनिश्चित हुँदैन।">DDC retains sole discretion on site suitability — applying doesn't guarantee approval.</p></div>
+      <div class="card flag-red"><h3 class="tr" data-np="🔴 सिजनल माग उतार-चढाव">🔴 Seasonal demand swings</h3><p class="tr" data-np="पर्यटन-निर्भर माग जाडो/बर्खामा फरक पर्न सक्छ — नगद प्रवाह योजना गर्नुपर्छ।">Tourism-linked demand can swing between winter and monsoon — plan cash flow accordingly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 RISK MITIGATION TABLE -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">22</span><span class="tr" data-np="भाग ३ · जोखिम न्यूनीकरण">Part III · Risk Mitigation</span></div>
+    <h2 class="head tr" data-np="के गलत हुन सक्छ, र यसको समाधान">What could go wrong, and the fix</h2>
+    <table class="plain">
+      <tr><th class="tr" data-np="जोखिम">Risk</th><th class="tr" data-np="न्यूनीकरण">Mitigation</th></tr>
+      <tr><td class="tr" data-np="साइट डीडीसीबाट अस्वीकृत">Site rejected by DDC</td><td class="tr" data-np="आवेदन गर्नु अघि पोखरा र वालिङ नजिकैका २-३ सम्भावित साइट छनोट गर्नुहोस्।">Shortlist 2–3 candidate sites in Pokhara and near Waling before applying.</td></tr>
+      <tr><td class="tr" data-np="साना सहर बजारमा पातलो मार्जिन">Thin margins in a small-town market</td><td class="tr" data-np="घरपरिवार मात्र नभई सुरुमै होटल/रेस्टुरेन्ट र संस्थागत खाता लक्षित गर्नुहोस्।">Anchor early on hotel/restaurant and institutional accounts, not household footfall alone.</td></tr>
+      <tr><td class="tr" data-np="छोटो अवधि वस्तुमा खेर जाने">Spoilage on short shelf-life SKUs</td><td class="tr" data-np="दैनिक ओहोरदोहोर पुष्टि नभएसम्म घ्यू, पनीर र प्याकेज्ड वस्तुतर्फ स्टक मिश्रण झुकाउनुहोस्।">Weight opening stock toward ghee, paneer and packaged items until footfall is proven.</td></tr>
+      <tr><td class="tr" data-np="न्यूनतम उठाव सर्त पूरा नहुने">Minimum off-take clause not met</td><td class="tr" data-np="सम्झौतामा फ्ल्याट मासिक न्यूनतमको सट्टा चरणबद्ध वृद्धि लक्ष्य वार्ता गर्नुहोस्।">Negotiate a phased ramp-up target instead of a flat monthly minimum from day one.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 23 PART IV OVERVIEW -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">23</span><span class="tr" data-np="भाग ४ · सुरु गर्ने प्रक्रिया">Part IV · How to Start</span></div>
+    <h2 class="head tr" data-np="दुई समानान्तर ट्र्याक: व्यापार दर्ता + डीडीसी आवेदन">Two parallel tracks: business registration + DDC application</h2>
+    <p class="lede tr" data-np="डीडीसी आउटलेट सुरु गर्न दुई छुट्टै तर एकसाथ चल्ने प्रक्रिया चाहिन्छ — नेपाल सरकारमा तपाईंको फर्म/कम्पनी औपचारिक दर्ता, र डीडीसीसँग व्यापारिक सम्झौता। यी दुवै अगाडि बढाउँदा समय बचत हुन्छ।">Starting a DDC outlet needs two distinct but parallel processes — formally registering your firm/company with the Government of Nepal, and securing a commercial agreement with DDC. Running both together saves time.</p>
+    <div class="grid2" style="margin-top:14px;">
+      <div class="card"><h3 class="tr" data-np="ट्र्याक क: व्यापार दर्ता (चरण १-६)">Track A: Business registration (Steps 1–6)</h3><p class="tr" data-np="OCR को CAMIS पोर्टल मार्फत फर्म/कम्पनी दर्ता, PAN, वडा कार्यालय दर्ता।">Firm/company registration via OCR's CAMIS portal, PAN, ward office registration.</p></div>
+      <div class="card"><h3 class="tr" data-np="ट्र्याक ख: डीडीसी आवेदन (चरण ७-१०)">Track B: DDC application (Steps 7–10)</h3><p class="tr" data-np="सूचना निगरानी, योग्यता, साइट, सुरक्षा जमानत, र सम्झौता।">Notice monitoring, eligibility, site, security deposit, and agreement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 STEP 1-2 -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">24</span><span class="tr" data-np="ट्र्याक क · चरण १-२">Track A · Step 1–2</span></div>
+    <h2 class="head tr" data-np="नाम आरक्षण र दस्तावेज तयारी">Reserve the name and prepare documents</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="चरण १ — CAMIS मा नाम आरक्षण">Step 1 — Reserve the name on CAMIS</h3><p class="tr" data-np="कम्पनी दर्ता कार्यालय (OCR) को CAMIS पोर्टलमा खाता खोली अंग्रेजी र नेपाली दुवैमा प्रस्तावित नाम (अधिकतम ३ विकल्प) पेश गर्नुहोस्। 'नेपाल', 'बैंक' जस्ता प्रतिबन्धित शब्द बेगर। स्वीकृतिमा १-३ कार्यदिन लाग्छ।">Create an account on the OCR's CAMIS portal and submit up to 3 proposed names (in both English and Nepali). Avoid restricted words like "Nepal" or "Bank". Approval typically takes 1–3 working days.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="चरण २ — प्रबन्धपत्र र नियमावली तयार गर्नुहोस्">Step 2 — Prepare MOA &amp; AOA</h3><p class="tr" data-np="प्रबन्धपत्र (Memorandum of Association) र नियमावली (Articles of Association), साझेदार/शेयरधनीको विवरण, नागरिकताको प्रतिलिपि तयार गर्नुहोस्। ढाँचामा त्रुटिले ढिलाइ हुने भएकाले वकिल वा परामर्शदातासँग समीक्षा गराउनु उपयुक्त हुन्छ।">Draft the Memorandum of Association (MOA) and Articles of Association (AOA), plus promoter/shareholder details and citizenship copies. Formatting errors are the top cause of delay — a lawyer or consultant review helps.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 STEP 3-4 -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">25</span><span class="tr" data-np="ट्र्याक क · चरण ३-४">Track A · Step 3–4</span></div>
+    <h2 class="head tr" data-np="OCR मा पेश र प्रमाणपत्र प्राप्ति">Submit to OCR and get the certificate</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="चरण ३ — दस्तावेज अपलोड र भुक्तानी">Step 3 — Upload documents &amp; pay</h3><p class="tr" data-np="CAMIS पोर्टलमा MOA/AOA, निर्देशक विवरण, र नागरिकता अपलोड गर्नुहोस्; अनुमोदित पुँजीका आधारमा दर्ता शुल्क (रु १,००० देखि रु ४३,०००+) अनलाइन तिर्नुहोस्।">Upload MOA/AOA, director details, and citizenship documents on the CAMIS portal; pay the registration fee online (NPR 1,000 to 43,000+, based on authorized capital).</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="चरण ४ — प्रमाणपत्र प्राप्ति">Step 4 — Receive the certificate</h3><p class="tr" data-np="OCR ले परीक्षण र प्रमाणीकरण पछि इलेक्ट्रोनिक रूपमा कम्पनी दर्ता प्रमाणपत्र जारी गर्छ — सामान्यतया ७-१० दिनभित्र।">OCR reviews and verifies, then issues the company registration certificate electronically — typically within 7–10 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 STEP 5-6 -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">26</span><span class="tr" data-np="ट्र्याक क · चरण ५-६">Track A · Step 5–6</span></div>
+    <h2 class="head tr" data-np="PAN/VAT र वडा कार्यालय दर्ता">PAN/VAT and ward office registration</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="चरण ५ — आन्तरिक राजस्व विभागमा PAN">Step 5 — PAN at Inland Revenue Department</h3><p class="tr" data-np="दर्ता प्रमाणपत्र प्रयोग गरी IRD मा स्थायी लेखा नम्बर (PAN) आवेदन दिनुहोस् — सबै कम्पनीका लागि अनिवार्य। वार्षिक कारोबार रु ५० लाख नाघे VAT दर्ता पनि गर्नुपर्छ।">Apply for a Permanent Account Number (PAN) at IRD using the certificate — mandatory for all companies. VAT registration becomes mandatory once annual turnover crosses NPR 50 lakh.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="चरण ६ — स्थानीय वडा/नगरपालिका दर्ता">Step 6 — Local ward / municipality registration</h3><p class="tr" data-np="वालिङ नगरपालिकाको सम्बन्धित वडा कार्यालयमा व्यापार सञ्चालन स्वीकृति र व्यवसाय कर दर्ता गर्नुहोस्।">Register for a local business operation permit and business tax at the relevant Waling Municipality ward office.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 STEP 7 -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">27</span><span class="tr" data-np="ट्र्याक ख · चरण ७">Track B · Step 7</span></div>
+    <h2 class="head tr" data-np="डीडीसी सूचना निगरानी र योग्यता पुष्टि">Track DDC notices and confirm eligibility</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="आधिकारिक सूचना निगरानी">Watch official notices</h3><p class="tr" data-np="डीडीसीले क्षेत्रगत वितरक/आउटलेट सूचना प्रकाशित गर्छ (जस्तै भक्तपुर वितरण सूचना, २०२६)। ddc.gov.np/notices र पोखरा दुग्ध आपूर्ति योजना कार्यालय दुवै हेर्नुहोस्, किनकि वालिङ/स्याङ्जा-विशेष सूचना अझै राष्ट्रिय स्तरमा नआएको हुन सक्छ।">DDC publishes area-wise distributorship/outlet notices (e.g. its 2026 Bhaktapur notice). Monitor both ddc.gov.np/notices and the Pokhara Milk Supply Scheme office directly, since a Waling/Syangja-specific call may not yet be listed nationally.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="योग्यता पुष्टि">Confirm eligibility</h3><p class="tr" data-np="सामान्य मापदण्ड: नेपाली नागरिकता, दर्ता भएको फर्म/कम्पनी, सोही क्षेत्रमा प्रतिस्पर्धी वितरण नभएको, र सुरक्षा जमानत धान्न सक्ने आर्थिक क्षमता। सही मापदण्ड प्रत्येक सूचनामा फरक हुन्छ।">Typical criteria: Nepali citizenship, a registered firm, no conflicting distributorship in the same territory, and financial capacity to hold a security deposit. Exact criteria vary per notice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 STEP 8 -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">28</span><span class="tr" data-np="ट्र्याक ख · चरण ८">Track B · Step 8</span></div>
+    <h2 class="head tr" data-np="साइट छनोट र औपचारिक आवेदन">Site selection and formal application</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="साइट छनोट">Site selection</h3><p class="tr" data-np="मुख्य सडक/बजार दृश्यता, चिलर र काउन्टरका लागि पर्याप्त ठाउँ, सुरक्षित बिजुली लोड भएको स्थान पहिचान गर्नुहोस्। डीडीसीले साइट उपयुक्तताको अन्तिम निर्णय आफैंमा राख्छ — आवेदनले स्वीकृति सुनिश्चित गर्दैन।">Identify a main-road/bazaar-visible location with room for a chiller and counter, and safe electricity load. DDC retains sole discretion on suitability — applying does not guarantee approval.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="आवेदन पेश">Submit the application</h3><p class="tr" data-np="क्षेत्र सूचनासँगै जारी भएको तोकिएको फारम, फर्म दर्ता कागजात, PAN/VAT, प्रवर्तक/साझेदारको नागरिकता, साइट स्केच वा लिज सम्झौता, र आर्थिक स्थिति विवरण संलग्न गर्नुहोस्।">Complete DDC's prescribed application form with firm registration papers, PAN/VAT, citizenship documents, a site sketch or lease agreement, and a financial statement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 STEP 9 -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">29</span><span class="tr" data-np="ट्र्याक ख · चरण ९">Track B · Step 9</span></div>
+    <h2 class="head tr" data-np="सुरक्षा जमानत र सञ्चालन सम्झौता">Security deposit and the operating agreement</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="सुरक्षा जमानत / बैंक ग्यारेन्टी">Security deposit / bank guarantee</h3><p class="tr" data-np="अपेक्षित मासिक उठाव परिमाणका आधारमा डीडीसीले सुरक्षा जमानत वा बैंक ग्यारेन्टी विरुद्ध स्टक जारी गर्छ — डीडीसीका सबै वितरण सूचनामा मानक अभ्यास।">DDC issues stock against a security deposit or bank guarantee sized to expected monthly lifting volume — standard across DDC's distributorship notices.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="सम्झौतामा हस्ताक्षर">Sign the agreement</h3><p class="tr" data-np="क्षेत्र, न्यूनतम उठाव, मार्जिन संरचना, ब्रान्डिङ दायित्व, र समाप्ति सर्तहरू समावेश भएको औपचारिक सम्झौता। मार्जिन र न्यूनतम-उठाव धाराहरू ध्यानपूर्वक पढ्नुहोस्।">A formal contract covering territory, minimum lifting volumes, margin structure, branding obligations, and termination conditions. Read the margin and minimum off-take clauses carefully.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 STEP 10 -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">30</span><span class="tr" data-np="ट्र्याक ख · चरण १०">Track B · Step 10</span></div>
+    <h2 class="head tr" data-np="फिट-आउट र सुरुवात">Fit-out and launch</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="पसल फिट-आउट">Store fit-out</h3><p class="tr" data-np="कोल्ड चेन (डिस्प्ले/ब्याकअप चिलर), डीडीसी ब्रान्डिङ, तौल/बिलिङ सेटअप, र कर्मचारी भर्ना। डीडीसी समर्पित आउटलेटले केवल डीडीसी उत्पादन राख्ने भएकाले सोहीअनुसार लेआउट योजना गर्नुहोस्।">Cold chain (display + backup chiller), DDC branding, weighing/billing setup, and staff hire. Plan the layout for DDC-exclusive stock, not a mixed general store.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="सुरुवात र निरन्तर सञ्चालन">Launch &amp; ongoing operations</h3><p class="tr" data-np="योजनाको प्रेषण तालिका अनुसार दैनिक/वैकल्पिक-दिन स्टक अर्डर, सम्झौता अनुसार नगद/डिजिटल फर्छ्यौट, र योजना कार्यालयमा नियमित प्रतिवेदन।">Daily/alternate-day stock ordering per the scheme's dispatch schedule, cash/digital settlement per agreement, and periodic reporting to the scheme office.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 REGISTRATION TABLE -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">31</span><span class="tr" data-np="दर्ता आवश्यकता">Registration Requirements</span></div>
+    <h2 class="head tr" data-np="डीडीसीले सम्झौता गर्नु अघि चाहिने औपचारिक दर्ता">Formal registrations, before DDC will sign a contract</h2>
+    <table class="plain">
+      <tr><th class="tr" data-np="दर्ता">Registration</th><th class="tr" data-np="निकाय">Authority</th><th class="tr" data-np="किन आवश्यक">Why needed</th></tr>
+      <tr><td class="tr" data-np="फर्म/कम्पनी दर्ता">Firm / company registration</td><td class="tr" data-np="कम्पनी दर्ता कार्यालय (OCR), वा एकल स्वामित्वका लागि वडा कार्यालय">OCR, or Ward Office for a sole proprietorship</td><td class="tr" data-np="डीडीसीले दर्ता भएको कानूनी निकायसँग मात्र सम्झौता गर्छ">DDC contracts with a registered legal entity</td></tr>
+      <tr><td class="tr" data-np="PAN (र आवश्यक भए VAT)">PAN (and VAT if required)</td><td class="tr" data-np="आन्तरिक राजस्व विभाग">Inland Revenue Department</td><td class="tr" data-np="बीजक र खरिद सम्झौताका लागि आवश्यक">Required for invoicing and the purchase agreement</td></tr>
+      <tr><td class="tr" data-np="स्थानीय व्यापार सञ्चालन स्वीकृति">Local trade operation permit</td><td class="tr" data-np="वालिङ नगरपालिका / पोखरा महानगरपालिका">Waling Municipality / Pokhara Metropolitan</td><td class="tr" data-np="साइटमा खुद्रा खाद्य आउटलेट सञ्चालनको कानूनी अनुमति">Legal permission to operate a food retail outlet at the site</td></tr>
+      <tr><td class="tr" data-np="खाद्य स्वच्छता प्रमाणपत्र">Food hygiene clearance</td><td class="tr" data-np="खाद्य प्रविधि तथा गुण नियन्त्रण विभाग">Dept. of Food Technology &amp; Quality Control</td><td class="tr" data-np="नाशवान दुग्ध पदार्थ ह्यान्डल गर्न अनिवार्य">Mandatory for handling perishable dairy products</td></tr>
+      <tr><td class="tr" data-np="डीडीसी वितरण/आउटलेट सम्झौता">DDC distributorship / outlet agreement</td><td class="tr" data-np="डीडीसी — पोखरा दुग्ध आपूर्ति योजना">DDC — Pokhara Milk Supply Scheme</td><td class="tr" data-np="वास्तविक स्टक आपूर्ति अख्तियार गर्ने व्यापारिक सम्झौता">The commercial contract that authorises stock supply</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 32 READINESS CHECKLIST -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">32</span><span class="tr" data-np="तयारी सूची">Readiness Checklist</span></div>
+    <h2 class="head tr" data-np="नयाँ आउटलेटलाई के-के चाहिन्छ">What a new outlet needs, in one list</h2>
+    <div class="grid2">
+      <ul class="check">
+        <li class="tr" data-np="१५०–४०० वर्ग फिट पसल, मुख्य सडक/बजार-मुखी">Shop premises, 150–400 sq ft, main-road facing</li>
+        <li class="tr" data-np="चिलरका लागि पर्याप्त क्षमताको भरपर्दो बिजुली जडान">Reliable electricity sized for a chiller</li>
+        <li class="tr" data-np="कोल्ड स्टोरेज: डिस्प्ले चिलर + आइसक्रिमका लागि ब्याकअप फ्रिजर">Cold storage: display chiller + backup freezer</li>
+        <li class="tr" data-np="डीडीसी ब्रान्डिङ मार्गदर्शन अनुरूप साइनेज र भित्री सजावट">Signage and interior matching DDC branding guidelines</li>
+        <li class="tr" data-np="तौल मेसिन, बिलिङ प्रणाली, नगद/डिजिटल भुक्तानी सेटअप">Weighing scale, billing system, payment setup</li>
+      </ul>
+      <ul class="check">
+        <li class="tr" data-np="स्वच्छता र स्टक घुमाउने (FIFO) तालिम पाएका १-३ काउन्टर कर्मचारी">1–3 counter staff, trained on hygiene and FIFO stock rotation</li>
+        <li class="tr" data-np="स्थानीय वडा-स्तरीय व्यापार दर्ता र खाद्य स्वच्छता स्वीकृति">Local ward-level trade registration and food hygiene clearance</li>
+        <li class="tr" data-np="सुरक्षा जमानत र पहिलो स्टक उठावका लागि कार्यशील पुँजी">Working capital to cover the security deposit and first stock lift</li>
+        <li class="tr" data-np="छोटो अवधिका वस्तुका लागि खेर जाने व्यवस्थापन योजना">Waste/spoilage handling plan for short shelf-life SKUs</li>
+        <li class="tr" data-np="स्थानीय अनलाइन अर्डर पूरा गर्न साइकल/स्कुटर डेलिभरी क्षमता">Delivery capability if fulfilling local online orders</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 33 SETUP COST -->
+<section class="slide crimson">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">33</span><span class="tr" data-np="भाग ५ · लागत अनुमान">Part V · Cost Estimation</span></div>
+    <h2 class="head tr" data-np="अनुमानित सुरुवाती लागत — वालिङ/पोखरा-स्तरको आउटलेट">Illustrative setup cost — Waling / Pokhara-scale outlet</h2>
+    <table class="plain">
+      <tr><th class="tr" data-np="वस्तु">Item</th><th class="tr" data-np="अनुमान (नेपाली रुपैयाँ)">Estimate (NPR)</th><th class="tr" data-np="लाखमा (१ लाख = १,००,०००)">In lakh</th></tr>
+      <tr><td class="tr" data-np="डीडीसीलाई सुरक्षा जमानत / बैंक ग्यारेन्टी">Security deposit / bank guarantee to DDC</td><td>3,00,000 – 8,00,000</td><td>~3–8</td></tr>
+      <tr><td class="tr" data-np="पहिलो स्टक उठाव (सुरुवाती सामग्री)">First stock lift (opening inventory)</td><td>1,00,000 – 2,50,000</td><td>~1–2.5</td></tr>
+      <tr><td class="tr" data-np="पसल लिज अग्रिम + ३-६ महिना भाडा">Shop lease advance + 3–6 months' rent</td><td>1,20,000 – 3,00,000</td><td>~1.2–3</td></tr>
+      <tr><td class="tr" data-np="डिस्प्ले चिलर + ब्याकअप फ्रिजर">Display chiller + backup freezer</td><td>1,50,000 – 3,00,000</td><td>~1.5–3</td></tr>
+      <tr><td class="tr" data-np="भित्री सजावट, काउन्टर र साइनेज/ब्रान्डिङ">Interior fit-out, counter &amp; signage/branding</td><td>1,00,000 – 2,00,000</td><td>~1–2</td></tr>
+      <tr><td class="tr" data-np="तौल मेसिन, बिलिङ/POS, अन्य उपकरण">Weighing scale, billing/POS, misc. equipment</td><td>30,000 – 60,000</td><td>~0.3–0.6</td></tr>
+      <tr><td class="tr" data-np="दर्ता, अनुमतिपत्र र स्वच्छता स्वीकृति">Registrations, permits &amp; hygiene clearance</td><td>15,000 – 35,000</td><td>~0.15–0.35</td></tr>
+      <tr><td class="tr" data-np="कार्यशील पुँजी बफर (१ महिना सञ्चालन खर्च)">Working capital buffer (1 month operating costs)</td><td>80,000 – 1,50,000</td><td>~0.8–1.5</td></tr>
+      <tr class="total"><td class="tr" data-np="कुल अनुमानित सुरुवाती पुँजी">Total estimated setup capital</td><td>9,00,000 – 20,00,000</td><td>~9–20</td></tr>
+    </table>
+    <p class="note tr" data-np="यी योजना-स्तरका अनुमान हुन्, नेपालका साना खुद्रा दुग्ध व्यवसायको सामान्य लागत र डीडीसीको ज्ञात सुरक्षा जमानत अभ्यासबाट निर्माण गरिएको — डीडीसीले वालिङ/पोखरा आउटलेटका लागि आधिकारिक शुल्क तालिका प्रकाशित गरेको छैन। पुँजी लगानी अघि लिखित रूपमा वास्तविक अंक माग्नुहोस्।">These are planning-stage estimates built from typical Nepal small-retail dairy costs and DDC's known deposit practice — DDC has not published an official fee schedule for a Waling/Pokhara outlet. Request the real figures in writing before committing capital.</p>
+  </div>
+</section>
+
+<!-- 34 MONTHLY COST -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">34</span><span class="tr" data-np="मासिक सञ्चालन लागत">Monthly Operating Cost</span></div>
+    <h2 class="head tr" data-np="काउन्टर खुला राख्न कति खर्च लाग्छ">What it costs to keep the counter open</h2>
+    <table class="plain">
+      <tr><th class="tr" data-np="वस्तु">Item</th><th class="tr" data-np="अनुमान (नेरु/महिना)">Estimate (NPR/month)</th></tr>
+      <tr><td class="tr" data-np="पसल भाडा">Shop rent</td><td>15,000 – 35,000</td></tr>
+      <tr><td class="tr" data-np="कर्मचारी (१-३ जना)">Staff (1–3 people)</td><td>30,000 – 70,000</td></tr>
+      <tr><td class="tr" data-np="बिजुली (चिलर-भारी लोड)">Electricity (chiller-heavy load)</td><td>4,000 – 8,000</td></tr>
+      <tr><td class="tr" data-np="खेर जाने/घट्ने भत्ता">Spoilage / shrinkage allowance</td><td class="tr" data-np="स्टक मूल्यको ३-५%">3–5% of stock value</td></tr>
+      <tr><td class="tr" data-np="विविध (प्याकेजिङ, ढुवानी थप)">Miscellaneous (packaging, transport top-ups)</td><td>3,000 – 6,000</td></tr>
+      <tr class="total"><td class="tr" data-np="अनुमानित मासिक खर्च (स्टक खरिद बाहेक)">Estimated monthly overhead (excl. stock purchase)</td><td>~55,000 – 1,20,000</td></tr>
+    </table>
+    <p class="note tr" data-np="स्टक खरिद आफैं दैनिक/साप्ताहिक बिक्रीबाट कार्यशील पुँजी घुम्न थालेपछि पास-थ्रु हुन्छ।">Stock purchase itself is a pass-through once working capital is cycling from sales.</p>
+  </div>
+</section>
+
+<!-- 35 PROFITABILITY -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">35</span><span class="tr" data-np="नाफा सम्भावना">Profitability Outlook</span></div>
+    <h2 class="head tr" data-np="ब्रेकइभनको मोटामोटी बाटो">A rough path to breakeven</h2>
+    <div class="grid2">
+      <div class="card"><h3 class="tr" data-np="अनुमानित परिदृश्य">Illustrative scenario</h3><p class="tr" data-np="औसत मिश्रित खुद्रा मार्जिन ~१०-१२% मा, दैनिक रु १५,०००-२५,००० बिक्री हुने आउटलेटले मासिक करिब रु ४५,०००-९०,००० सकल मार्जिन बनाउँछ — भाडा, कर्मचारी र खर्च रु ५५,०००-१,२०,००० अघि नै।">At an average blended margin of ~10–12%, an outlet turning over NPR 15,000–25,000 daily generates roughly NPR 45,000–90,000 gross margin per month — before overheads of NPR 55,000–1,20,000.</p></div>
+      <div class="card"><h3 class="tr" data-np="इमानदार पढाइ">Reading it honestly</h3><p class="tr" data-np="निम्न सीमामा, वालिङ-स्तरको आउटलेट सुरुमा लगभग ब्रेकइभनमा चल्न सक्छ; पोखराको पर्यटन-निर्देशित माग बढी आरामदायक मार्जिनको बाटो हो। संस्थागत/थोक खाता सुरुमै लक्षित गर्नुपर्छ।">At the lower end, a Waling-scale outlet may run near breakeven initially; Pokhara's tourism-driven demand is the more likely path to comfortable margin. Pursue institutional/bulk accounts early.</p></div>
+    </div>
+    <p class="note tr" data-np="केवल अनुमानित — डीडीसीको वास्तविक मार्जिन तालिका र न्यूनतम उठाव सर्त प्राप्त भएपछि उचित एकाइ-अर्थशास्त्र मोडेल बनाउनुहोस्।">Illustrative only — build a proper unit-economics model once DDC's actual margin schedule is in hand.</p>
+  </div>
+</section>
+
+<!-- 36 FUNDING OPTIONS -->
+<section class="slide dark">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">36</span><span class="tr" data-np="पुँजी स्रोत">Funding Options</span></div>
+    <h2 class="head tr" data-np="सुरुवाती पुँजी कहाँबाट जुटाउने">Where the setup capital could come from</h2>
+    <div class="grid3">
+      <div class="card"><h3 class="tr" data-np="व्यक्तिगत बचत / परिवार">Personal savings / family</h3><p class="tr" data-np="ब्याजरहित, सबैभन्दा छिटो — तर पूर्ण जोखिम स्वयंले उठाउनुपर्ने।">Interest-free, fastest to access — but full risk sits with you.</p></div>
+      <div class="card"><h3 class="tr" data-np="वाणिज्य बैंक व्यवसाय ऋण">Commercial bank business loan</h3><p class="tr" data-np="धितो (जग्गा/घर) आवश्यक हुन सक्छ; व्यवसाय योजना र नगद प्रवाह प्रक्षेपण चाहिन्छ।">May require collateral (land/house); needs a business plan and cash-flow projection.</p></div>
+      <div class="card"><h3 class="tr" data-np="सहकारी संस्था ऋण">Cooperative society loan</h3><p class="tr" data-np="वालिङमा स्थानीय सहकारी सक्रिय छन् — साना व्यवसायीका लागि पहुँचयोग्य हुन सक्छ।">Local cooperatives are active in Waling — often more accessible for small operators.</p></div>
+    </div>
+    <p class="note tr" data-np="कुनै पनि ऋण स्रोत अन्तिम रूप दिनु अघि ब्याजदर, धितो सर्त र मासिक किस्ता आउटलेटको मासिक नगद प्रवाह अनुमानसँग तुलना गर्नुहोस्।">Before finalising any loan source, compare interest rates, collateral terms, and monthly instalments against the outlet's projected monthly cash flow.</p>
+  </div>
+</section>
+
+<!-- 37 BREAKEVEN TABLE -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">37</span><span class="tr" data-np="ब्रेकइभन परिदृश्य">Breakeven Scenarios</span></div>
+    <h2 class="head tr" data-np="दैनिक बिक्रीले मासिक नतिजा कसरी तय गर्छ">How daily sales shape the monthly outcome</h2>
+    <table class="plain">
+      <tr><th class="tr" data-np="दैनिक बिक्री">Daily sales</th><th class="tr" data-np="मासिक सकल मार्जिन (~११%)">Monthly gross margin (~11%)</th><th class="tr" data-np="मासिक खर्चपछि नतिजा">Result after monthly overhead</th></tr>
+      <tr><td class="tr" data-np="रु १०,०००">NPR 10,000</td><td class="tr" data-np="~रु ३३,०००">~NPR 33,000</td><td class="tr" data-np="घाटामा — खर्च ननाघ्ने">Below breakeven — doesn't cover overhead</td></tr>
+      <tr><td class="tr" data-np="रु १८,०००">NPR 18,000</td><td class="tr" data-np="~रु ५९,०००">~NPR 59,000</td><td class="tr" data-np="मध्यम दायरामा ब्रेकइभन नजिक">Near breakeven, mid-range overhead</td></tr>
+      <tr><td class="tr" data-np="रु २५,०००+">NPR 25,000+</td><td class="tr" data-np="~रु ८२,०००+">~NPR 82,000+</td><td class="tr" data-np="आरामदायक नाफा दायरा">Comfortable profit range</td></tr>
+    </table>
+    <p class="note tr" data-np="होटल/रेस्टुरेन्ट थोक खाताले दैनिक बिक्रीलाई माथिल्लो दायरामा छिटो पुर्‍याउन सक्छ।">Hotel/restaurant bulk accounts are the fastest way to push daily sales into the upper range.</p>
+  </div>
+</section>
+
+<!-- 38 ROADMAP -->
+<section class="slide crimson">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">38</span><span class="tr" data-np="भाग ६ · कार्ययोजना">Part VI · Roadmap</span></div>
+    <h2 class="head tr" data-np="निर्णयदेखि सुरुवातसम्म ९० दिन">A 90-day path from decision to launch</h2>
+    <div class="drip-rail">
+      <div class="drip-step"><h3 class="tr" data-np="हप्ता १-२ — अवसर पुष्टि">Weeks 1–2 — Confirm the opportunity</h3><p class="tr" data-np="पोखरा दुग्ध आपूर्ति योजना कार्यालयलाई सिधै सम्पर्क गरी वालिङ/स्याङ्जाका लागि सूचना खुला वा आगामी छ कि सोध्नुहोस्।">Contact the Pokhara Milk Supply Scheme office directly; ask whether a Waling/Syangja notice is open or upcoming.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="हप्ता ३-४ — निकाय दर्ता">Weeks 3–4 — Register the entity</h3><p class="tr" data-np="फर्म/कम्पनी दर्ता गर्नुहोस्, PAN प्राप्त गर्नुहोस्, र सुरक्षा जमानत राख्ने व्यापार बैंक खाता खोल्नुहोस्।">Register the firm/company, obtain PAN, and open the business bank account.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="हप्ता ५-७ — साइट सुरक्षित र आवेदन">Weeks 5–7 — Secure the site &amp; apply</h3><p class="tr" data-np="छनोट गरिएको साइटको लिज वा सहमतिपत्र पक्का गर्नुहोस्; सबै सहायक कागजातसहित डीडीसी आवेदन पेश गर्नुहोस्।">Lock in a lease for the shortlisted site; submit DDC's application with supporting documents.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="हप्ता ८-१० — सम्झौता र जमानत">Weeks 8–10 — Contract &amp; deposit</h3><p class="tr" data-np="वितरण/आउटलेट सम्झौतामा हस्ताक्षर, सुरक्षा जमानत जम्मा, र पहिलो स्टक अर्डर।">Sign the agreement, post the security deposit, place the first stock order.</p></div>
+      <div class="drip-step"><h3 class="tr" data-np="हप्ता ११-१३ — फिट-आउट र सुरुवात">Weeks 11–13 — Fit-out &amp; launch</h3><p class="tr" data-np="चिलर/ब्रान्डिङ जडान, कर्मचारी भर्ना र तालिम, स्थानीय स्वीकृति प्राप्ति, काउन्टर खोल्ने।">Install chiller/branding, hire and train staff, obtain local clearance, open the counter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 39 SOURCES & CONTACTS -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">39</span><span class="tr" data-np="स्रोत र सम्पर्क">Sources &amp; Contacts</span></div>
+    <h2 class="head tr" data-np="यो प्रतिवेदन केमा आधारित छ, र अर्को कदम">What this deck is built on, and the next step</h2>
+    <div class="grid2">
+      <div>
+        <ul class="check" style="font-size:12.5px;">
+          <li class="tr" data-np="OnlineKhabar, Radio Nepal, myRepublica — डीडीसी आउटलेट विस्तार समाचार (२०२६)">OnlineKhabar, Radio Nepal, myRepublica — DDC outlet expansion coverage (2026)</li>
+          <li class="tr" data-np="ddc.gov.np — आधिकारिक सूचना, भक्तपुर वितरण आवेदन ढाँचा">ddc.gov.np — official notices, incl. Bhaktapur distributorship format</li>
+          <li class="tr" data-np="Wikipedia — डीडीसी, नेपाल डेरी, स्याङ्जा जिल्ला, वालिङ नगरपालिका">Wikipedia — DDC, Nepal Dairy, Syangja District, Waling Municipality</li>
+          <li class="tr" data-np="walingmun.gov.np, profile.walingmun.gov.np, nepalarchives.com — वालिङ प्रोफाइल तथ्याङ्क">walingmun.gov.np, profile.walingmun.gov.np, nepalarchives.com — Waling profile data</li>
+          <li class="tr" data-np="OCR CAMIS पोर्टल मार्गदर्शन — bizsewa.com, edunepal.com, lawinpartners.com (२०२६)">OCR CAMIS process guides — bizsewa.com, edunepal.com, lawinpartners.com (2026)</li>
+        </ul>
+        <p class="note tr" data-np="यो एक स्वतन्त्र सम्भाव्यता प्रतिवेदन हो, डीडीसीको आधिकारिक कागजात होइन। 'अनुमान' चिह्नित सबै लागत योजना-स्तरका मान्यता हुन्।">This is an independent feasibility brief, not an official DDC document. All figures marked "estimate" are planning assumptions.</p>
+      </div>
+      <div class="card">
+        <h3 class="tr" data-np="डीडीसी मुख्य कार्यालय">DDC Head Office</h3>
+        <p class="tr" data-np="लैंचौर, काठमाडौं, नेपाल। फोन: ४५११७१०/४५१३६९६/४५१०४८९/४५११३९७। इमेल: info@dairydev.com.np। सूचना: ddc.gov.np/notices">Lainchour, Kathmandu, Nepal. Phone: 4511710/4513696/4510489/4511397. Email: info@dairydev.com.np. Notices: ddc.gov.np/notices</p>
+        <div class="divider"></div>
+        <h3 class="tr" data-np="अर्को कदम">Next step</h3>
+        <p class="tr" data-np="पोखरा दुग्ध आपूर्ति योजना कार्यालयलाई फोन वा भ्रमण गरी वालिङ/स्याङ्जा क्षेत्रका लागि आउटलेट/वितरण अवसरबारे सोध्नुहोस्।">Call or visit the Pokhara Milk Supply Scheme office directly to ask about outlet/distributorship opportunities for the Waling/Syangja area.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 40 CLOSING -->
+<section class="slide cover">
+  <svg class="ridge" viewBox="0 0 1200 140" preserveAspectRatio="none"><polyline points="0,140 0,90 90,50 180,80 260,30 340,70 430,20 520,65 610,35 700,75 800,25 900,60 1000,15 1080,55 1160,30 1200,60 1200,140" fill="none" stroke="#C8963E" stroke-width="2" opacity="0.55"/><polyline points="0,140 0,110 120,75 240,100 360,60 480,95 600,55 720,90 840,50 960,85 1080,45 1200,80 1200,140" fill="#12291F" stroke="none" opacity="0.9"/></svg>
+  <div class="slide-inner" style="padding-bottom:70px;">
+    <div class="eyebrow"><span class="num">40</span><span class="tr" data-np="समापन">Closing</span></div>
+    <h1 class="title tr" data-np="विश्वसनीय ब्रान्ड, खुला अवसर, र एउटा फोन कल जति नजिक।" style="font-size:clamp(28px,3.8vw,46px);">A trusted brand, an open runway, and one phone call away.</h1>
+    <p class="lede tr" data-np="वालिङ र पोखरा दुवै डीडीसीको भनिएको विस्तार मार्गमा पर्छन्। अर्को ठोस कदम पोखरा दुग्ध आपूर्ति योजना कार्यालयसँग सिधा कुराकानी हो — त्यसपछिको सबै कुरा तिनीहरूले वास्तवमा प्रस्ताव गर्ने सर्तमा निर्भर हुन्छ।">Waling and Pokhara both sit inside DDC's stated expansion path. The next concrete action is a direct conversation with the Pokhara Milk Supply Scheme office — everything after that depends on the terms they actually offer.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const deck = document.getElementById('deck');
+const dotsWrap = document.getElementById('navdots');
+const counter = document.getElementById('counter');
+slides.forEach((s)=>{ const b=document.createElement('button'); b.addEventListener('click',()=>s.scrollIntoView({behavior:'smooth'})); dotsWrap.appendChild(b); });
+const dots = dotsWrap.querySelectorAll('button');
+function updateActive(){
+  let idx=0, minDist=Infinity;
+  slides.forEach((s,i)=>{ const d=Math.abs(s.getBoundingClientRect().top); if(d<minDist){minDist=d; idx=i;} });
+  dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
+  counter.textContent = String(idx+1).padStart(2,'0') + ' / ' + slides.length;
+  return idx;
+}
+deck.addEventListener('scroll', ()=>requestAnimationFrame(updateActive));
+updateActive();
+function goRel(delta){ const idx=updateActive(); const t=Math.min(Math.max(idx+delta,0),slides.length-1); slides[t].scrollIntoView({behavior:'smooth'}); }
+document.getElementById('nextBtn').addEventListener('click',()=>goRel(1));
+document.getElementById('prevBtn').addEventListener('click',()=>goRel(-1));
+window.addEventListener('keydown',(e)=>{
+  if(['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); goRel(1); }
+  if(['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); goRel(-1); }
+});
+
+// i18n toggle
+const trEls = document.querySelectorAll('.tr');
+trEls.forEach(el=>{ if(!el.dataset.en) el.dataset.en = el.textContent; });
+let lang='en';
+const langBtn = document.getElementById('langBtn');
+function applyLang(){
+  trEls.forEach(el=>{ el.textContent = lang==='en' ? el.dataset.en : (el.dataset.np || el.dataset.en); });
+  document.documentElement.lang = lang==='en' ? 'en' : 'ne';
+  langBtn.textContent = lang==='en' ? 'नेपालीमा हेर्नुहोस्' : 'View in English';
+}
+langBtn.addEventListener('click', ()=>{ lang = lang==='en' ? 'np' : 'en'; applyLang(); });
+applyLang();
+</script>
+</body>
+</html>
