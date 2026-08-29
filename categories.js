@@ -120,6 +120,17 @@ const posts = [
     readTime: '4 min read',
     url: 'research/ddc-outlet.html'
   }
+  ,
+  {
+    id: 'nepal-hindu-ritual-reference01',
+    title: 'NEPAL HINDU RITUAL REFERENCE01',
+    excerpt: 'Fifty pujas, festivals, family programs, and life-cycle observances connected to Nepali Hindu practice.',
+    category: 'research',
+    image: 'https://picsum.photos/seed/nepal-ritual/600/400',
+    date: 'Aug 30, 2026',
+    readTime: '—',
+    url: 'https://pujaatlas-qvxwqccg.manus.space?title=NEPAL%20HINDU%20RITUAL%20REFERENCE01&excerpt=Fifty%20pujas%2C%20festivals%2C%20family%20programs%2C%20and%20life-cycle%20observances%20connected%20to%20Nepali%20Hindu%20practice.&source=https%3A%2F%2Fpujaatlas-qvxwqccg.manus.space%2Fsources'
+  }
 ];
 
 function getCategory(id) {
@@ -133,19 +144,21 @@ function getPostsByCategory(categoryId) {
 
 function createCardHTML(post, options = {}) {
   const cat = getCategory(post.category);
+  const isExternal = /^https?:\/\//.test(post.url);
+  const linkAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
   const showDate = options.showDate !== false;
   const layout = options.layout || 'grid';
 
   if (layout === 'list') {
     return `
       <article class="glass-card p-6 flex flex-col md:flex-row gap-6 items-center relative group">
-        <a href="${post.url}" class="absolute inset-0 z-10"><span class="sr-only">Read article</span></a>
+        <a href="${post.url}" class="absolute inset-0 z-10"${linkAttrs}><span class="sr-only">Read article</span></a>
         <img src="${post.image}" class="w-full md:w-64 h-48 object-cover rounded-xl" alt="${cat.name}">
         <div class="flex-1">
           <span class="text-xs font-bold ${cat.badgeClass} uppercase tracking-wider">${cat.name}</span>
           <h3 class="text-2xl font-bold mb-2 mt-1">${post.title}</h3>
           <p class="text-slate-500 mb-4">${post.excerpt}</p>
-          <a href="${post.url}" class="${cat.textClass} font-semibold hover:underline relative z-20">Read Article</a>
+          <a href="${post.url}" class="${cat.textClass} font-semibold hover:underline relative z-20"${linkAttrs}>Read Article</a>
         </div>
       </article>
     `;
@@ -153,7 +166,7 @@ function createCardHTML(post, options = {}) {
 
   return `
     <article class="glass-card overflow-hidden group blog-item relative" data-category="${post.category}">
-      <a href="${post.url}" class="absolute inset-0 z-10"><span class="sr-only">Read article</span></a>
+      <a href="${post.url}" class="absolute inset-0 z-10"${linkAttrs}><span class="sr-only">Read article</span></a>
       <div class="h-48 bg-slate-200 overflow-hidden">
         <img src="${post.image}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
       </div>
@@ -163,7 +176,7 @@ function createCardHTML(post, options = {}) {
         <p class="text-slate-500 text-sm mb-4 line-clamp-2">${post.excerpt}</p>
         ${showDate ? `<div class="flex items-center text-xs text-slate-400 mb-3"><i class="far fa-calendar mr-2"></i> ${post.date}</div>` : ''}
         <div class="mt-2 text-right border-t border-slate-100 pt-3">
-          <a href="${post.url}" class="inline-flex items-center text-xs font-semibold ${cat.textClass} hover:opacity-80 transition-colors">
+          <a href="${post.url}" class="inline-flex items-center text-xs font-semibold ${cat.textClass} hover:opacity-80 transition-colors"${linkAttrs}>
             View <i class="fas fa-arrow-right ml-1.5"></i>
           </a>
         </div>
