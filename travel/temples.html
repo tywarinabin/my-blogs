@@ -53,9 +53,9 @@ html.dark .bg-motif{ opacity:.35; }
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
-.brand{ display:flex; align-items:center; gap:10px; }
+.brand{ display:flex; align-items:center; gap:10px; flex:1 1 auto; min-width:0; overflow:hidden; }
 .brand .mark{ width:30px; height:30px; color:var(--vermil); }
-.brand .word{ font-weight:800; font-size:15px; letter-spacing:.2px; display:flex; align-items:center; gap:8px; }
+.brand .word{ font-weight:800; font-size:15px; letter-spacing:.2px; display:flex; align-items:center; gap:8px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .brand .brand-title{ display:none; font-size:15px; }
 .brand .brand-sub{ display:inline-block; font-weight:600; font-size:13px; color:var(--ink-soft); margin-top:0; }
 .brand .brand-sub-np{ display:none; }
@@ -65,7 +65,7 @@ html.dark .bg-motif{ opacity:.35; }
 .pagecounter{ font-size:12px; padding:6px 10px; }
 
 
-.controls{ display:flex; align-items:center; gap:10px; }
+.controls{ display:flex; align-items:center; gap:10px; flex:0 0 auto; margin-left:auto; }
 .back-btn{ display:none; pointer-events:auto; width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; margin-right:8px; }
 .pillbtn{
   display:flex; align-items:center; gap:6px;
@@ -237,6 +237,10 @@ h3.t-name{ font-size:clamp(26px,3.2vw,40px); font-weight:900; margin:0 0 2px; le
   .brand .word{ font-size:14px; }
   .pillbtn span, .pagecounter{ font-size:11px; }
   .botnav .navbtn{ width:40px; height:40px; }
+}
+
+@media (max-width:360px){
+  .pagecounter{ display:none; }
 }
 
 /* Larger screens: show full brand title and longer subtitle */
@@ -896,9 +900,25 @@ document.getElementById('bgMotif').innerHTML = `
   // Initialize i18n for this page
   initI18n('langToggle', { proxyURL: null });
 </script>
-applyLang();
+<script>
+  // Theme toggle: persist and apply
+  (function(){
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const applyTheme = (t)=>{
+      if(t==='dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      if(themeLabel) themeLabel.textContent = (t==='dark') ? 'Dark' : 'Light';
+      try{ localStorage.setItem('siteTheme', t); }catch(e){}
+    };
+    const stored = (function(){ try{ return localStorage.getItem('siteTheme'); }catch(e){return null;} })() || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(stored);
+    if(themeToggle) themeToggle.addEventListener('click', ()=>{
+      const cur = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      applyTheme(cur==='dark' ? 'light' : 'dark');
+    });
+  })();
 
-// theme
 function setTheme(dark){
   document.documentElement.classList.toggle('dark', dark);
   document.getElementById('themeLabel').textContent = dark ? 'Light' : 'Dark';
