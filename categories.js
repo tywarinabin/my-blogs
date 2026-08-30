@@ -91,6 +91,16 @@ const posts = [
     url: 'blog.html#lost-in-the-maldives'
   },
   {
+    id: 'temples-of-nepal-to-visit',
+    title: 'Temples of Nepal to Visit',
+    excerpt: 'A curated guide to Nepal\'s most sacred and picturesque Hindu temples worth visiting across the country.',
+    category: 'travel',
+    image: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=600&h=400&fit=crop',
+    date: 'Aug 30, 2026',
+    readTime: '6 min read',
+    url: 'travel/temples.html'
+  },
+  {
     id: 'mastering-the-perfect-pasta',
     title: 'Mastering the Perfect Pasta',
     excerpt: 'Secrets passed down from generations to make the perfect al dente pasta from scratch.',
@@ -145,7 +155,8 @@ function getPostsByCategory(categoryId) {
 function createCardHTML(post, options = {}) {
   const cat = getCategory(post.category);
   const isExternal = /^https?:\/\//.test(post.url);
-  const linkAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const openInNewTab = !!post.openInNewTab;
+  const linkAttrs = (isExternal || openInNewTab) ? ' target="_blank" rel="noopener noreferrer"' : '';
   const showDate = options.showDate !== false;
   const layout = options.layout || 'grid';
 

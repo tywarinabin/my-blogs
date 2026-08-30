@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sacred Nepal — पवित्र नेपाल</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#FBF6EC; --bg-soft:#F3E8D0; --bg-card:#FFFDF9;
+  --ink:#2A1C12; --ink-soft:#6B5A47;
+  --line:#E5D6B3;
+  --vermil:#A22C3E; --vermil-deep:#7C1F2E;
+  --gold:#C4901E; --gold-soft:#E9C877;
+  --brass:#8C6A2A;
+  --shadow: 0 18px 40px -20px rgba(60,30,10,0.35);
+  --radius: 22px;
+  --page-h: 100vh;
+}
+html.dark{
+  --bg:#15100B; --bg-soft:#1F1810; --bg-card:#20180F;
+  --ink:#F2E6CF; --ink-soft:#B9A583;
+  --line:#3A2C18;
+  --vermil:#D85A6C; --vermil-deep:#B3435A;
+  --gold:#E8B84B; --gold-soft:#F3D384;
+  --brass:#D3A94E;
+  --shadow: 0 24px 60px -20px rgba(0,0,0,0.6);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'DM Sans','Noto Sans Devanagari',sans-serif;
+  background:var(--bg); color:var(--ink);
+  transition:background .5s ease, color .5s ease;
+  overflow-x:hidden;
+}
+::selection{ background:var(--gold-soft); color:var(--vermil-deep); }
+
+/* ---------- decorative bg pattern ---------- */
+.bg-motif{
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+}
+html.dark .bg-motif{ opacity:.35; }
+.bg-motif svg{ width:100%; height:100%; }
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 22px;
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand .mark{ width:30px; height:30px; color:var(--vermil); }
+.brand .word{ font-weight:800; font-size:15px; letter-spacing:.2px; display:flex; align-items:center; gap:8px; }
+.brand .brand-title{ display:none; font-size:15px; }
+.brand .brand-sub{ display:inline-block; font-weight:600; font-size:13px; color:var(--ink-soft); margin-top:0; }
+.brand .brand-sub-np{ display:none; }
+
+/* Mobile-first: keep nav text minimal */
+.pillbtn span{ display:none; }
+.pagecounter{ font-size:12px; padding:6px 10px; }
+
+
+.controls{ display:flex; align-items:center; gap:10px; }
+.back-btn{ display:none; pointer-events:auto; width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:var(--bg-card); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; margin-right:8px; }
+.pillbtn{
+  display:flex; align-items:center; gap:6px;
+  border:1px solid var(--line); background:var(--bg-card);
+  color:var(--ink); border-radius:999px; padding:7px 14px;
+  font-family:inherit; font-weight:600; font-size:12.5px;
+  cursor:pointer; transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.pillbtn:hover{ border-color:var(--gold); box-shadow:var(--shadow); transform:translateY(-1px); }
+.pillbtn:active{ transform:translateY(0); }
+.pillbtn svg{ width:15px; height:15px; }
+.pagecounter{
+  font-variant-numeric:tabular-nums; font-weight:700; font-size:12.5px;
+  color:var(--ink-soft); padding:7px 12px; border:1px solid var(--line);
+  border-radius:999px; background:var(--bg-card); white-space:nowrap;
+}
+
+/* ---------- deck scroller ---------- */
+.deck{
+  position:relative; z-index:1;
+  height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+.deck::-webkit-scrollbar{ width:0; }
+.page{
+  min-height:100vh; width:100%;
+  scroll-snap-align:start; scroll-snap-stop:always;
+  display:flex; flex-direction:column;
+  padding:92px 6vw 60px;
+  position:relative;
+  border-bottom:1px dashed var(--line);
+}
+.page .pageno{
+  position:absolute; bottom:20px; right:6vw; font-size:11px; font-weight:700;
+  color:var(--ink-soft); letter-spacing:1px;
+}
+.page .pageno b{ color:var(--vermil); }
+
+/* ---------- cover ---------- */
+.cover{ align-items:center; justify-content:center; text-align:center; gap:22px; }
+.cover .eyebrow{
+  font-size:12.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); display:flex; align-items:center; gap:10px;
+}
+.cover .eyebrow::before,.cover .eyebrow::after{ content:""; width:34px; height:1px; background:var(--gold); }
+.cover h1{
+  font-size:clamp(48px,9vw,120px); line-height:0.98; margin:0; font-weight:900;
+  letter-spacing:-2px;
+}
+.cover h1 .np{ display:block; font-family:'Noto Sans Devanagari',sans-serif; font-size:.46em; font-weight:700; color:var(--vermil); margin-top:10px; letter-spacing:0;}
+.cover p.sub{ max-width:620px; font-size:17px; color:var(--ink-soft); line-height:1.7; margin:0; }
+.cover .stats{ display:flex; gap:34px; margin-top:14px; flex-wrap:wrap; justify-content:center;}
+.cover .stat b{ display:block; font-size:34px; font-weight:900; color:var(--vermil);}
+.cover .stat span{ font-size:11.5px; color:var(--ink-soft); font-weight:600; letter-spacing:.5px; text-transform:uppercase;}
+.flame-row{ display:flex; gap:16px; margin-top:6px; }
+.flame-row svg{ width:26px; height:26px; color:var(--gold); animation:flicker 2.6s ease-in-out infinite; }
+.flame-row svg:nth-child(2){ animation-delay:.4s; }
+.flame-row svg:nth-child(3){ animation-delay:.9s; }
+@keyframes flicker{ 0%,100%{ transform:scaleY(1) rotate(0deg); opacity:1;} 50%{ transform:scaleY(1.12) rotate(-2deg); opacity:.82;} }
+.scrolldown{
+  position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink-soft);
+  font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,8px);} }
+
+/* ---------- generic content pages ---------- */
+.kicker{ font-size:12.5px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:var(--vermil); margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+.kicker .np{ font-family:'Noto Sans Devanagari',sans-serif; color:var(--ink-soft); font-weight:600; letter-spacing:0; text-transform:none;}
+h2.title{ font-size:clamp(30px,4.6vw,52px); font-weight:900; margin:0 0 20px; letter-spacing:-1px; max-width:900px;}
+.lead{ font-size:16.5px; line-height:1.75; color:var(--ink-soft); max-width:680px; }
+
+.intro-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
+.icard{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow);
+}
+.icard .n{ font-size:11px; font-weight:800; color:var(--gold); letter-spacing:2px; margin-bottom:10px;}
+.icard h4{ margin:0 0 8px; font-size:16px; font-weight:800; }
+.icard p{ margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
+
+/* regions overview */
+.region-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:30px; }
+.rcard{
+  border:1px solid var(--line); background:var(--bg-card); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.rcard::before{ content:""; position:absolute; top:-30px; right:-30px; width:110px; height:110px;
+  border-radius:50%; background:radial-gradient(circle,var(--gold-soft),transparent 70%); opacity:.5;}
+.rcard b.count{ font-size:30px; font-weight:900; color:var(--vermil); }
+.rcard .lbl{ font-size:11px; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:1px;}
+.rcard h4{ margin:14px 0 6px; font-size:17px; font-weight:800;}
+.rcard p{ margin:0; font-size:13px; color:var(--ink-soft); line-height:1.55; }
+
+/* TOC */
+.toc-groups{ margin-top:20px; display:flex; flex-direction:column; gap:26px; max-width:1000px;}
+.toc-group h5{ font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin:0 0 10px; border-bottom:1px solid var(--line); padding-bottom:8px;}
+.toc-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px 16px; }
+.toc-item{
+  display:flex; align-items:center; gap:10px; text-align:left;
+  background:none; border:none; cursor:pointer; padding:7px 4px; border-radius:10px;
+  font-family:inherit; color:var(--ink); font-size:13.5px; font-weight:600;
+  transition:background .15s ease, padding-left .15s ease;
+}
+.toc-item:hover{ background:var(--bg-soft); padding-left:10px; }
+.toc-item .num{ font-size:11px; color:var(--ink-soft); font-weight:700; width:20px; flex:none;}
+.toc-item .np{ font-family:'Noto Sans Devanagari',sans-serif; font-size:12px; color:var(--ink-soft); margin-left:auto; flex:none;}
+
+/* ---------- temple page ---------- */
+.temple{ display:grid; grid-template-columns:0.9fr 1.35fr; gap:44px; align-items:stretch; flex:1; }
+.t-visual{
+  position:relative; border-radius:var(--radius); overflow:hidden;
+  background:linear-gradient(155deg,var(--vermil-deep),var(--vermil) 60%, var(--gold) 130%);
+  display:flex; align-items:center; justify-content:center; min-height:340px;
+  box-shadow:var(--shadow);
+}
+.t-visual .icon-big{ width:34%; height:34%; color:#fff; opacity:.92; filter:drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+.t-visual .ring{
+  position:absolute; border:1px solid rgba(255,255,255,.35); border-radius:50%;
+}
+.t-visual .ring.r1{ width:60%; height:60%; }
+.t-visual .ring.r2{ width:82%; height:82%; border-style:dashed; opacity:.5;}
+.t-visual .region-chip{
+  position:absolute; top:18px; left:18px; background:rgba(0,0,0,.28); color:#fff; backdrop-filter:blur(6px);
+  padding:6px 12px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.5px;
+}
+.t-visual .idx-chip{
+  position:absolute; bottom:18px; right:18px; color:#fff; font-weight:900; font-size:13px;
+  background:rgba(0,0,0,.28); border-radius:999px; padding:6px 12px; letter-spacing:1px;
+}
+.t-content{ display:flex; flex-direction:column; min-width:0; }
+.t-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.tag{ font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); background:var(--bg-card); }
+.tag.deity{ color:var(--vermil); border-color:var(--vermil); }
+h3.t-name{ font-size:clamp(26px,3.2vw,40px); font-weight:900; margin:0 0 2px; letter-spacing:-.8px; line-height:1.05;}
+.t-name-np{ font-family:'Noto Sans Devanagari',sans-serif; font-size:19px; color:var(--vermil); font-weight:700; margin:0 0 20px;}
+.t-blocks{ display:flex; flex-direction:column; gap:18px; }
+.tblock{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+}
+.tblock h5{ margin:0 0 8px; font-size:11.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); display:flex; gap:8px; align-items:center;}
+.tblock h5 svg{ width:14px; height:14px; }
+.tblock p{ margin:0; font-size:14.5px; line-height:1.68; color:var(--ink); }
+.tblock p.np{ font-family:'Noto Sans Devanagari',sans-serif; font-size:13.5px; color:var(--ink-soft); margin-top:8px; line-height:1.7; border-top:1px dashed var(--line); padding-top:8px;}
+.t-footer{ display:flex; gap:14px; margin-top:18px; flex-wrap:wrap; }
+.footchip{ display:flex; align-items:center; gap:9px; background:var(--bg-soft); border-radius:14px; padding:10px 14px; flex:1; min-width:190px;}
+.footchip svg{ width:18px; height:18px; color:var(--vermil); flex:none;}
+.footchip .fl{ font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--ink-soft); }
+.footchip .fv{ font-size:13px; font-weight:700; }
+
+@media (max-width:880px){
+  .temple{ grid-template-columns:1fr; }
+  .t-visual{ min-height:180px; }
+  .intro-grid{ grid-template-columns:1fr; }
+  .page{ padding:88px 5vw 90px; }
+  .topbar{ padding:10px 14px; }
+  .brand .word{ font-size:15px; }
+  .controls{ gap:8px; }
+  .pillbtn{ padding:6px 10px; font-size:12px; }
+  .pagecounter{ padding:6px 10px; font-size:12px; }
+  .back-btn{ display:flex; }
+}
+
+@media (max-width:480px){
+  .cover h1{ font-size:clamp(32px,9vw,64px); }
+  .page{ padding:76px 4vw 80px; }
+  .brand .word{ font-size:14px; }
+  .pillbtn span, .pagecounter{ font-size:11px; }
+  .botnav .navbtn{ width:40px; height:40px; }
+}
+
+/* Larger screens: show full brand title and longer subtitle */
+@media (min-width:881px){
+  .brand .brand-title{ display:inline; font-size:17px; }
+  .brand .brand-sub{ font-size:12px; color:var(--ink-soft); }
+  .brand .brand-sub-np{ display:inline; }
+  .pillbtn span{ display:inline; }
+}
+
+/* ---------- bottom nav ---------- */
+.botnav{
+  position:fixed; bottom:22px; left:0; right:0; z-index:50;
+  display:flex; justify-content:center; gap:10px; pointer-events:none;
+}
+.navbtn{
+  pointer-events:auto;
+  width:46px; height:46px; border-radius:50%; border:1px solid var(--line);
+  background:var(--bg-card); color:var(--ink); cursor:pointer; box-shadow:var(--shadow);
+  display:flex; align-items:center; justify-content:center; transition:transform .15s ease, border-color .2s ease;
+}
+.navbtn:hover{ border-color:var(--gold); transform:translateY(-2px); }
+.navbtn svg{ width:18px; height:18px; }
+.navbtn.jump{ width:auto; padding:0 18px; border-radius:999px; font-weight:700; font-size:12.5px; gap:8px; display:flex; align-items:center;}
+
+/* progress bar */
+.progress{ position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--vermil),var(--gold)); z-index:60; transition:width .15s ease; }
+
+/* etiquette list */
+.etiquette{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:30px; max-width:1000px;}
+.erow{ display:flex; gap:14px; background:var(--bg-card); border:1px solid var(--line); border-radius:16px; padding:16px 18px;}
+.erow svg{ width:22px; height:22px; color:var(--vermil); flex:none; margin-top:2px;}
+.erow h5{ margin:0 0 4px; font-size:14px; font-weight:800;}
+.erow p{ margin:0; font-size:13px; color:var(--ink-soft); line-height:1.55;}
+@media (max-width:880px){ .etiquette{ grid-template-columns:1fr; } }
+
+/* closing */
+.closing{ align-items:center; text-align:center; justify-content:center; gap:16px; }
+.closing .om{ width:60px; height:60px; color:var(--gold); }
+.closing h2{ font-size:clamp(26px,4vw,42px); font-weight:900; margin:0;}
+.closing p{ color:var(--ink-soft); max-width:560px; font-size:14.5px; line-height:1.7;}
+.credits{ margin-top:20px; font-size:11.5px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:16px; max-width:560px;}
+
+[data-lang-el].hide{ display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="bg-motif" id="bgMotif"></div>
+<div class="progress" id="progressBar" style="width:0%"></div>
+
+<header class="topbar">
+  <button class="back-btn" id="backBtn" title="Back" aria-label="Back" onclick="if(document.referrer){ history.back(); } else { location.href='../travel.html'; }">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 3 L20 37 M20 3 C14 9 14 15 20 18 C26 15 26 9 20 3Z M8 37 C8 27 14 22 20 22 C26 22 32 27 32 37" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="word">
+      <a id="backLink" href="../travel.html" style="text-decoration:none;color:inherit;" onclick="if(document.referrer){ history.back(); return false; }">
+        <span class="brand-title">Sacred Nepal</span>
+        <small class="brand-sub" data-lang-en>Temples of Nepal</small>
+        <small class="brand-sub-np hide" data-lang-np>नेपालका मन्दिर</small>
+      </a>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="pillbtn" id="langToggle" title="Switch language">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h9M8 3v2m0 0c0 4-2 7-5 9m5-9c1.2 2.6 2.8 4.4 5 6M13 21l4-9 4 9m-6.5-3h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="langLabel">EN / नेपाली</span>
+    </button>
+    <button class="pillbtn" id="themeToggle" title="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.4-6.4-1.4 1.4M6.6 17.4 5.2 18.8M18.4 18.8l-1.4-1.4M6.6 6.6 5.2 5.2M12 8a4 4 0 100 8 4 4 0 000-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="themeLabel">Dark</span>
+    </button>
+    <div class="pagecounter"><span id="pageNow">01</span> / <span id="pageTotal">56</span></div>
+  </div>
+</header>
+
+<main class="deck" id="deck"></main>
+
+<nav class="botnav">
+  <button class="navbtn" id="prevBtn" title="Previous page">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="navbtn jump" id="tocBtn">
+    <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span data-lang-en>Index</span><span data-lang-np class="hide">सूची</span>
+  </button>
+  <button class="navbtn" id="nextBtn" title="Next page">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</nav>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="ic-trishul" viewBox="0 0 40 40"><path d="M20 6v28M12 6c0 5 3 8 8 9M28 6c0 5-3 8-8 9M20 6l-4-4M20 6l4-4M8 27c4-2 8-3 12-3s8 1 12 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-shankha" viewBox="0 0 40 40"><path d="M14 30c-4-3-6-8-4-13 2-6 8-9 13-8 4 1 6 5 4 8-2 2-5 2-6-1M14 30c2 3 6 5 10 4 7-2 11-9 9-16-1-4-4-7-8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="12" r="1.6" fill="currentColor"/></symbol>
+<symbol id="ic-diya" viewBox="0 0 40 40"><path d="M8 24c0 5 5 8 12 8s12-3 12-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 24c2-3 6-4 12-4s10 1 12 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 18c-2-3-2-6 0-9 2 3 4 6 2 9 3-1 4-4 3-7 3 3 3 8-1 10-2 1-4 1-4-3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-dhanush" viewBox="0 0 40 40"><path d="M12 6c10 4 12 24 0 28M12 6l20 14L12 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-ganesh" viewBox="0 0 40 40"><path d="M14 12c6 0 9 4 9 9 0 6-4 10-4 14M14 12c-3 0-5 2-5 5s2 5 5 5M27 15c2 2 2 5 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="ic-khadga" viewBox="0 0 40 40"><path d="M9 9l22 22M31 9 9 31M9 9l4 0M9 9l0 4M31 9l-4 0M31 9l0 4M9 31l4 0M9 31l0-4M31 31l-4 0M31 31l0-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-gada" viewBox="0 0 40 40"><circle cx="20" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 19v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 34h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-mukut" viewBox="0 0 40 40"><path d="M7 26 11 14l6 7 3-10 3 10 6-7 4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 26h26v4H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="10" r="1.6" fill="currentColor"/></symbol>
+<symbol id="ic-om" viewBox="0 0 40 40"><path d="M6 22c0-6 5-9 9-6 3 2 2 6-1 6-4 0-6-4-3-7 3-3 8-3 10 1 2 3 1 7-2 8M28 12v6M28 10.3a1 1 0 100 2 1 1 0 000-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 26c3-2 7-1 8 2 1 3-1 6-4 6-2 0-3-1-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-festival" viewBox="0 0 24 24"><path d="M12 3c2 2 3 4 3 6a3 3 0 11-6 0c0-2 1-4 3-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="ic-scroll" viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 4v3h3M9 11h6M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.5-8.6C1 8 2.5 4.5 6 4c2-.3 4 .7 6 3.3C14 4.7 16 3.7 18 4c3.5.5 5 4 3.5 7.4C19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<script>
+/* =========================================================
+   DATA — 50 Hindu temples of Nepal
+   cat: shiva | vishnu | devi | rama | ganesh | bhairav | trade | king
+========================================================= */
+const REGIONS = {
+  bagmati: {en:"Bagmati Province — Kathmandu Valley & Hills", np:"बागमती प्रदेश — काठमाडौं उपत्यका र पहाड", blurb_en:"Nepal's spiritual core: the ancient valley of Kathmandu, Patan and Bhaktapur, ringed by protective hill shrines.", blurb_np:"नेपालको आध्यात्मिक केन्द्र — काठमाडौं, पाटन र भक्तपुरको प्राचीन उपत्यका।"},
+  gandaki: {en:"Gandaki Province", np:"गण्डकी प्रदेश", blurb_en:"From lakeside Pokhara to the high Himalayan shrine of Muktinath in Mustang.", blurb_np:"पोखराको तालदेखि मुस्ताङको उच्च हिमाली मुक्तिनाथसम्म।"},
+  lumbini: {en:"Lumbini Province", np:"लुम्बिनी प्रदेश", blurb_en:"River-confluence pilgrimages and the great plains shrines of the mid-west.", blurb_np:"मध्यपश्चिमको मैदानी क्षेत्र र नदी सङ्गमका तीर्थस्थलहरू।"},
+  koshi: {en:"Koshi Province", np:"कोशी प्रदेश", blurb_en:"Eastern hill shrines sacred to Hindu and Kirati traditions alike, from Himalayan ridgelines to river confluences.", blurb_np:"हिमाली शिखरदेखि नदी सङ्गमसम्म फैलिएका पूर्वी पहाडका पवित्र मन्दिरहरू।"},
+  madhesh: {en:"Madhesh Province", np:"मधेश प्रदेश", blurb_en:"The Terai plains, birthplace of Sita and heartland of the Ramayana in Nepal.", blurb_np:"तराई मैदान — सीताको जन्मभूमि र रामायणको भूमि।"},
+  sudurpaschim: {en:"Sudurpaschim Province", np:"सुदूरपश्चिम प्रदेश", blurb_en:"The far-western hills, home to the region's guardian goddess shrines.", blurb_np:"सुदूरपश्चिमको पहाडी क्षेत्र, त्यहाँका संरक्षक देवीका मन्दिरहरू।"}
+};
+const ICON = {shiva:"ic-trishul", vishnu:"ic-shankha", devi:"ic-diya", rama:"ic-dhanush", ganesh:"ic-ganesh", bhairav:"ic-khadga", trade:"ic-gada", king:"ic-mukut"};
+const CATLABEL = {shiva:["Shaiva Shrine","शैव मन्दिर"], vishnu:["Vaishnav Shrine","वैष्णव मन्दिर"], devi:["Shakti Shrine","शक्ति मन्दिर"], rama:["Ramayana Shrine","रामायण मन्दिर"], ganesh:["Ganesh Shrine","गणेश मन्दिर"], bhairav:["Bhairav Shrine","भैरव मन्दिर"], trade:["Bhimsen Shrine","भीमसेन मन्दिर"], king:["Royal Shrine","राजकीय मन्दिर"]};
+
+const TEMPLES = [
+{n:"Pashupatinath Temple",np:"पशुपतिनाथ मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"शिव",
+ hist:"One of the oldest and holiest Shiva temples in the world, standing on the banks of the Bagmati river since at least the 5th century, with the present two-tiered pagoda rebuilt in the 17th century by King Bhupatindra Malla. Inscribed as a UNESCO World Heritage Site in 1979.",
+ histnp:"नेपालको सबैभन्दा पवित्र शिव मन्दिर, बागमती नदीको किनारमा पाँचौं शताब्दीदेखि अवस्थित। सन् १९७९ मा युनेस्को विश्व सम्पदा सूचीमा सूचीकृत।",
+ purp:"Devotees worship Shiva as Pashupati, \"Lord of all living beings,\" seeking liberation (moksha) and family welfare. Only Hindus may enter the inner sanctum, and cremation on the temple's ghats is believed to grant a direct path toward moksha.",
+ purpnp:"भक्तहरू मोक्ष र परिवारको कल्याणको कामनाका साथ पशुपतिको दर्शन गर्न आउँछन्; गर्भगृहमा हिन्दुहरूलाई मात्र प्रवेश अनुमति छ।",
+ time:"Year-round; Maha Shivaratri draws the largest crowds", timenp:"वर्षभरि खुला; महाशिवरात्रिमा सबैभन्दा बढी भीड।", fest:"Maha Shivaratri · Teej · Bala Chaturdashi"},
+
+{n:"Guhyeshwari Temple",np:"गुह्येश्वरी मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"devi",deity:"Guhyeshwari (Shakti)",deitynp:"गुह्येश्वरी",
+ hist:"Rebuilt in its present form in the 17th century by King Pratap Malla, Guhyeshwari marks the spot where, per legend, part of Sati's body fell as Shiv carried her corpse in grief — one of the 51 Shakti Peeths of the subcontinent.",
+ histnp:"राजा प्रताप मल्लको पालामा निर्मित यो मन्दिर सतीदेवीको अंग झरेको ठाउँ मानिन्छ, जुन ५१ शक्तिपीठमध्ये एक हो।",
+ purp:"Pilgrims worship the goddess as consort of Pashupatinath; the two shrines are paired in local tradition, and most devotees visit both in a single circuit.",
+ purpnp:"भक्तहरूले पशुपतिनाथकी शक्ति मानिने गुह्येश्वरीको दर्शन गरी दुवै मन्दिर सँगै परिक्रमा गर्छन्।",
+ time:"Dashain and Shivaratri", timenp:"दशैं र शिवरात्रिमा विशेष भीड।", fest:"Dashain · Guhyeshwari Jatra"},
+
+{n:"Budhanilkantha Temple",np:"बुढानीलकण्ठ मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"vishnu",deity:"Vishnu (Reclining)",deitynp:"विष्णु",
+ hist:"Centred on a five-metre statue of Vishnu reclining on a bed of serpents, carved from a single block of black basalt dating to the Licchavi period (5th–7th century), set in a stone pool at the foot of Shivapuri hill.",
+ histnp:"लिच्छवीकालीन एउटै ढुङ्गाबाट कुँदिएको शेषशायी विष्णुको मूर्ति पानीको कुण्डमा अवस्थित छ।",
+ purp:"Devotees pray to the \"Sleeping Vishnu\" for protection and prosperity. Tradition holds that Nepal's kings, considered incarnations of Vishnu, never visited this shrine for fear of encountering their own image.",
+ purpnp:"भक्तहरू सुरक्षा र समृद्धिको कामनाका साथ शयन गरिरहेका विष्णुको दर्शन गर्छन्।",
+ time:"Haribodhini Ekadashi (Oct/Nov), when Vishnu is believed to awaken", timenp:"हरिबोधिनी एकादशीमा विशेष महत्त्व।", fest:"Haribodhini Ekadashi · Harishayani Ekadashi"},
+
+{n:"Changu Narayan Temple",np:"चाँगुनारायण मन्दिर",loc:"Bhaktapur",region:"bagmati",cat:"vishnu",deity:"Vishnu (Narayan)",deitynp:"नारायण",
+ hist:"Considered the oldest standing Hindu temple in the Kathmandu Valley, with an inscription pillar dated to 464 CE — the earliest dated inscription found in Nepal. A UNESCO World Heritage Site renowned for its carved struts and stone sculpture.",
+ histnp:"उपत्यकाको सबैभन्दा पुरानो मन्दिर मानिने चाँगुनारायण सन् ४६४ को अभिलेखसहितको युनेस्को विश्व सम्पदा स्थल हो।",
+ purp:"Dedicated to Vishnu as Narayan, this is one of four Narayan shrines protecting the valley's cardinal directions, visited for protection and cosmic order.",
+ purpnp:"उपत्यकाका चार नारायण मन्दिरमध्ये एक, संरक्षणको कामनाका साथ दर्शन गरिन्छ।",
+ time:"October–March, clear dry skies", timenp:"अक्टोबरदेखि मार्चसम्म उत्तम।", fest:"Teej · Prabodhini Ekadashi · Naag Panchami"},
+
+{n:"Doleshwor Mahadev Temple",np:"डोलेश्वर महादेव मन्दिर",loc:"Bhaktapur",region:"bagmati",cat:"shiva",deity:"Shiva (Mahadev)",deitynp:"महादेव",
+ hist:"In 2009, head priests of both Doleshwor and India's Kedarnath formally recognised this Sipadol shrine as the long-lost \"head\" of the Panch Kedar legend, in which Shiva's body resurfaced in five pieces across the Himalaya after the Mahabharata war.",
+ histnp:"सन् २००९ मा डोलेश्वर र भारतको केदारनाथका प्रमुख पुजारीहरूले डोलेश्वरलाई केदारनाथको शिर भागको रूपमा मान्यता दिए।",
+ purp:"Many devotees consider a Kedarnath pilgrimage incomplete without first visiting Doleshwor and Pashupatinath, believing the three shrines together grant complete blessings of Mahadev.",
+ purpnp:"केदारनाथ यात्रा डोलेश्वर र पशुपतिनाथको दर्शन बिना अधुरो मानिन्छ।",
+ time:"Shivaratri and Shrawan Mela", timenp:"शिवरात्रि र श्रावण मेलामा विशेष भीड।", fest:"Shivaratri · Shrawan Mela · Janai Purnima"},
+
+{n:"Dakshinkali Temple",np:"दक्षिणकाली मन्दिर",loc:"Pharping, Kathmandu",region:"bagmati",cat:"devi",deity:"Kali",deitynp:"काली",
+ hist:"Set at the confluence of two rivers near Pharping village, Dakshinkali honours Kali in her fierce, protective form and is one of the valley's most-visited Shakti shrines, famed for ritual sacrifice on Tuesdays and Saturdays.",
+ histnp:"फर्पिङ नजिक दुई नदीको सङ्गममा अवस्थित दक्षिणकाली मन्दिर काली देवीको उग्र रूपलाई समर्पित छ।",
+ purp:"Devotees offer sacrifices of goats and roosters to fulfil vows (bhakal) and seek protection from misfortune, especially intense during Dashain.",
+ purpnp:"भक्तहरूले मनोकामना पूरा गर्न र अनिष्टबाट बचाउन बलि चढाउने प्रचलन छ, विशेषगरी दशैंमा।",
+ time:"Tuesdays, Saturdays and Dashain", timenp:"मङ्गलबार, शनिबार र दशैंमा विशेष।", fest:"Dashain"},
+
+{n:"Gokarna Mahadev Temple",np:"गोकर्ण महादेव मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"शिव",
+ hist:"Standing where the Bagmati river is said to take the shape of a cow's ear (gokarna), this temple houses a golden image of Shiv and Parvati seated on a throne, amid one of the valley's finest collections of stone sculpture.",
+ histnp:"बागमती नदी गाईको कानको आकारमा बग्ने ठाउँमा रहेको यो मन्दिरमा शिव-पार्वतीको सुनौलो प्रतिमा छ।",
+ purp:"Sons visit on Gokarna Aunsi (Father's Day) to honour deceased fathers, making it central to ancestral remembrance rituals.",
+ purpnp:"गोकर्ण औंसीमा छोराछोरीले दिवंगत बुबाको सम्झना गर्न आउँछन्।",
+ time:"Gokarna Aunsi (Aug/Sep)", timenp:"गोकर्ण औंसीमा विशेष महत्त्व।", fest:"Gokarna Aunsi · Shivaratri"},
+
+{n:"Suryabinayak Temple",np:"सूर्यविनायक मन्दिर",loc:"Bhaktapur",region:"bagmati",cat:"ganesh",deity:"Ganesh",deitynp:"गणेश",
+ hist:"One of the four ancient Vinayak (Ganesh) shrines guarding the Kathmandu Valley, Suryabinayak is believed to be roughly 1,500 years old, taking its name from a nearby sun shrine.",
+ histnp:"उपत्यकाका चार गणेश मन्दिरमध्ये एक, सूर्यविनायक करिब १,५०० वर्ष पुरानो मानिन्छ।",
+ purp:"Devotees seek Ganesh's blessing to remove obstacles before new ventures, journeys, or ceremonies — a customary first stop before other worship.",
+ purpnp:"नयाँ काम वा शुभ कार्य अघि विघ्न हटाउन गणेशको आशीर्वाद लिन आइन्छ।",
+ time:"Tuesdays and Ganesh Chaturthi", timenp:"मङ्गलबार र गणेश चतुर्थीमा।", fest:"Ganesh Chaturthi"},
+
+{n:"Taleju Bhawani Temple",np:"तलेजु भवानी मन्दिर",loc:"Kathmandu Durbar Square",region:"bagmati",cat:"devi",deity:"Taleju Bhawani",deitynp:"तलेजु भवानी",
+ hist:"Built in 1564 by King Mahendra Malla, this soaring temple honours Taleju Bhawani, tutelary goddess of Nepal's Malla and later Shah kings, and remains one of the tallest structures in the old royal square.",
+ histnp:"राजा महेन्द्र मल्लले सन् १५६४ मा निर्माण गराएको यो मन्दिर मल्ल र शाह राजाहरूकी कुलदेवी तलेजु भवानीलाई समर्पित छ।",
+ purp:"Historically reserved for royalty, the sanctum opens to ordinary Hindu devotees only once a year, on Nawami (the ninth day of Dashain), for the protection of the nation.",
+ purpnp:"वर्षको एक पटक दशैंको नवमीका दिन मात्र सर्वसाधारण भक्तलाई गर्भगृह प्रवेश दिइन्छ।",
+ time:"Nawami — 9th day of Dashain", timenp:"दशैंको नवमीका दिन मात्र गर्भगृह खुल्छ।", fest:"Dashain (Nawami)"},
+
+{n:"Taleju Temple, Bhaktapur",np:"भक्तपुर तलेजु मन्दिर",loc:"Bhaktapur Durbar Square",region:"bagmati",cat:"devi",deity:"Taleju Bhawani",deitynp:"तलेजु भवानी",
+ hist:"The oldest of Nepal's three royal Taleju temples, built by the Malla kings of Bhaktapur; its five-storey Degutaleju tower rises above the Durbar Square skyline in an octagonal, pyramid-like form.",
+ histnp:"भक्तपुरको तलेजु मन्दिर नेपालका तीन राजकीय तलेजु मन्दिरमध्ये सबैभन्दा पुरानो हो।",
+ purp:"As with Kathmandu's shrine, entry is restricted; the goddess is worshipped as protector of the old kingdom of Bhaktapur, with special rites during Dashain.",
+ purpnp:"दशैंको समयमा विशेष पूजा गरी भक्तपुर राज्यको संरक्षिकाको रूपमा पूजा गरिन्छ।",
+ time:"Dashain", timenp:"दशैंको बेला विशेष।", fest:"Dashain · Bisket Jatra period"},
+
+{n:"Indreshwar Mahadev Temple",np:"इन्द्रेश्वर महादेव मन्दिर",loc:"Panauti",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"शिव",
+ hist:"First founded over a Shiv lingam in 1294 CE and rebuilt in its present three-storey pagoda form in the 15th century, this is among the tallest and oldest pagoda temples surviving in Nepal, at the confluence of the Roshi and Punyamati rivers.",
+ histnp:"सन् १२९४ मा स्थापित र १५औं शताब्दीमा पुनर्निर्माण गरिएको यो मन्दिर नेपालकै अग्लो पगोडा-शैलीको मन्दिर हो।",
+ purp:"Devotees, especially newlyweds, hang pots and pans as offerings for a prosperous household; the lingam is believed self-created by Shiva.",
+ purpnp:"नवविवाहित दम्पतीहरूले घरगृहस्थीको समृद्धिका लागि भाँडाकुँडा चढाउने चलन छ।",
+ time:"Makar Sankranti, when Panauti Mela is held", timenp:"माघे सङ्क्रान्तिमा पनौती मेला लाग्छ।", fest:"Makar Sankranti · Panauti Jatra"},
+
+{n:"Vatsala Durga Temple",np:"वत्सला दुर्गा मन्दिर",loc:"Bhaktapur Durbar Square",region:"bagmati",cat:"devi",deity:"Durga",deitynp:"दुर्गा",
+ hist:"An 18th-century stone shikhara-style temple in Bhaktapur Durbar Square, noted for its bronze \"Barking Bell,\" traditionally rung to ward off evil spirits.",
+ histnp:"भक्तपुर दरबार क्षेत्रमा रहेको वात्सला दुर्गा मन्दिर १८औं शताब्दीमा निर्मित शिखर शैलीको मन्दिर हो।",
+ purp:"Devotees worship Durga for protection of the city and family; the great bell is rung each morning and evening as part of temple ritual.",
+ purpnp:"नगर र परिवारको सुरक्षाका लागि दुर्गाको पूजा गरिन्छ; ठूलो घण्टी बिहान-साँझ बजाइन्छ।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा विशेष।", fest:"Dashain · Navaratri"},
+
+{n:"Bagh Bhairab Temple",np:"बाघभैरव मन्दिर",loc:"Kirtipur",region:"bagmati",cat:"bhairav",deity:"Bhairav (Tiger form)",deitynp:"भैरव",
+ hist:"One of the oldest and largest Bhairav shrines in the valley, honouring Shiva's fierce tiger form, famously decorated with swords and shields left by Gorkhali soldiers after the 18th-century conquest of the valley.",
+ histnp:"किर्तिपुरको बाघभैरव मन्दिर शिवको उग्र बाघरूपलाई समर्पित छ र गोर्खाली सेनाका हतियारले सजिएको छ।",
+ purp:"Worshippers seek protection from evil and misfortune, and the temple remains central to Kirtipur's own local jatras.",
+ purpnp:"भैरवबाट अनिष्ट र दुर्भाग्यबाट सुरक्षाको कामना गरी पूजा गरिन्छ।",
+ time:"Indra Jatra and local Kirtipur festivals", timenp:"इन्द्र जात्रामा विशेष भीड।", fest:"Indra Jatra"},
+
+{n:"Chandeshwori Temple",np:"चण्डेश्वरी मन्दिर",loc:"Banepa",region:"bagmati",cat:"devi",deity:"Durga (fierce form)",deitynp:"चण्डेश्वरी",
+ hist:"Overlooking Banepa on the banks of the Punyamati river, this is one of the oldest shrines on the eastern rim of the Kathmandu Valley, dedicated to a fierce form of Durga.",
+ histnp:"पुण्यमती नदीको किनारमा बानेपामा रहेको चण्डेश्वरी मन्दिर दुर्गाको उग्र रूपलाई समर्पित छ।",
+ purp:"Local Newar communities worship the goddess for the town's protection; its annual chariot procession is among the region's biggest festivals.",
+ purpnp:"नगरको संरक्षणका लागि पूजा गरिन्छ; वार्षिक रथयात्रा क्षेत्रकै ठूलो चाड मानिन्छ।",
+ time:"Chandeshwori Jatra (Baisakh, Apr/May)", timenp:"वैशाखको चण्डेश्वरी जात्रामा।", fest:"Chandeshwori Jatra"},
+
+{n:"Bhadrakali Temple",np:"भद्रकाली मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"devi",deity:"Kali (benevolent form)",deitynp:"भद्रकाली",
+ hist:"Near Tundikhel in the heart of Kathmandu, Bhadrakali honours a benevolent form of Kali and has long served as protector of the city and its former army parade ground.",
+ histnp:"टुँडिखेल नजिकैको भद्रकाली मन्दिर काली देवीको शुभ रूपलाई समर्पित छ र सहरको संरक्षक मानिन्छ।",
+ purp:"City residents visit for protection and auspicious beginnings; it is one of the busiest urban shrines for daily worship.",
+ purpnp:"दैनिक पूजाका लागि सहरका बासिन्दाहरूले नियमित दर्शन गर्छन्।",
+ time:"Tuesdays and Dashain", timenp:"मङ्गलबार र दशैंमा।", fest:"Dashain"},
+
+{n:"Kumbheshwar Temple",np:"कुम्भेश्वर मन्दिर",loc:"Patan, Lalitpur",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"शिव",
+ hist:"Patan's five-tiered pagoda, believed to date to 1392, is one of only two five-storey temples in the valley, built around a spring said to originate from the holy lake Gosainkunda.",
+ histnp:"सन् १३९२ तिर निर्मित कुम्भेश्वर मन्दिर उपत्यकाका दुई पाँचतले मन्दिरमध्ये एक हो, गोसाईंकुण्डबाट आउने मानिने मूलमाथि बनेको।",
+ purp:"On Janai Purnima, thousands bathe in the temple pond — believed spiritually connected to Gosainkunda — while Brahmin and Chhetri men change their sacred thread.",
+ purpnp:"जनैपूर्णिमामा हजारौंले यहाँको पोखरीमा स्नान गर्छन् र जनै फेर्छन्।",
+ time:"Janai Purnima (August)", timenp:"जनैपूर्णिमामा विशेष महत्त्व।", fest:"Janai Purnima"},
+
+{n:"Krishna Mandir",np:"कृष्ण मन्दिर",loc:"Patan, Lalitpur",region:"bagmati",cat:"vishnu",deity:"Krishna",deitynp:"कृष्ण",
+ hist:"Built entirely of carved stone in 1637 by King Siddhinarasingha Malla, this rare 21-spire shikhara temple depicts scenes from the Mahabharata and Ramayana along its friezes.",
+ histnp:"सन् १६३७ मा राजा सिद्धिनरसिंह मल्लले ढुङ्गाबाट निर्माण गराएको यो मन्दिर महाभारत र रामायणका दृश्यहरूले सजिएको छ।",
+ purp:"Devotees worship Krishna as the divine teacher of the Bhagavad Gita; the temple is especially significant during Krishna Janmashtami.",
+ purpnp:"कृष्ण जन्माष्टमीमा विशेष पूजा हुन्छ।",
+ time:"Krishna Janmashtami (Aug/Sep)", timenp:"कृष्ण जन्माष्टमीमा।", fest:"Krishna Janmashtami"},
+
+{n:"Bishankhu Narayan Temple",np:"बिशंखु नारायण मन्दिर",loc:"Lalitpur",region:"bagmati",cat:"vishnu",deity:"Vishnu",deitynp:"नारायण",
+ hist:"A small cave shrine south of Patan where Vishnu is worshipped as a self-manifest (swayambhu) image within a rock crevice, one of the valley's four Narayan sites.",
+ histnp:"पाटन दक्षिणको एक गुफा मन्दिर, जहाँ विष्णुलाई स्वयम्भू रूपमा चट्टानभित्र पूजा गरिन्छ।",
+ purp:"Couples seeking family blessings and fertility visit; passing through the narrow cave crevice is considered auspicious.",
+ purpnp:"सन्तान र समृद्धिको कामनाका साथ साँघुरो गुफाबाट पार हुने चलन छ।",
+ time:"October–March", timenp:"अक्टोबरदेखि मार्चसम्म।", fest:"Local Narayan jatras"},
+
+{n:"Bajra Barahi Temple",np:"बज्र बाराही मन्दिर",loc:"Lalitpur",region:"bagmati",cat:"devi",deity:"Varahi",deitynp:"वाराही",
+ hist:"Set in a sacred forest grove south of Patan, this pagoda temple honours Varahi, the boar-headed Shakti and one of the Ashta Matrika (eight mother goddesses).",
+ histnp:"पाटन दक्षिणको पवित्र वनमा रहेको यो मन्दिर अष्टमातृकामध्येकी वाराहीलाई समर्पित छ।",
+ purp:"Farmers and local communities worship Varahi for agricultural prosperity and protection from calamity.",
+ purpnp:"खेतीपाती र गाउँको सुरक्षाका लागि वाराहीको पूजा गरिन्छ।",
+ time:"Dashain", timenp:"दशैंमा।", fest:"Dashain"},
+
+{n:"Kailashnath Mahadev Statue",np:"कैलाशनाथ महादेव मूर्ति",loc:"Sanga, Bhaktapur",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"शिव",
+ hist:"Consecrated in 2010, this 143-foot statue near Sanga is among the tallest depictions of Shiva anywhere in the world, built on the eastern approach to Kathmandu.",
+ histnp:"सन् २०१० मा प्रतिष्ठा गरिएको सांगाको यो १४३ फिट अग्लो शिव मूर्ति विश्वकै अग्ला शिव मूर्तिमध्ये एक हो।",
+ purp:"Though a modern shrine, it has quickly become a major darshan site, popular for its scale and dramatic evening illumination.",
+ purpnp:"प्राचीन मन्दिर नभए पनि यो छिट्टै लोकप्रिय दर्शनस्थल बनेको छ।",
+ time:"Shivaratri; evenings for the illuminated statue", timenp:"शिवरात्रि र साँझमा उज्यालोमा हेर्न रमाइलो।", fest:"Shivaratri"},
+
+{n:"Vajrayogini Temple",np:"वज्रयोगिनी मन्दिर",loc:"Sankhu",region:"bagmati",cat:"devi",deity:"Vajrayogini",deitynp:"वज्रयोगिनी",
+ hist:"Above the old Newar town of Sankhu, this hilltop shrine honours the tantric goddess Vajrayogini, revered jointly by Hindus and Buddhists as a powerful protective mother goddess.",
+ histnp:"सांखु माथिको यो पहाडी मन्दिर तान्त्रिक देवी वज्रयोगिनीलाई समर्पित छ, हिन्दु र बौद्ध दुवैले पूजिने।",
+ purp:"Devotees climb for blessings of protection and spiritual power, significant in both Shakta Hindu and Vajrayana Buddhist traditions.",
+ purpnp:"सुरक्षा र आध्यात्मिक शक्तिको कामनाका साथ भक्तहरू उक्लन्छन्।",
+ time:"Vajrayogini Jatra (Apr/May)", timenp:"वज्रयोगिनी जात्रामा।", fest:"Vajrayogini Jatra"},
+
+{n:"Phulchowki Mai Temple",np:"फुल्चोकी माई मन्दिर",loc:"Lalitpur",region:"bagmati",cat:"devi",deity:"Devi (forest mother)",deitynp:"फुल्चोकी माई",
+ hist:"Set on the valley's highest rim peak, Phulchowki, this small shrine to the mother goddess sits amid forest famed for rhododendron blooms and birdlife.",
+ histnp:"उपत्यकाको सबैभन्दा अग्लो चुली फुल्चोकीमा रहेको यो सानो मन्दिर वन देवीलाई समर्पित छ।",
+ purp:"Pilgrims combine worship with a nature pilgrimage, seeking blessings for the fertility of the land and the valley's wellbeing.",
+ purpnp:"भूमिको उर्वरता र उपत्यकाको कल्याणका लागि पूजा गरिन्छ।",
+ time:"March–April, rhododendron bloom", timenp:"मार्च-अप्रिलमा (लालीगुराँस फुल्ने बेला)।", fest:"Local spring jatras"},
+
+{n:"Shobha Bhagawati Temple",np:"शोभा भगवती मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"devi",deity:"Bhagawati (Shakti)",deitynp:"शोभा भगवती",
+ hist:"On the banks of the Vishnumati river, Shobha Bhagawati is counted among the valley's principal Shakti Peeths and Ashta Matrika shrines, with roots through the Malla period.",
+ histnp:"विष्णुमती नदीको किनारमा रहेको शोभा भगवती मन्दिर उपत्यकाका प्रमुख शक्तिपीठमध्ये एक हो।",
+ purp:"Devotees seek the goddess's protective blessing; the temple is among the busiest daily worship sites for old-town Kathmandu residents.",
+ purpnp:"दैनिक पूजाका लागि पुरानो सहरका बासिन्दाहरू नियमित आउँछन्।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा।", fest:"Dashain"},
+
+{n:"Manakamana Temple",np:"मनकामना मन्दिर",loc:"Gorkha",region:"gandaki",cat:"devi",deity:"Bhagwati",deitynp:"भगवती",
+ hist:"Dedicated to Bhagwati as the wish-fulfilling goddess, the shrine's founding is linked to the 17th-century Gorkha queen whose devotee Lakhan Thapa is said to have discovered her divine power and built the temple after her death. Reached today by Nepal's first cable car, from Kurintar.",
+ histnp:"सत्रौं शताब्दीका गोर्खाकी रानीसँग सम्बन्धित यो मन्दिर मनोकामना पूरा गर्ने भगवतीलाई समर्पित छ।",
+ purp:"\"Mana\" (heart) and \"kamana\" (wish) — devotees travel here specifically to have heartfelt wishes granted, making it one of Nepal's most visited wish-fulfilling shrines.",
+ purpnp:"हृदयदेखिको इच्छा पूरा गराउने विश्वासका साथ भक्तहरू यहाँ आउँछन्।",
+ time:"Dashain and Nag Panchami", timenp:"दशैं र नागपञ्चमीमा।", fest:"Dashain · Nag Panchami"},
+
+{n:"Gorakhkali Temple (Gorakhnath Cave)",np:"गोरखकाली मन्दिर (गोरखनाथ गुफा)",loc:"Gorkha",region:"gandaki",cat:"shiva",deity:"Gorakhnath (Shiva)",deitynp:"गोरखनाथ",
+ hist:"Near Gorkha Durbar, this cave shrine honours the yogi-saint Gorakhnath, revered as a form of Shiva and closely tied to the founding of the Shah dynasty and the historic town of Gorkha.",
+ histnp:"गोर्खा दरबार नजिकैको यो गुफा मन्दिर योगी गोरखनाथलाई समर्पित छ, जसलाई शिवको रूप मानिन्छ।",
+ purp:"Devotees, including followers of the Nath yogi tradition, visit for spiritual power and blessings tied to Gorkha's royal and martial heritage.",
+ purpnp:"नाथ सम्प्रदायका अनुयायीहरूसहित भक्तहरू आध्यात्मिक शक्तिको कामनाका साथ आउँछन्।",
+ time:"Dashain", timenp:"दशैंमा।", fest:"Dashain"},
+
+{n:"Bindabasini Temple",np:"बिन्दबासिनी मन्दिर",loc:"Pokhara",region:"gandaki",cat:"devi",deity:"Durga",deitynp:"दुर्गा",
+ hist:"Perched above Pokhara's old bazaar, Bindabasini (Bindhyabasini) Temple houses an image of Durga said to have been brought from Kashi (Varanasi) centuries ago — the spiritual heart of the Pokhara valley.",
+ histnp:"पोखराको पुरानो बजार माथिको पहाडमा रहेको बिन्दबासिनी मन्दिर काशीबाट ल्याइएको मानिने दुर्गाको मूर्तिसहितको छ।",
+ purp:"Devotees seek Durga's blessing for naming ceremonies, weddings, and Dashain; animal sacrifice is traditionally offered on Saturdays.",
+ purpnp:"नामकरण, विवाह र दशैंजस्ता शुभ अवसरमा दुर्गाको आशीर्वाद लिन आइन्छ।",
+ time:"Dashain, Navaratri and Saturdays", timenp:"दशैं, नवरात्रि र शनिबार।", fest:"Dashain · Navaratri"},
+
+{n:"Tal Barahi Temple",np:"ताल बराही मन्दिर",loc:"Phewa Lake, Pokhara",region:"gandaki",cat:"devi",deity:"Varahi",deitynp:"वराही",
+ hist:"Standing on a small island in the middle of Phewa Lake, Tal Barahi is Pokhara's most iconic shrine, dedicated to the boar-headed goddess Varahi and reached only by boat.",
+ histnp:"फेवा तालको बीचमा टापुमा रहेको ताल बराही मन्दिर पोखराको सबैभन्दा चिनिने मन्दिर हो, डुङ्गाबाट मात्र पुगिने।",
+ purp:"Devotees row out to offer for protection and prosperity — the temple, lake, and Annapurna range together make it a uniquely serene pilgrimage.",
+ purpnp:"सुरक्षा र समृद्धिको कामनाका साथ डुङ्गामा गई पूजा चढाइन्छ।",
+ time:"Saturdays, Dashain, clear autumn mornings", timenp:"शनिबार, दशैं र स्पष्ट शरद ऋतुको बिहान।", fest:"Dashain"},
+
+{n:"Muktinath Temple",np:"मुक्तिनाथ मन्दिर",loc:"Mustang",region:"gandaki",cat:"vishnu",deity:"Vishnu (Mukti Narayan)",deitynp:"मुक्तिनारायण",
+ hist:"Perched at 3,710 metres near the Thorong La pass, Muktinath is one of the 108 Divya Desams sacred to Vaishnavites and is revered by Hindus and Buddhists alike; its 108 water spouts and eternal natural flame beside a spring are considered among Nepal's great wonders.",
+ histnp:"थोराङ ला नजिकैको मुक्तिनाथ १०८ दिव्यदेशमध्ये एक हो, हिन्दु र बौद्ध दुवैले पूजिने।",
+ purp:"The name means \"Lord of Liberation\" — pilgrims bathe under the 108 spouts believing it grants moksha, freedom from the cycle of birth and death.",
+ purpnp:"\"मुक्तिको प्रभु\" — भक्तहरू १०८ धाराबाट स्नान गरी मोक्षको कामना गर्छन्।",
+ time:"March–June (spring) and September–November (autumn)", timenp:"मार्च-जुन र सेप्टेम्बर-नोभेम्बर उत्तम।", fest:"Ram Navami · Janai Purnima"},
+
+{n:"Kalika Bhagwati Temple",np:"कालिका भगवती मन्दिर",loc:"Baglung",region:"gandaki",cat:"devi",deity:"Kali / Bhagwati",deitynp:"कालिका भगवती",
+ hist:"Also known as Baglung Bhagwati, this three-storey pagoda near the confluence of the Kaligandaki and Kothe rivers is western Nepal's most prominent Bhagwati shrine.",
+ histnp:"कालीगण्डकी र कोठे नदीको सङ्गम नजिकैको बागलुङ भगवती पश्चिम नेपालकै प्रमुख भगवती मन्दिर हो।",
+ purp:"Devotees from across the western hills travel here to seek Bhagwati's blessing for family wellbeing and to fulfil vows.",
+ purpnp:"परिवारको कल्याण र मनोकामना पूरा गर्न पश्चिम नेपालका पहाडी क्षेत्रबाट भक्तहरू आउँछन्।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा।", fest:"Dashain"},
+
+{n:"Rishikesh Temple, Ridi (Ruru Kshetra)",np:"ऋषिकेश मन्दिर, ऋद्धि (रुरु क्षेत्र)",loc:"Palpa / Gulmi",region:"lumbini",cat:"vishnu",deity:"Vishnu (Rishikesh)",deitynp:"ऋषिकेश",
+ hist:"At the sacred confluence of the Kali Gandaki and Ridi rivers — Ruru Kshetra — this temple has drawn pilgrims for centuries; the riverbed is also a main source of sacred Shaligram stones, worshipped as a direct form of Vishnu.",
+ histnp:"कालीगण्डकी र ऋद्धि नदीको सङ्गम (रुरु क्षेत्र)मा रहेको ऋषिकेश मन्दिर शताब्दीयौंदेखि तीर्थयात्रीहरूलाई तान्दै आएको छ।",
+ purp:"Pilgrims come primarily for Pind Daan, ancestral rites to liberate the souls of departed family members, and for a purifying bath during Maghe Sankranti.",
+ purpnp:"दिवंगत परिवारजनको आत्माको मुक्तिका लागि पिण्डदान गर्न भक्तहरू आउँछन्।",
+ time:"Maghe Sankranti (mid-January), a major mela", timenp:"माघे सङ्क्रान्तिमा ठूलो मेला लाग्छ।", fest:"Maghe Sankranti Mela"},
+
+{n:"Bageshwori Temple",np:"बागेश्वरी मन्दिर",loc:"Nepalgunj, Banke",region:"lumbini",cat:"devi",deity:"Durga",deitynp:"दुर्गा",
+ hist:"At the centre of Nepalgunj, Bageshwori Temple is one of the most important Durga shrines in the Terai and shares its grounds with a rare temple to a moustached form of Shiva.",
+ histnp:"नेपालगन्जको केन्द्रमा रहेको बागेश्वरी मन्दिर तराईको प्रमुख दुर्गा मन्दिरमध्ये एक हो।",
+ purp:"Devotees across mid-western Nepal and neighbouring India visit for family blessings; it is one of the region's busiest pilgrimage and fair sites.",
+ purpnp:"सन्तान र परिवारको कल्याणका लागि मध्यपश्चिम नेपाल र भारतका सिमावर्ती क्षेत्रबाट भक्तहरू आउँछन्।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा।", fest:"Dashain"},
+
+{n:"Swargadwari",np:"स्वर्गद्वारी",loc:"Pyuthan",region:"lumbini",cat:"shiva",deity:"Shiva & assembled deities",deitynp:"महादेव",
+ hist:"Meaning \"Gateway to Heaven,\" this forested hilltop pilgrimage complex in the Mahabharat range was founded by the sage Bhagwan Baba, with shrines to Shiva and other deities across the sacred grove.",
+ histnp:"\"स्वर्गको ढोका\" भन्ने अर्थ बोक्ने स्वर्गद्वारी महाभारत पर्वत शृङ्खलामा रहेको तीर्थस्थल हो, भगवान बाबाले स्थापना गरेको।",
+ purp:"Pilgrims believe worship or final rites (Pind Daan) here carry merit equal to major Himalayan pilgrimages, without the difficulty of high-altitude travel.",
+ purpnp:"यहाँको पूजा वा पिण्डदान हिमाली तीर्थको बराबर पुण्य दिने विश्वास छ।",
+ time:"Magh (Jan/Feb) mela season", timenp:"माघ महिनाको मेलामा।", fest:"Swargadwari Mela"},
+
+{n:"Tribeni Dham",np:"त्रिवेणीधाम",loc:"Nawalparasi",region:"lumbini",cat:"vishnu",deity:"Sangam shrine (Vishnu)",deitynp:"त्रिवेणी",
+ hist:"At the confluence of the Kali Gandaki, Pandheri, and a third stream near the Indian border, Tribeni Dham is one of Nepal's holiest river confluences (sangams), long used for cremation and ancestral rites.",
+ histnp:"भारतीय सीमा नजिकैको त्रिवेणीधाम कालीगण्डकीलगायत तीन नदीको सङ्गम भएकाले नेपालकै पवित्र सङ्गममध्ये एक मानिन्छ।",
+ purp:"Families perform Shraddha and Pind Daan for departed ancestors; a holy dip is believed to cleanse sins.",
+ purpnp:"पितृको श्राद्ध र पिण्डदान गर्न परिवारहरू आउँछन्।",
+ time:"Magh Sankranti and Chaitra Dashain", timenp:"माघ सङ्क्रान्ति र चैते दशैंमा।", fest:"Magh Sankranti Mela"},
+
+{n:"Baraha Kshetra",np:"बराहक्षेत्र",loc:"Sunsari",region:"koshi",cat:"vishnu",deity:"Vishnu (Varaha)",deitynp:"वराह",
+ hist:"At the meeting point of the Saptakoshi and Koka rivers, Baraha Kshetra is one of Nepal's oldest shrines, named for Vishnu's boar (Varaha) incarnation and mentioned in the Varaha Purana, Brahma Purana, and the Mahabharata.",
+ histnp:"सप्तकोशी र कोका नदीको सङ्गममा रहेको बराहक्षेत्र नेपालकै प्राचीनतम तीर्थस्थलमध्ये एक हो।",
+ purp:"Pilgrims bathe at the confluence for purification; folk belief holds that lifting a particular stone before the temple reveals whether one is free of sin.",
+ purpnp:"सङ्गममा स्नान गरी पापमुक्तिको कामना गरिन्छ; ढुङ्गा उठाएर पापको जाँच गर्ने लोकविश्वास छ।",
+ time:"Kartik Purnima and Makar Sankranti", timenp:"कात्तिक पूर्णिमा र माघे सङ्क्रान्तिमा।", fest:"Kartik Purnima Mela · Makar Sankranti"},
+
+{n:"Dantakali Temple",np:"दन्तकाली मन्दिर",loc:"Dharan",region:"koshi",cat:"devi",deity:"Kali / Sati",deitynp:"दन्तकाली",
+ hist:"In Bijayapur village near Dharan, Dantakali marks the spot where, per legend, a tooth (\"danta\") of Sati fell as Shiva carried her body — a major Shakti Peeth of eastern Nepal.",
+ histnp:"धरान नजिकैको बिजयपुरमा रहेको दन्तकाली सतीको दाँत खसेको ठाउँ मानिने पूर्वी नेपालको प्रमुख शक्तिपीठ हो।",
+ purp:"Devotees seek the goddess's protection and blessings for health and family; the temple draws crowds from across the eastern hills and Terai.",
+ purpnp:"स्वास्थ्य र परिवारको कल्याणको कामनाका साथ पूर्वी पहाड र तराईबाट भक्तहरू आउँछन्।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा।", fest:"Dashain"},
+
+{n:"Pathibhara Devi Temple",np:"पाथिभरा देवी मन्दिर",loc:"Taplejung",region:"koshi",cat:"devi",deity:"Durga (Pathibhara)",deitynp:"पाथिभरा",
+ hist:"Perched at 3,794 metres on a hill also sacred to the Limbu people as Mukkumlung, Pathibhara Devi honours a form of Durga and is one of the most demanding — and revered — pilgrimages in eastern Nepal.",
+ histnp:"लिम्बू समुदायले मुक्कुमलुङ भनी पनि चिन्ने ३,७९४ मिटर उचाइको पाथिभरा देवी मन्दिर पूर्वी नेपालको कठिन तर पूजनीय तीर्थस्थल हो।",
+ purp:"Believed to fulfil the sincere wishes of devotees, the shrine draws pilgrims who trek for days through rhododendron forest, offering vows.",
+ purpnp:"साँचो मनले माग्ने इच्छा पूरा गर्ने विश्वासका साथ भक्तहरू दिनौं हिँडेर पुग्छन्।",
+ time:"April–May and September–November", timenp:"अप्रिल-मे र सेप्टेम्बर-नोभेम्बर।", fest:"Dashain"},
+
+{n:"Halesi Mahadev Temple",np:"हलेसी महादेव मन्दिर",loc:"Khotang",region:"koshi",cat:"shiva",deity:"Shiva",deitynp:"महादेव",
+ hist:"Known as the \"Pashupatinath of eastern Nepal,\" Halesi Mahadev is a natural cave shrine sacred jointly to Hindus, Buddhists, and the indigenous Kirati people, where Shiva is believed to have hidden from a demon.",
+ histnp:"\"पूर्वी नेपालको पशुपतिनाथ\" भनिने हलेसी महादेव एउटा प्राकृतिक गुफा मन्दिर हो, हिन्दु, बौद्ध र किराँती समुदायले पूजा गर्ने।",
+ purp:"Pilgrims squeeze through a narrow rock passage inside the cave believed to test one's sins — confessing wrongdoing allows free passage, symbolising purification.",
+ purpnp:"गुफाभित्रको साँघुरो चट्टानी बाटोबाट पार हुनु पापमुक्तिको परीक्षा मानिन्छ।",
+ time:"Shivaratri and Baisakh Purnima", timenp:"शिवरात्रि र वैशाख पूर्णिमामा।", fest:"Shivaratri"},
+
+{n:"Singhabahini Temple",np:"सिंहबाहिनी मन्दिर",loc:"Tehrathum",region:"koshi",cat:"devi",deity:"Devi (lion-mounted)",deitynp:"सिंहबाहिनी",
+ hist:"A lion-mounted form of the mother goddess worshipped on a ridge in Tehrathum district, Singhabahini is among the most important Shakti shrines of the eastern hills.",
+ histnp:"तेह्रथुम जिल्लाको डाँडामा रहेको सिंहबाहिनी मन्दिर पूर्वी पहाडको एक महत्त्वपूर्ण शक्ति मन्दिर हो।",
+ purp:"Local Kirati and hill communities worship Singhabahini for protection and prosperity, a focal point of eastern hill pilgrimage alongside Pathibhara and Dantakali.",
+ purpnp:"सुरक्षा र समृद्धिका लागि स्थानीय समुदायले पूजा गर्छन्।",
+ time:"Dashain", timenp:"दशैंमा।", fest:"Dashain"},
+
+{n:"Janaki Mandir",np:"जानकी मन्दिर",loc:"Janakpurdham",region:"madhesh",cat:"rama",deity:"Sita (Janaki)",deitynp:"सीता (जानकी)",
+ hist:"Built in 1910 by Queen Vrisha Bhanu of Tikamgarh at a cost of nine lakh rupees — hence \"Nau Lakha Mandir\" — this white marble temple marks the site where Sita is believed to have been discovered by King Janak while ploughing a field.",
+ histnp:"सन् १९१० मा टीकमगढकी रानी वृषभानुले नौ लाख रुपैयाँ खर्चेर बनाइन्, त्यसैले \"नौलाखा मन्दिर\" पनि भनिन्छ।",
+ purp:"The most important Hindu temple in Nepal's Terai, central to Ramayana devotion — pilgrims honour Sita's birth and attend the grand Vivaha Panchami wedding re-enactment.",
+ purpnp:"विवाह पञ्चमीको भव्य उत्सवमा हजारौं भक्त सहभागी हुन्छन्।",
+ time:"Vivaha Panchami (Nov/Dec) and Ram Navami (Mar/Apr)", timenp:"विवाह पञ्चमी र रामनवमीमा।", fest:"Vivaha Panchami · Rama Navami"},
+
+{n:"Ram Janaki Vivaha Mandap",np:"राम जानकी विवाह मण्डप",loc:"Janakpurdham",region:"madhesh",cat:"rama",deity:"Rama & Sita",deitynp:"राम-सीता",
+ hist:"Adjoining the Janaki Mandir complex, this mandap marks the traditional site of the swayamvar where Rama won Sita's hand by breaking Shiva's divine bow, a pivotal Ramayana scene.",
+ histnp:"जानकी मन्दिर परिसर नजिकैको यो विवाह मण्डप रामले शिवधनुष भाँची सीतासँग विवाह गरेको ठाउँ मानिन्छ।",
+ purp:"It is the ceremonial focus of the annual Vivaha Panchami festival, when a re-enacted wedding procession arrives from Ayodhya.",
+ purpnp:"वार्षिक विवाह पञ्चमी उत्सवको मुख्य केन्द्र, जहाँ अयोध्याबाट जन्ती आउने परम्परा छ।",
+ time:"Vivaha Panchami (Nov/Dec)", timenp:"विवाह पञ्चमीमा।", fest:"Vivaha Panchami"},
+
+{n:"Rajarshi Janak Mandir",np:"राजर्षि जनक मन्दिर",loc:"Janakpurdham",region:"madhesh",cat:"king",deity:"King Janaka",deitynp:"राजा जनक",
+ hist:"Located at Janak Chowk near the sacred Dhanushsagar pond, this temple honours the sage-king Janaka of the Videha kingdom, father of Sita and a revered figure of Vedic wisdom.",
+ histnp:"धनुषसागर पोखरी नजिकैको जनक चोकमा रहेको यो मन्दिर सीताका पिता राजा जनकलाई समर्पित छ।",
+ purp:"Devotees honour Janaka as an ideal of righteous kingship and spiritual wisdom (a rajarshi, or \"royal sage\"), visited alongside the nearby Janaki Mandir.",
+ purpnp:"धर्मी राजा र ज्ञानी ऋषिको प्रतीकको रूपमा राजा जनकलाई पूजा गरिन्छ।",
+ time:"Vivaha Panchami season", timenp:"विवाह पञ्चमीको समयमा।", fest:"Vivaha Panchami"},
+
+{n:"Jaleshwar Mahadev Temple",np:"जलेश्वर महादेव मन्दिर",loc:"Mahottari",region:"madhesh",cat:"shiva",deity:"Shiva",deitynp:"महादेव",
+ hist:"In the mid-Terai town of Jaleshwar, this Shiva temple stands beside a sacred pond and is one of the principal Shaiva pilgrimage sites of the eastern Terai plains.",
+ histnp:"महोत्तरी जिल्लाको जलेश्वरमा रहेको यो शिव मन्दिर पवित्र पोखरीको छेउमा अवस्थित छ।",
+ purp:"Devotees bathe in the temple pond and worship the lingam for health, family welfare, and the fulfilment of vows.",
+ purpnp:"स्वास्थ्य र परिवारको कल्याणका लागि पोखरीमा स्नान गरी लिङ्गको पूजा गरिन्छ।",
+ time:"Shivaratri", timenp:"शिवरात्रिमा।", fest:"Shivaratri"},
+
+{n:"Gadhimai Temple",np:"गढीमाई मन्दिर",loc:"Bariyarpur, Bara",region:"madhesh",cat:"devi",deity:"Gadhimai Devi",deitynp:"गढीमाई",
+ hist:"In Bariyarpur village, the Gadhimai temple honours a folk form of the goddess of power, and for centuries has been one of the largest gathering points for devotees from the southern plains of Nepal and India.",
+ histnp:"बरियारपुर, बाराको गढीमाई मन्दिर शक्तिकी लोक देवीलाई समर्पित छ र शताब्दीयौंदेखि ठूलो जमघट भएको छ।",
+ purp:"Devotees traditionally travel every five years for the goddess's blessing on prosperity and the wellbeing of livestock and family, one of South Asia's largest religious gatherings.",
+ purpnp:"हरेक पाँच वर्षमा हुने महोत्सवमा समृद्धिको कामनाका साथ भक्तहरू आउँछन्।",
+ time:"Gadhimai festival, every five years", timenp:"गढीमाई मेला (हरेक पाँच वर्षमा)।", fest:"Gadhimai Mela"},
+
+{n:"Bhutandevi Temple",np:"भूतडेवी मन्दिर",loc:"Makwanpur",region:"bagmati",cat:"devi",deity:"Devi",deitynp:"भूतडेवी",
+ hist:"In the hills of Makwanpur, Bhutandevi Temple is a well-known Shakti shrine for communities of the central hills, associated with protection from malevolent spirits (bhoot).",
+ histnp:"मकवानपुरको पहाडमा रहेको भूतडेवी मन्दिर मध्य पहाडका समुदायको लोकप्रिय शक्ति मन्दिर हो।",
+ purp:"Devotees visit to seek protection from misfortune and malevolent spirits; an important stop on the Hetauda–Kathmandu hill route.",
+ purpnp:"अनिष्ट र दुष्ट आत्माबाट सुरक्षाको कामनाका साथ पूजा गरिन्छ।",
+ time:"Dashain", timenp:"दशैंमा।", fest:"Dashain"},
+
+{n:"Churiyamai Temple",np:"चुरियामाई मन्दिर",loc:"Makwanpur",region:"bagmati",cat:"devi",deity:"Devi (of the Chure hills)",deitynp:"चुरियामाई",
+ hist:"High in the Chure hills of Makwanpur, Churiyamai Temple honours the mother goddess of the hill range, reached by a scenic trek popular with pilgrims from Hetauda and the central Terai.",
+ histnp:"मकवानपुरको चुरे पहाडमा रहेको चुरियामाई मन्दिर पहाडकी देवीलाई समर्पित छ।",
+ purp:"Devotees trek up for blessings of protection and prosperity, combining pilgrimage with the natural beauty of the Chure range.",
+ purpnp:"सुरक्षा र समृद्धिको कामनाका साथ भक्तहरू पैदल यात्रा गरी पुग्छन्।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा।", fest:"Dashain"},
+
+{n:"Gosainkunda",np:"गोसाईंकुण्ड",loc:"Rasuwa",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"शिव",
+ hist:"A high-altitude alpine lake over 4,300 metres in Langtang National Park, believed created when Shiv struck the ground with his trident to find water after swallowing poison during the churning of the ocean (Samudra Manthan).",
+ histnp:"लाङटाङ राष्ट्रिय निकुञ्जमा रहेको गोसाईंकुण्ड समुद्रमन्थनका बेला विष निलेपछि शिवले त्रिशूलले प्रहार गरी पानी निकालेको मानिने पवित्र ताल हो।",
+ purp:"Thousands trek to bathe in the icy lake during Janai Purnima, believing it purifies sins; the site is spiritually linked to Kumbheshwar in Patan.",
+ purpnp:"जनैपूर्णिमामा हजारौंले चिसो तालमा स्नान गरी पापमुक्तिको कामना गर्छन्।",
+ time:"Janai Purnima (Aug); Sept–Oct for trekking", timenp:"जनैपूर्णिमामा र सेप्टेम्बर-अक्टोबरमा उत्तम।", fest:"Janai Purnima Mela"},
+
+{n:"Ugratara Bhagwati Temple",np:"उग्रतारा भगवती मन्दिर",loc:"Dadeldhura",region:"sudurpaschim",cat:"devi",deity:"Tara (fierce form)",deitynp:"उग्रतारा",
+ hist:"One of the most prominent shrines of Nepal's far-western hills, Ugratara Temple in Dadeldhura is dedicated to a fierce form of the mother goddess Tara, regarded as the region's spiritual centre.",
+ histnp:"सुदूरपश्चिम पहाडको महत्त्वपूर्ण मन्दिर, डडेलधुराको उग्रतारा मन्दिर देवी ताराको उग्र रूपलाई समर्पित छ।",
+ purp:"Devotees across the far-west travel here for the goddess's protection and blessing — the region's counterpart to shrines like Pathibhara in the east.",
+ purpnp:"सुदूरपश्चिमभरिका भक्तहरू सुरक्षा र आशीर्वादका लागि यहाँ आउँछन्।",
+ time:"Dashain and Navaratri", timenp:"दशैं र नवरात्रिमा।", fest:"Dashain"},
+
+{n:"Tripureshwar Mahadev Temple",np:"त्रिपुरेश्वर महादेव मन्दिर",loc:"Kathmandu",region:"bagmati",cat:"shiva",deity:"Shiva",deitynp:"महादेव",
+ hist:"Built in 1818 by Queen Lalit Tripura Sundari in memory of her husband King Rana Bahadur Shah, this riverside temple on the banks of the Bagmati gives the surrounding Kathmandu neighbourhood its name.",
+ histnp:"सन् १८१८ मा रानी ललित त्रिपुरासुन्दरीले पति राजा रणबहादुर शाहको सम्झनामा बागमती किनारमा बनाइन्।",
+ purp:"Devotees worship Shiva here for family welfare; its riverside location makes it a customary stop alongside worship at Pashupatinath.",
+ purpnp:"परिवारको कल्याणका लागि पूजा गरिन्छ; प्रायः पशुपतिनाथसँगै दर्शन गरिन्छ।",
+ time:"Shivaratri", timenp:"शिवरात्रिमा।", fest:"Shivaratri"},
+
+{n:"Bhimsen Temple, Bhaktapur",np:"भीमसेन मन्दिर, भक्तपुर",loc:"Dattatreya Square, Bhaktapur",region:"bagmati",cat:"trade",deity:"Bhimsen",deitynp:"भीमसेन",
+ hist:"Found in Dattatreya Square, this temple honours Bhimsen, the mighty Pandava brother of the Mahabharata, worshipped in the Kathmandu Valley as patron deity of trade, strength, and merchant prosperity.",
+ histnp:"दत्तात्रेय चोकमा रहेको भीमसेन मन्दिर महाभारतका बलशाली पाण्डव भीमसेनलाई समर्पित छ।",
+ purp:"Newar merchant families worship Bhimsen before starting business ventures and journeys, seeking strength, courage, and commercial success.",
+ purpnp:"नेवार व्यापारी परिवारहरूले व्यापार सुरु गर्नुअघि बल र सफलताको कामनाका साथ पूजा गर्छन्।",
+ time:"Bhimsen Jatra and daily morning worship", timenp:"भीमसेन जात्रा र बिहानको नित्य पूजामा।", fest:"Bhimsen Jatra"},
+
+{n:"Bhairabnath Temple",np:"भैरवनाथ मन्दिर",loc:"Taumadhi Square, Bhaktapur",region:"bagmati",cat:"bhairav",deity:"Bhairav",deitynp:"भैरवनाथ",
+ hist:"Towering over Taumadhi Square, this triple-roofed temple houses one of the largest and most revered images of Bhairav, Shiva's fierce protective form, and is the ceremonial starting point of the dramatic Bisket Jatra chariot festival.",
+ histnp:"तौमढी टोलमा उभिएको यो तीनतले मन्दिरमा शिवको उग्ररूप भैरवको ठूलो मूर्ति छ, बिस्केट जात्रा यहींबाट सुरु हुन्छ।",
+ purp:"Devotees worship Bhairav for the protection of Bhaktapur city; during Bisket Jatra thousands pull the towering chariot through the streets in a display of communal devotion.",
+ purpnp:"भक्तपुर सहरको सुरक्षाका लागि भैरवको पूजा गरिन्छ; बिस्केट जात्रामा हजारौंले रथ तान्छन्।",
+ time:"Bisket Jatra (mid-April, Nepali New Year)", timenp:"बिस्केट जात्रा (नयाँ वर्षको समयमा)।", fest:"Bisket Jatra"}
+];
+
+/* =========================================================
+   BUILD DECK
+========================================================= */
+const deck = document.getElementById('deck');
+let html = "";
+
+/* --- Page 1: Cover --- */
+html += `
+<section class="page cover">
+  <div class="eyebrow"><span data-lang-en>A Pilgrim's Companion</span><span data-lang-np class="hide">तीर्थयात्रीको साथी</span></div>
+  <h1>Sacred Nepal<span class="np">पवित्र नेपाल</span></h1>
+  <p class="sub" data-lang-en>Fifty Hindu temples across every province of Nepal — their deities, their origins, and the reasons devotees have carried their prayers to these hills, valleys and river confluences for centuries.</p>
+  <p class="sub hide" data-lang-np>नेपालका सबै प्रदेशभरि फैलिएका पचास हिन्दु मन्दिरहरू — तिनका देवता, उत्पत्ति, र शताब्दीयौंदेखि भक्तहरूले प्रार्थना बोकेर पुग्ने कारणहरू।</p>
+  <div class="flame-row">
+    <svg><use href="#ic-diya"/></svg><svg><use href="#ic-trishul"/></svg><svg><use href="#ic-shankha"/></svg>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>50</b><span data-lang-en>Temples</span><span class="hide" data-lang-np>मन्दिरहरू</span></div>
+    <div class="stat"><b>7</b><span data-lang-en>Provinces</span><span class="hide" data-lang-np>प्रदेशहरू</span></div>
+    <div class="stat"><b>8</b><span data-lang-en>Deity Traditions</span><span class="hide" data-lang-np>देवता परम्परा</span></div>
+  </div>
+  <div class="scrolldown"><span data-lang-en>Scroll to Begin</span><span class="hide" data-lang-np>यात्रा सुरु गर्न स्क्रोल गर्नुहोस्</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>`;
+
+/* --- Page 2: Introduction --- */
+html += `
+<section class="page">
+  <div class="kicker"><span data-lang-en>How This Deck Works</span><span class="np" data-lang-np hide>यो पुस्तिका कसरी प्रयोग गर्ने</span></div>
+  <h2 class="title" data-lang-en>A curated darshan, one shrine at a time</h2>
+  <h2 class="title hide" data-lang-np>एक-एक गरी दर्शन गर्ने संगालो</h2>
+  <p class="lead" data-lang-en>Scroll or use the arrow buttons below to move through fifty pages, one per temple, arranged from the Kathmandu Valley outward to every province of Nepal. Each page tells you the temple's origin, why devotees visit, which deity is worshipped, and the best time to go. Use the index to jump anywhere directly.</p>
+  <p class="lead hide" data-lang-np>तल दिइएको बाणको बटन वा स्क्रोल प्रयोग गरी काठमाडौं उपत्यकादेखि नेपालका सबै प्रदेशसम्म फैलिएका पचास मन्दिरको पानाहरू हेर्नुहोस्। प्रत्येक पानामा मन्दिरको उत्पत्ति, दर्शनको कारण, पूजिने देवता, र जाने उपयुक्त समय दिइएको छ। सूचीबाट सिधै कुनै पनि मन्दिरमा जान सकिन्छ।</p>
+  <div class="intro-grid">
+    <div class="icard"><div class="n">01</div><h4 data-lang-en>Theme</h4><h4 class="hide" data-lang-np>थिम</h4><p data-lang-en>Toggle light or dark using the sun icon, top right.</p><p class="hide" data-lang-np>माथि दायाँ कुनाको बटनबाट उज्यालो वा अँध्यारो थिम छान्नुहोस्।</p></div>
+    <div class="icard"><div class="n">02</div><h4 data-lang-en>Language</h4><h4 class="hide" data-lang-np>भाषा</h4><p data-lang-en>Switch between English and Nepali at any time, top right.</p><p class="hide" data-lang-np>माथि दायाँबाट जुनसुकै बेला अंग्रेजी वा नेपालीमा बदल्न सकिन्छ।</p></div>
+    <div class="icard"><div class="n">03</div><h4 data-lang-en>Navigate</h4><h4 class="hide" data-lang-np>यात्रा</h4><p data-lang-en>Scroll, use arrow keys, or tap the index button below.</p><p class="hide" data-lang-np>स्क्रोल गर्नुहोस्, एरो-की थिच्नुहोस्, वा तलको सूची बटन थिच्नुहोस्।</p></div>
+  </div>
+</section>`;
+
+/* --- Page 3: Regions overview --- */
+let regionCards = "";
+Object.keys(REGIONS).forEach(rk=>{
+  const count = TEMPLES.filter(t=>t.region===rk).length;
+  const r = REGIONS[rk];
+  regionCards += `<div class="rcard">
+    <b class="count">${count}</b><div class="lbl" data-lang-en>Temples</div><div class="lbl hide" data-lang-np>मन्दिरहरू</div>
+    <h4 data-lang-en>${r.en}</h4><h4 class="hide" data-lang-np>${r.np}</h4>
+    <p data-lang-en>${r.blurb_en}</p><p class="hide" data-lang-np>${r.blurb_np}</p>
+  </div>`;
+});
+html += `
+<section class="page">
+  <div class="kicker"><span data-lang-en>Geography of Faith</span><span class="hide" data-lang-np>आस्थाको भूगोल</span></div>
+  <h2 class="title" data-lang-en>Nepal's provinces, and their guardian shrines</h2>
+  <h2 class="title hide" data-lang-np>नेपालका प्रदेश र तिनका संरक्षक मन्दिरहरू</h2>
+  <p class="lead" data-lang-en>Every province of Nepal carries its own constellation of temples — from the dense, ancient sacred geography of the Kathmandu Valley to solitary Himalayan shrines and the wide Terai plains of the Ramayana.</p>
+  <p class="lead hide" data-lang-np>नेपालको हरेक प्रदेशमा आ-आफ्नै मन्दिरहरूको सञ्जाल छ — काठमाडौं उपत्यकाको घना पवित्र भूगोलदेखि एकान्त हिमाली मन्दिर र रामायणको फराकिलो तराई मैदानसम्म।</p>
+  <div class="region-grid">${regionCards}</div>
+</section>`;
+
+/* --- Page 4: Index / TOC --- */
+let tocHtml = "";
+Object.keys(REGIONS).forEach(rk=>{
+  const items = TEMPLES.map((t,i)=>({...t,i})).filter(t=>t.region===rk);
+  if(!items.length) return;
+  let rows = items.map(t=>`<button class="toc-item" data-jump="${t.i}"><span class="num">${String(t.i+5).padStart(2,'0')}</span><span data-lang-en>${t.n}</span><span class="hide" data-lang-np>${t.np}</span><span class="np">${t.np}</span></button>`).join("");
+  tocHtml += `<div class="toc-group"><h5 data-lang-en>${REGIONS[rk].en}</h5><h5 class="hide" data-lang-np>${REGIONS[rk].np}</h5><div class="toc-list">${rows}</div></div>`;
+});
+html += `
+<section class="page" id="tocPage">
+  <div class="kicker"><span data-lang-en>Full Index</span><span class="hide" data-lang-np>पूर्ण सूची</span></div>
+  <h2 class="title" data-lang-en>All 50 temples, by province</h2>
+  <h2 class="title hide" data-lang-np>प्रदेशअनुसार सबै ५० मन्दिर</h2>
+  <p class="lead" data-lang-en>Tap any name to jump straight to its page.</p>
+  <p class="lead hide" data-lang-np>कुनै पनि नाममा थिचेर सिधै त्यो पानामा जानुहोस्।</p>
+  <div class="toc-groups">${tocHtml}</div>
+</section>`;
+
+/* --- Temple pages (5 .. 54) --- */
+TEMPLES.forEach((t,i)=>{
+  const iconId = ICON[t.cat];
+  const catlabel = CATLABEL[t.cat];
+  html += `
+<section class="page temple-page" id="temple-${i}">
+  <div class="temple">
+    <div class="t-visual">
+      <div class="ring r2"></div><div class="ring r1"></div>
+      <svg class="icon-big"><use href="#${iconId}"/></svg>
+      <div class="region-chip" data-lang-en>${REGIONS[t.region].en.split(' — ')[0]}</div>
+      <div class="region-chip hide" data-lang-np>${REGIONS[t.region].np.split(' — ')[0]}</div>
+      <div class="idx-chip">${String(i+1).padStart(2,'0')} / 50</div>
+    </div>
+    <div class="t-content">
+      <div class="t-tags">
+        <span class="tag deity">${t.deity}</span>
+        <span class="tag" data-lang-en>${catlabel[0]}</span><span class="tag hide" data-lang-np>${catlabel[1]}</span>
+        <span class="tag">${t.loc}</span>
+      </div>
+      <h3 class="t-name">${t.n}</h3>
+      <div class="t-name-np">${t.np}</div>
+      <div class="t-blocks">
+        <div class="tblock">
+          <h5><svg><use href="#ic-scroll"/></svg><span data-lang-en>Origin &amp; History</span><span class="hide" data-lang-np>उत्पत्ति र इतिहास</span></h5>
+          <p data-lang-en>${t.hist}</p>
+          <p class="np">${t.histnp}</p>
+        </div>
+        <div class="tblock">
+          <h5><svg><use href="#ic-heart"/></svg><span data-lang-en>Why Devotees Visit</span><span class="hide" data-lang-np>किन दर्शन गरिन्छ</span></h5>
+          <p data-lang-en>${t.purp}</p>
+          <p class="np">${t.purpnp}</p>
+        </div>
+      </div>
+      <div class="t-footer">
+        <div class="footchip"><svg><use href="#ic-clock"/></svg><div><div class="fl" data-lang-en>Best Time</div><div class="fl hide" data-lang-np>उपयुक्त समय</div><div class="fv" data-lang-en>${t.time}</div><div class="fv hide" data-lang-np>${t.timenp}</div></div></div>
+        <div class="footchip"><svg><use href="#ic-festival"/></svg><div><div class="fl" data-lang-en>Key Festival</div><div class="fl hide" data-lang-np>मुख्य चाड</div><div class="fv">${t.fest}</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno"><b>${String(i+5).padStart(2,'0')}</b> / 56</div>
+</section>`;
+});
+
+/* --- Page 55: Etiquette --- */
+html += `
+<section class="page">
+  <div class="kicker"><span data-lang-en>Before You Go</span><span class="hide" data-lang-np>जानुअघि</span></div>
+  <h2 class="title" data-lang-en>Darshan etiquette for every shrine</h2>
+  <h2 class="title hide" data-lang-np>दर्शनका सामान्य नियमहरू</h2>
+  <p class="lead" data-lang-en>Customs vary by temple, but a few practices hold across nearly every Hindu shrine in Nepal.</p>
+  <p class="lead hide" data-lang-np>मन्दिरअनुसार चलन फरक भए पनि, नेपालका लगभग सबै हिन्दु मन्दिरमा साझा मानिने केही चलनहरू यस्ता छन्।</p>
+  <div class="etiquette">
+    <div class="erow"><svg><use href="#ic-diya"/></svg><div><h5 data-lang-en>Remove footwear</h5><h5 class="hide" data-lang-np>जुत्ता फुकाल्नुहोस्</h5><p data-lang-en>Leave shoes at the designated area before entering the temple courtyard.</p><p class="hide" data-lang-np>मन्दिर परिसरमा प्रवेश गर्नुअघि तोकिएको ठाउँमा जुत्ता राख्नुहोस्।</p></div></div>
+    <div class="erow"><svg><use href="#ic-trishul"/></svg><div><h5 data-lang-en>Clockwise circling</h5><h5 class="hide" data-lang-np>दायाँबाट परिक्रमा</h5><p data-lang-en>Circumambulate the shrine clockwise (pradakshina) when a path is provided.</p><p class="hide" data-lang-np>बाटो भएमा मन्दिरको प्रदक्षिणा दायाँबाट गर्नुहोस्।</p></div></div>
+    <div class="erow"><svg><use href="#ic-heart"/></svg><div><h5 data-lang-en>Dress modestly</h5><h5 class="hide" data-lang-np>मर्यादित पहिरन</h5><p data-lang-en>Cover shoulders and knees; many temples restrict leather items inside the sanctum.</p><p class="hide" data-lang-np>काँध र घुँडा ढाकिने पोशाक लगाउनुहोस्; धेरै मन्दिरमा छाला वस्तु भित्र लैजान रोक लगाइन्छ।</p></div></div>
+    <div class="erow"><svg><use href="#ic-om"/></svg><div><h5 data-lang-en>Hindus-only sanctums</h5><h5 class="hide" data-lang-np>हिन्दुका लागि मात्र</h5><p data-lang-en>Pashupatinath, Guhyeshwari, Budhanilkantha and several others restrict the inner sanctum to Hindu devotees.</p><p class="hide" data-lang-np>पशुपतिनाथ, गुह्येश्वरी, बुढानीलकण्ठलगायत केही मन्दिरको गर्भगृह हिन्दुका लागि मात्र सीमित छ।</p></div></div>
+    <div class="erow"><svg><use href="#ic-festival"/></svg><div><h5 data-lang-en>Photography</h5><h5 class="hide" data-lang-np>फोटो खिच्ने</h5><p data-lang-en>Check locally — many inner sanctums prohibit photography out of respect for the deity.</p><p class="hide" data-lang-np>धेरै गर्भगृहमा देवताको सम्मानका खातिर फोटो खिच्न बन्देज हुन्छ, स्थानीय नियम बुझ्नुहोस्।</p></div></div>
+    <div class="erow"><svg><use href="#ic-scroll"/></svg><div><h5 data-lang-en>Prasad &amp; offerings</h5><h5 class="hide" data-lang-np>प्रसाद र चढावा</h5><p data-lang-en>Accept prasad with your right hand; flowers, fruit and sweets are the customary offerings.</p><p class="hide" data-lang-np>प्रसाद दायाँ हातले लिनुहोस्; फूल, फलफूल र मिठाई सामान्य चढावा हुन्।</p></div></div>
+  </div>
+</section>`;
+
+/* --- Page 56: Closing --- */
+html += `
+<section class="page closing">
+  <svg class="om"><use href="#ic-om"/></svg>
+  <h2 data-lang-en>Om Namah Shivaya</h2>
+  <h2 class="hide" data-lang-np>ॐ नमः शिवाय</h2>
+  <p data-lang-en>May your darshan across these fifty sacred grounds bring peace, blessing, and clarity of heart — from the ghats of Pashupatinath to the high shrine of Muktinath.</p>
+  <p class="hide" data-lang-np>पशुपतिनाथको घाटदेखि मुक्तिनाथको उच्च मन्दिरसम्म — यी पचास पवित्र भूमिको दर्शनले तपाईंलाई शान्ति, आशीर्वाद र हृदयको स्पष्टता दिलाओस्।</p>
+  <div class="credits" data-lang-en>Compiled from Nepal Tourism Board records, temple trusts and heritage research, August 2026. Histories and legends reflect widely held tradition; local accounts may vary by lineage and region.</div>
+  <div class="credits hide" data-lang-np>नेपाल पर्यटन बोर्ड, मन्दिर गुठी र सम्पदा अनुसन्धानका आधारमा तयार, अगस्ट २०२६। इतिहास र किंवदन्ती प्रचलित परम्परामा आधारित छन्; स्थानीय विवरण फरक हुन सक्छ।</div>
+</section>`;
+
+deck.innerHTML = html;
+document.getElementById('pageTotal').textContent = "56";
+
+/* =========================================================
+   BACKGROUND MOTIF (temple silhouette + mandala, subtle)
+========================================================= */
+document.getElementById('bgMotif').innerHTML = `
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <circle cx="150" cy="120" r="220" fill="none" stroke="var(--gold)" stroke-width="0.6" opacity="0.35"/>
+  <circle cx="1080" cy="680" r="280" fill="none" stroke="var(--vermil)" stroke-width="0.6" opacity="0.3"/>
+  <circle cx="150" cy="120" r="150" fill="none" stroke="var(--gold)" stroke-width="0.6" opacity="0.25"/>
+  <circle cx="1080" cy="680" r="190" fill="none" stroke="var(--vermil)" stroke-width="0.6" opacity="0.2"/>
+</svg>`;
+
+/* =========================================================
+   INTERACTIVITY
+========================================================= */
+// language: use centralized i18n script (prefers data-* translations)
+</script>
+<script src="../scripts/i18n.js"></script>
+<script>
+  // Initialize i18n for this page
+  initI18n('langToggle', { proxyURL: null });
+</script>
+applyLang();
+
+// theme
+function setTheme(dark){
+  document.documentElement.classList.toggle('dark', dark);
+  document.getElementById('themeLabel').textContent = dark ? 'Light' : 'Dark';
+  document.getElementById('themeIcon').innerHTML = dark
+    ? '<path d="M21 12.5A9 9 0 1111.5 3 7 7 0 0021 12.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+    : '<path d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.4-6.4-1.4 1.4M6.6 17.4 5.2 18.8M18.4 18.8l-1.4-1.4M6.6 6.6 5.2 5.2M12 8a4 4 0 100 8 4 4 0 000-8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+setTheme(prefersDark);
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  setTheme(!document.documentElement.classList.contains('dark'));
+});
+
+// pagination / scroll tracking
+const pages = Array.from(document.querySelectorAll('.page'));
+const deckEl = document.getElementById('deck');
+const pageNowEl = document.getElementById('pageNow');
+const progressBar = document.getElementById('progressBar');
+
+function currentIndex(){
+  let idx = 0, best = Infinity;
+  pages.forEach((p,i)=>{
+    const d = Math.abs(p.getBoundingClientRect().top);
+    if(d < best){ best = d; idx = i; }
+  });
+  return idx;
+}
+function updateChrome(){
+  const idx = currentIndex();
+  pageNowEl.textContent = String(idx+1).padStart(2,'0');
+  const pct = (deckEl.scrollTop) / (deckEl.scrollHeight - deckEl.clientHeight) * 100;
+  progressBar.style.width = (isFinite(pct)?pct:0) + '%';
+}
+deckEl.addEventListener('scroll', ()=> requestAnimationFrame(updateChrome));
+updateChrome();
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  const idx = Math.min(currentIndex()+1, pages.length-1);
+  pages[idx].scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  const idx = Math.max(currentIndex()-1, 0);
+  pages[idx].scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('tocBtn').addEventListener('click', ()=>{
+  document.getElementById('tocPage').scrollIntoView({behavior:'smooth'});
+});
+document.querySelectorAll('.toc-item').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const i = btn.getAttribute('data-jump');
+    document.getElementById('temple-'+i).scrollIntoView({behavior:'smooth'});
+  });
+});
+window.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); document.getElementById('nextBtn').click(); }
+  if(e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); document.getElementById('prevBtn').click(); }
+});
+</script>
+</body>
+</html>
