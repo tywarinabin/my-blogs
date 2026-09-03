@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part-Time Remote Work Guide — Nepali .NET / Angular / Azure Developers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --panel-2: #f1f5f9;
+            --line: rgba(15, 23, 42, 0.09);
+            --line-strong: rgba(15, 23, 42, 0.16);
+            --text: #0f172a;
+            --text-dim: #475569;
+            --text-faint: #64748b;
+            --accent: #d97706;
+            --accent-soft: rgba(217, 119, 6, 0.15);
+            --teal: #0d9488;
+            --teal-soft: rgba(13, 148, 136, 0.15);
+            --red: #e11d48;
+            --red-soft: rgba(225, 29, 72, 0.15);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* subtle background texture */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(255, 183, 3, 0.06), transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(45, 212, 191, 0.07), transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            position: relative;
+            height: 100vh;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 52px 76px 40px;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        /* ---------- shared bits ---------- */
+        .kicker {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: .02em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kicker::before {
+            content: "";
+            width: 16px;
+            height: 2px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        h1.title {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.18;
+            letter-spacing: -0.01em;
+            max-width: 920px;
+        }
+
+        h1.title b {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .dek {
+            margin-top: 14px;
+            font-size: 16.5px;
+            color: var(--text-dim);
+            font-weight: 300;
+            max-width: 640px;
+            line-height: 1.6;
+        }
+
+        .foot-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 18px;
+            margin-top: auto;
+            border-top: 1px solid var(--line);
+        }
+
+        .foot-label {
+            font-size: 11.5px;
+            color: var(--text-faint);
+            font-weight: 400;
+            letter-spacing: .01em;
+        }
+
+        .foot-label b {
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .pageno {
+            font-size: 12px;
+            color: var(--text-faint);
+            font-variant-numeric: tabular-nums;
+            display: none;
+        }
+
+        .pageno b {
+            color: var(--text-dim);
+        }
+
+        /* progress dots */
+        .progress {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            gap: 6px;
+            z-index: 20;
+        }
+
+        .progress span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(232, 236, 244, 0.16);
+            transition: .3s;
+        }
+
+        .progress span.active {
+            background: var(--accent);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .navbtn {
+            display: none;
+        }
+
+        .brandmark {
+            position: absolute;
+            top: 22px;
+            left: 76px;
+            z-index: 20;
+            font-size: 12.5px;
+            color: var(--text-faint);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brandmark span.dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .counter-fixed {
+            position: fixed;
+            top: 24px;
+            right: 76px;
+            z-index: 20;
+            font-size: 12px;
+            color: var(--text-faint);
+            font-variant-numeric: tabular-nums;
+            display: none;
+        }
+
+        /* ---------- generic layout helpers ---------- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 13.3px;
+            color: var(--text-dim);
+            line-height: 1.55;
+            font-weight: 300;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 10.5px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .tag.teal {
+            background: var(--teal-soft);
+            color: var(--teal);
+        }
+
+        .tag.red {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        ul.plain {
+            list-style: none;
+        }
+
+        ul.plain li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        ul.plain li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        ul.plain.teal li::before {
+            background: var(--teal);
+        }
+
+        ul.plain.red li::before {
+            background: var(--red);
+        }
+
+        ul.plain li b {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        table.dtable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.8px;
+        }
+
+        table.dtable th {
+            text-align: left;
+            padding: 10px 12px;
+            color: var(--text-faint);
+            font-weight: 500;
+            font-size: 11.5px;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        table.dtable td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-dim);
+            font-weight: 300;
+            vertical-align: top;
+        }
+
+        table.dtable td b,
+        table.dtable td.name {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        table.dtable tr:last-child td {
+            border-bottom: none;
+        }
+
+        .big-stat {
+            font-size: 44px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .big-stat.teal {
+            color: var(--teal);
+        }
+
+        .stat-label {
+            font-size: 12.5px;
+            color: var(--text-dim);
+            margin-top: 6px;
+            font-weight: 300;
+        }
+
+        .num-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* bars */
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 26px;
+            height: 100%;
+            padding-top: 10px;
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 64px;
+            border-radius: 8px 8px 0 0;
+            background: linear-gradient(180deg, var(--accent), rgba(255, 183, 3, 0.35));
+            position: relative;
+        }
+
+        .bar.alt {
+            background: linear-gradient(180deg, var(--teal), rgba(45, 212, 191, 0.3));
+        }
+
+        .bar-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .bar-label {
+            font-size: 11.5px;
+            color: var(--text-dim);
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .bar-sub {
+            font-size: 10px;
+            color: var(--text-faint);
+            margin-top: 2px;
+        }
+
+        .quote-block {
+            border-left: 2px solid var(--accent);
+            padding-left: 20px;
+            font-size: 17px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-dim);
+            line-height: 1.6;
+            max-width: 680px;
+        }
+
+        .avatar-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .tl-item {
+            display: flex;
+            gap: 20px;
+            padding: 14px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .tl-item:first-child {
+            border-top: none;
+        }
+
+        .tl-phase {
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .tl-phase .wk {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .tl-phase .ph {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .tl-body p {
+            font-size: 13.3px;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.55;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .swot-box {
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 1px solid var(--line);
+        }
+
+        .swot-box.strength {
+            background: linear-gradient(160deg, rgba(45, 212, 191, 0.09), var(--panel));
+        }
+
+        .swot-box.weak {
+            background: linear-gradient(160deg, rgba(249, 112, 102, 0.08), var(--panel));
+        }
+
+        .swot-box.opp {
+            background: linear-gradient(160deg, rgba(255, 183, 3, 0.09), var(--panel));
+        }
+
+        .swot-box.threat {
+            background: linear-gradient(160deg, rgba(249, 112, 102, 0.1), var(--panel));
+        }
+
+        .swot-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .swot-title .sw-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .checklist {
+            columns: 2;
+            column-gap: 36px;
+        }
+
+        .checklist-item {
+            break-inside: avoid;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: flex-start;
+        }
+
+        .checkmark {
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            border: 1.5px solid var(--accent);
+            flex-shrink: 0;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkmark::after {
+            content: "✓";
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .checklist-item p {
+            font-size: 13.3px;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .checklist-item p b {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .platform-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .platform-card .pname {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .platform-card .pmeta {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .platform-card .pdesc {
+            font-size: 12px;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+
+        .platform-card .pfee {
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid var(--line);
+        }
+
+        .divider-line {
+            height: 1px;
+            background: var(--line);
+            margin: 6px 0 22px;
+        }
+
+        .col-note {
+            font-size: 11.5px;
+            color: var(--text-faint);
+            font-weight: 300;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        /* Professional Hover Effects */
+        .card,
+        .platform-card,
+        .swot-box {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover,
+        .platform-card:hover,
+        .swot-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 183, 3, 0.4);
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 900px) {
+            .grid-5 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checklist {
+                columns: 1;
+            }
+
+            h1.title {
+                font-size: 32px !important;
+                line-height: 1.2;
+            }
+
+            .slide {
+                padding: 40px 30px 30px;
+            }
+
+            .brandmark {
+                top: 15px;
+                left: 20px;
+                font-size: 11px;
+            }
+
+            .counter-fixed {
+                top: 15px;
+                right: 20px;
+                font-size: 11px;
+            }
+
+            .navbtn {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+                top: auto;
+                bottom: 80px;
+                transform: none;
+            }
+
+            #prevBtn {
+                left: 20px;
+            }
+
+            #nextBtn {
+                right: 20px;
+            }
+
+            .progress {
+                bottom: 15px;
+            }
+
+            .avatar-line {
+                margin-top: 15px;
+            }
+
+            .big-stat {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-5 {
+                grid-template-columns: 1fr;
+            }
+
+            h1.title {
+                font-size: 26px !important;
+            }
+
+            .slide {
+                padding: 60px 20px 20px;
+            }
+
+            .navbtn {
+                bottom: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="counter-fixed"><b id="curNum">01</b> / 20</div>
+
+    <div class="deck" id="deck">
+        <div class="brandmark"><span class="dot"></span>Remote Field Guide — Nepal SDE Edition</div>
+
+        <!-- 1 : TITLE -->
+        <section class="slide active">
+            <div class="slide-content" style="justify-content:center;">
+                <div class="kicker">August 2026 edition</div>
+                <h1 class="title" style="font-size:56px;">The Part-Time<br><b>Remote Playbook</b><br>for Nepali
+                    Developers</h1>
+                <div class="dek" style="font-size:18px; max-width:560px;">A working guide to finding legitimate
+                    part-time and freelance work in .NET, Angular and Azure — written from fifteen years of remote
+                    client work, based in Nepal.</div>
+                <div class="avatar-line">
+                    <div class="avatar">B</div>
+                    <div>
+                        <div style="font-size:14px; font-weight:500;">Compiled for practicing engineers</div>
+                        <div style="font-size:12px; color:var(--text-faint);">SDE · Fullstack · .NET / Angular / Azure
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Platforms, rates and payment data reflect <b>August 2026</b> market sources
+                </div>
+                <div class="pageno"><b>01</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 2 : NOTE FROM THE AUTHOR -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">A note before you start</div>
+                <h1 class="title">Fifteen years of remote work<br>taught me one thing first</h1>
+                <div style="margin-top:30px; display:flex; gap:40px; flex:1;">
+                    <div style="flex:1.3;">
+                        <p class="quote-block">The platform never pays your bills — your positioning does. I have
+                            watched equally skilled developers earn five times more than their peers, not because of
+                            talent, but because they treated freelancing like a second profession instead of a side
+                            hustle.</p>
+                        <div class="col-note" style="margin-top:24px; max-width:520px;">This guide is deliberately
+                            narrow: it covers <b style="color:var(--text-dim);">part-time and hourly remote work</b> —
+                            not full relocation, not full-time offshore contracts. If you already hold a day job in
+                            Nepal and want a second, legitimate income stream in .NET, Angular or Azure, this is written
+                            for you.</div>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; gap:14px; justify-content:center;">
+                        <div class="card">
+                            <p style="color:var(--text); font-weight:500; font-size:13.5px;">Who I'm writing to</p>
+                            <p style="margin-top:6px;">A working .NET / Angular / Azure engineer, roughly 1–5 years in,
+                                wanting 10–20 extra hours a week of remote client work without derailing a day job.</p>
+                        </div>
+                        <div class="card">
+                            <p style="color:var(--text); font-weight:500; font-size:13.5px;">What this is not</p>
+                            <p style="margin-top:6px;">Not a promise of quick money. Not a pitch for any single
+                                platform. Every number here is sourced, dated, and meant to be re-checked.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 01 · <b>Orientation</b></div>
+                <div class="pageno"><b>02</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 3 : HOW TO USE THIS GUIDE -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">How to use this guide</div>
+                <h1 class="title">Six moves, in order</h1>
+                <div class="dek">Skip around if you like, but the sections build on each other in this sequence — each
+                    one removes a reason to stall on the next.</div>
+                <div class="grid-3" style="margin-top:30px; flex:1;">
+                    <div class="card">
+                        <div class="num-badge">1</div>
+                        <h3 style="margin-top:12px;">Understand the market</h3>
+                        <p>Where Nepali .NET/Angular/Azure demand actually sits in 2026, and what it pays.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-badge">2</div>
+                        <h3 style="margin-top:12px;">Pick your platforms</h3>
+                        <p>Ten part-time-friendly platforms, compared on fees, vetting and payout to Nepal.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-badge">3</div>
+                        <h3 style="margin-top:12px;">Set up payments</h3>
+                        <p>Payoneer, SWIFT wire, PAN linkage — the plumbing that actually works from Nepal.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-badge">4</div>
+                        <h3 style="margin-top:12px;">Know the tax rules</h3>
+                        <p>The 5% final-tax scheme, and what disqualifies you from it.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-badge">5</div>
+                        <h3 style="margin-top:12px;">Position yourself</h3>
+                        <p>Profile, portfolio and proposal mechanics that separate you from the bidding crowd.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-badge">6</div>
+                        <h3 style="margin-top:12px;">Execute the 90-day plan</h3>
+                        <p>A week-by-week path from zero profile to your first three retained clients.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 01 · <b>Orientation</b></div>
+                <div class="pageno"><b>03</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 4 : NEPAL 2026 CONTEXT -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">The moment we're in</div>
+                <h1 class="title">Why 2026 is a reasonable year<br>to start this</h1>
+                <div class="grid-2" style="margin-top:26px;">
+                    <div>
+                        <ul class="plain">
+                            <li><b>Part-time remote work has normalized.</b> Global hiring platforms now list dedicated
+                                part-time and hourly contract categories for .NET and Angular roles, not just full-time
+                                postings.</li>
+                            <li><b>Nepal's freelance income rules are simpler than they used to be.</b> Foreign
+                                freelance income routed through a bank is treated as a final 5% tax when it qualifies —
+                                no separate business registration required for most individual freelancers.</li>
+                            <li><b>Cloud and modernization work keeps flowing.</b> Enterprises still running .NET
+                                on-prem systems are mid-way through Azure migrations — steady, unglamorous, well-paid
+                                work.</li>
+                            <li><b>Local banking has caught up.</b> Nabil, NIC Asia, Himalayan Bank and Standard
+                                Chartered Nepal now routinely process inward freelance remittances via Payoneer and
+                                SWIFT.</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="display:flex; flex-direction:column; justify-content:center; gap:20px;">
+                        <div>
+                            <div class="big-stat">5%</div>
+                            <div class="stat-label">Flat final tax rate on qualifying foreign freelance income, if
+                                routed through licensed banking channels</div>
+                        </div>
+                        <div class="divider-line"></div>
+                        <div>
+                            <div class="big-stat teal">10–20</div>
+                            <div class="stat-label">Realistic weekly hours a working developer can commit to part-time
+                                client work without burning out</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 02 · <b>Market context</b></div>
+                <div class="pageno"><b>04</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 5 : SKILL STACK -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">What clients are actually buying</div>
+                <h1 class="title">The stack that gets you shortlisted</h1>
+                <div class="dek">Core competence in .NET, Angular and Azure gets you in the door. These are the specific
+                    surfaces clients screen for.</div>
+                <div class="grid-3" style="margin-top:26px; flex:1;">
+                    <div class="card">
+                        <div class="tag">Backend</div>
+                        <h3>.NET / C#</h3>
+                        <p>ASP.NET Core Web API, EF Core, minimal APIs, background jobs, unit testing with xUnit, clean
+                            architecture / CQRS patterns clients expect in code review.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag teal">Frontend</div>
+                        <h3>Angular</h3>
+                        <p>Standalone components, RxJS, signal-based state, NgRx for larger apps, accessibility basics,
+                            and comfort reading someone else's legacy AngularJS-to-Angular migration.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag">Cloud</div>
+                        <h3>Azure</h3>
+                        <p>App Service, Azure Functions, Azure DevOps pipelines, Key Vault, Storage, and enough
+                            Bicep/ARM to stand up infrastructure without a dedicated DevOps engineer.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag red">Often missing</div>
+                        <h3>System design</h3>
+                        <p>The single biggest gap separating $20/hr profiles from $50/hr profiles — being able to reason
+                            about a system out loud, not just write code for it.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag red">Often missing</div>
+                        <h3>Written English</h3>
+                        <p>Clear async updates, scoped estimates, and proposals that read like a colleague wrote them —
+                            not a template. This alone changes response rates.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag teal">Multiplier</div>
+                        <h3>DevOps literacy</h3>
+                        <p>CI/CD pipelines, Docker, containerized deployments — a fullstack developer who can also ship
+                            their own work is rare and priced accordingly.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 02 · <b>Market context</b></div>
+                <div class="pageno"><b>05</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 6 : RATE BENCHMARKS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Rate benchmarks, August 2026</div>
+                <h1 class="title">What the market actually pays</h1>
+                <div class="dek">Bands drawn from current .NET, Angular and Azure freelance and contract postings.
+                    Nepal-based developers typically price at the lower half of each band while building reputation,
+                    then move up.</div>
+                <div style="flex:1; display:flex; gap:30px; margin-top:10px; min-height:0;">
+                    <div style="flex:1;" class="card">
+                        <p style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:16px;">Typical
+                            hourly bands by experience (USD)</p>
+                        <div class="bars" style="height:210px;">
+                            <div class="bar-col">
+                                <div class="bar-val">$15–30</div>
+                                <div class="bar" style="height:34%;"></div>
+                                <div class="bar-label">Junior<div class="bar-sub">0–2 yrs</div>
+                                </div>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-val">$30–55</div>
+                                <div class="bar alt" style="height:56%;"></div>
+                                <div class="bar-label">Mid<div class="bar-sub">2–5 yrs</div>
+                                </div>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-val">$55–90</div>
+                                <div class="bar" style="height:78%;"></div>
+                                <div class="bar-label">Senior<div class="bar-sub">5–10 yrs</div>
+                                </div>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-val">$90+</div>
+                                <div class="bar alt" style="height:100%;"></div>
+                                <div class="bar-label">Vetted-expert<div class="bar-sub">Toptal-tier</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex:0.85; display:flex; flex-direction:column; gap:14px;">
+                        <div class="card">
+                            <p style="font-size:13px; font-weight:500; color:var(--text);">.NET on open marketplaces</p>
+                            <p style="margin-top:6px;">General .NET freelance rates on open bidding platforms commonly
+                                sit around $17–35/hr for offshore profiles — treat this as your floor, not your target.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <p style="font-size:13px; font-weight:500; color:var(--text);">Angular, mid-level</p>
+                            <p style="margin-top:6px;">Mid-level Angular freelance work on vetted marketplaces averages
+                                roughly $50–95/hr for developers with 2–5 years and a clean portfolio.</p>
+                        </div>
+                        <div class="card">
+                            <p style="font-size:13px; font-weight:500; color:var(--text);">Azure engineering</p>
+                            <p style="margin-top:6px;">Remote Azure-focused roles in US-listed postings cluster around
+                                $43–70/hr — a strong reference point once you hold a certification.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 02 · <b>Market context</b></div>
+                <div class="pageno"><b>06</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 7 : WHERE DEMAND SITS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Reading the demand</div>
+                <h1 class="title">Three client types, three approaches</h1>
+                <div class="grid-3" style="margin-top:28px; flex:1;">
+                    <div class="card">
+                        <div class="tag">Type 1</div>
+                        <h3>US SMBs modernizing legacy .NET</h3>
+                        <p>Small and mid-size US businesses running older ASP.NET MVC or WebForms systems, hiring
+                            part-time contractors to gradually modernize. Steady hours, moderate pay, low competition
+                            because the work isn't glamorous.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag teal">Type 2</div>
+                        <h3>EU consultancies needing Angular</h3>
+                        <p>European digital agencies subcontracting Angular front-end work on fixed sprints. Time-zone
+                            overlap is thinner, but rates are competitive and payment discipline is generally strong.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="tag">Type 3</div>
+                        <h3>Startups needing Azure DevOps</h3>
+                        <p>Early-stage teams that need someone to set up CI/CD, cost-optimize Azure spend, and generally
+                            own "the cloud problem" for a few hours a week rather than hire full-time.</p>
+                    </div>
+                </div>
+                <div class="col-note" style="margin-top:6px;">All three are realistic part-time targets — none require
+                    you to be online during US daytime hours if the engagement is async and deliverable-based rather
+                    than meeting-heavy.</div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 02 · <b>Market context</b></div>
+                <div class="pageno"><b>07</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 8 : PLATFORMS 1-5 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Ten platforms worth your time — part 1</div>
+                <h1 class="title">Where to actually list yourself</h1>
+                <div class="grid-5" style="margin-top:24px; flex:1;">
+                    <div class="platform-card">
+                        <div class="pname">Upwork</div>
+                        <div class="pmeta">Best starting point</div>
+                        <div class="pdesc">The largest open marketplace with hourly and part-time contract filters built
+                            in. Supports direct bank transfer and Payoneer payout to Nepal.</div>
+                        <div class="pfee">~10% freelancer fee</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">Toptal</div>
+                        <div class="pmeta">Senior, vetted, high-pay</div>
+                        <div class="pdesc">Rigorous multi-stage screening; once in, clients pay premium rates and the
+                            platform charges the freelancer nothing. Realistic once you have 5+ years and strong
+                            references.</div>
+                        <div class="pfee">0% freelancer fee</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">Arc.dev</div>
+                        <div class="pmeta">Vetted, AI-matched</div>
+                        <div class="pdesc">Faster matching than Toptal (24–72 hrs), moderate vetting bar, supports both
+                            freelance and part-time contract engagements globally.</div>
+                        <div class="pfee">Client-side fee model</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">Turing</div>
+                        <div class="pmeta">AI-matched, scale hiring</div>
+                        <div class="pdesc">Focused on matching engineers to US companies for long-term part-time or
+                            full-time remote roles using automated technical assessments.</div>
+                        <div class="pfee">Client-side fee model</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">Fiverr</div>
+                        <div class="pmeta">Productized gigs</div>
+                        <div class="pdesc">Good for packaged services — "Angular component build," "Azure pipeline
+                            setup" — sold as fixed-scope gigs rather than open-ended hours.</div>
+                        <div class="pfee">20% flat fee</div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 03 · <b>Platforms</b></div>
+                <div class="pageno"><b>08</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 9 : PLATFORMS 6-10 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Ten platforms worth your time — part 2</div>
+                <h1 class="title">Where to actually list yourself</h1>
+                <div class="grid-5" style="margin-top:24px; flex:1;">
+                    <div class="platform-card">
+                        <div class="pname">Contra</div>
+                        <div class="pmeta">Zero-commission</div>
+                        <div class="pdesc">A portfolio-first profile with no platform commission on work you bring in
+                            yourself — best used as a second home base alongside Upwork, not a replacement.</div>
+                        <div class="pfee">0% commission</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">Braintrust</div>
+                        <div class="pmeta">Client-paid fee model</div>
+                        <div class="pdesc">Talent pays 0% platform fee — clients cover it instead — with a network model
+                            aimed at experienced tech and design contractors.</div>
+                        <div class="pfee">0% to freelancer</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">PeoplePerHour</div>
+                        <div class="pmeta">UK / EU-friendly</div>
+                        <div class="pdesc">Popular with European clients hiring part-time developers on tiered,
+                            relationship-based commission that drops the longer you work together.</div>
+                        <div class="pfee">3.5–20% sliding scale</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">Freelancer.com</div>
+                        <div class="pmeta">High volume, entry-friendly</div>
+                        <div class="pdesc">A large bidding marketplace covering every skill level. Useful for building
+                            an initial review history, though budgets skew lower.</div>
+                        <div class="pfee">10–20% or flat fee</div>
+                    </div>
+                    <div class="platform-card">
+                        <div class="pname">We Work Remotely</div>
+                        <div class="pmeta">Job board, not a bidder</div>
+                        <div class="pdesc">A curated listings board including part-time and contract roles — you apply
+                            directly to companies rather than bid, closer to a hiring pipeline than gig work.</div>
+                        <div class="pfee">No freelancer fee</div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 03 · <b>Platforms</b></div>
+                <div class="pageno"><b>09</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 10 : COMPARISON TABLE -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Side by side</div>
+                <h1 class="title">Comparing the ten on what matters</h1>
+                <div style="margin-top:20px; flex:1; overflow:hidden;">
+                    <table class="dtable">
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Vetting</th>
+                                <th>Best for</th>
+                                <th>Payout to Nepal</th>
+                                <th>Time to first gig</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="name">Upwork</td>
+                                <td>Light (self-screened)</td>
+                                <td>General part-time contracts</td>
+                                <td>Bank transfer, Payoneer</td>
+                                <td>1–3 weeks</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Toptal</td>
+                                <td>Rigorous, multi-stage</td>
+                                <td>Senior, premium clients</td>
+                                <td>Payoneer, wire</td>
+                                <td>2–5 weeks screening</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Arc.dev</td>
+                                <td>Moderate to high</td>
+                                <td>Vetted contract & part-time</td>
+                                <td>Payoneer</td>
+                                <td>24–72 hrs to match</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Turing</td>
+                                <td>AI + technical test</td>
+                                <td>Long-term part-time US roles</td>
+                                <td>Payoneer, wire</td>
+                                <td>1–2 weeks</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Fiverr</td>
+                                <td>None built-in</td>
+                                <td>Fixed-scope packaged gigs</td>
+                                <td>Payoneer</td>
+                                <td>Days, slow to build reviews</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Contra</td>
+                                <td>None (portfolio-based)</td>
+                                <td>Existing/direct clients</td>
+                                <td>Bank, Payoneer</td>
+                                <td>Depends on outreach</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Braintrust</td>
+                                <td>Application review</td>
+                                <td>Experienced tech contractors</td>
+                                <td>Bank, Payoneer</td>
+                                <td>1–3 weeks</td>
+                            </tr>
+                            <tr>
+                                <td class="name">PeoplePerHour</td>
+                                <td>Light</td>
+                                <td>UK/EU part-time clients</td>
+                                <td>Payoneer</td>
+                                <td>1–2 weeks</td>
+                            </tr>
+                            <tr>
+                                <td class="name">Freelancer.com</td>
+                                <td>None</td>
+                                <td>Entry-level review-building</td>
+                                <td>Payoneer, bank</td>
+                                <td>Days</td>
+                            </tr>
+                            <tr>
+                                <td class="name">We Work Remotely</td>
+                                <td>Employer-side only</td>
+                                <td>Direct part-time hiring</td>
+                                <td>Direct with employer</td>
+                                <td>Varies, application-based</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-note">Run two platforms in parallel at most while part-time — Upwork plus one specialist
+                    (Arc.dev, Braintrust or Contra) covers most of this table's advantages.</div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 03 · <b>Platforms</b></div>
+                <div class="pageno"><b>10</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 11 : PAYMENTS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Getting paid from Nepal</div>
+                <h1 class="title">The rails that actually work</h1>
+                <div class="grid-2" style="margin-top:24px;">
+                    <div>
+                        <ul class="plain teal">
+                            <li><b>Payoneer</b> is the default. It issues USD, GBP and EUR receiving accounts and
+                                integrates directly with Upwork and Fiverr; withdrawal to a Nepali bank typically takes
+                                one to three business days.</li>
+                            <li><b>SWIFT bank wire</b> works for larger, direct-client payments — link your PAN at any
+                                A-class bank that handles foreign remittance so the 5% tax deduction applies
+                                automatically at the point of conversion.</li>
+                            <li><b>Wise is send-only</b> for Nepal — a foreign client can pay you through it, but Nepali
+                                residents cannot open a Wise receiving account themselves.</li>
+                            <li><b>PayPal and Stripe do not support Nepal</b> for receiving funds at all — don't build a
+                                client workflow around either.</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+                        <p style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:14px;">One-time
+                            setup checklist</p>
+                        <div class="checklist" style="columns:1;">
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>Open or confirm an account at an A-class bank experienced with inward remittance
+                                    (Nabil, NIC Asia, Himalayan, Standard Chartered Nepal)</p>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>Register for a <b>PAN</b> with the Inland Revenue Department and link it to that bank
+                                    account</p>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>Create a Payoneer account with your citizenship document, and connect it to your
+                                    chosen platform's payout settings</p>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>For direct clients, offer Payoneer invoicing or SWIFT wire — never promise PayPal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 04 · <b>Payments & compliance</b></div>
+                <div class="pageno"><b>11</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 12 : TAX & LEGAL -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Staying compliant</div>
+                <h1 class="title">Tax and legal, without the drama</h1>
+                <div class="grid-2" style="margin-top:24px;">
+                    <div class="card">
+                        <div class="tag">The core rule</div>
+                        <h3>5% flat, final tax</h3>
+                        <p>Foreign freelance income earned by a Nepali resident and routed through a licensed bank
+                            qualifies for a flat 5% final tax, deducted at the point your bank converts the incoming
+                            USD/EUR to NPR. "Final" means it closes out your obligation on that income — no further
+                            filing burden on that portion once deducted correctly.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag red">What disqualifies you</div>
+                        <h3>Informal payment channels</h3>
+                        <p>Receiving money through Hundi or other undocumented informal channels is illegal and
+                            disqualifies that income from the simplified 5% scheme — always route through your bank or a
+                            licensed platform like Payoneer.</p>
+                    </div>
+                </div>
+                <div style="margin-top:20px;">
+                    <p style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:10px;">Still worth
+                        tracking, even under the flat scheme</p>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <div class="checkmark"></div>
+                            <p><b>Platform fees</b> — Upwork service fees, Payoneer withdrawal fees</p>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkmark"></div>
+                            <p><b>Professional development costs</b> — courses, certifications, conference fees tied to
+                                your freelance work</p>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkmark"></div>
+                            <p><b>A simple income ledger</b> — dates, clients, amounts, so tax clearance for a future
+                                loan or visa is a five-minute task, not a scramble</p>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checkmark"></div>
+                            <p><b>Your day-job contract</b> — confirm it doesn't restrict outside paid work before you
+                                start invoicing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 04 · <b>Payments & compliance</b></div>
+                <div class="pageno"><b>12</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 13 : SWOT 1 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Where you stand — part 1</div>
+                <h1 class="title">Strengths and weaknesses</h1>
+                <div class="swot-grid" style="margin-top:22px;">
+                    <div class="swot-box strength">
+                        <div class="swot-title"><span class="sw-dot" style="background:var(--teal);"></span>Strengths
+                        </div>
+                        <ul class="plain teal">
+                            <li>Strong written and spoken English relative to many competing labor markets</li>
+                            <li>Genuinely cost-competitive rates without being the rock-bottom bidder</li>
+                            <li>A growing local pool of .NET/Angular/Azure talent from Kathmandu and Pokhara-based IT
+                                education and outsourcing firms</li>
+                            <li>Time-zone overlap that works well with Gulf, APAC, and the early US East Coast morning
+                            </li>
+                            <li>A simplified 5% flat tax scheme that's genuinely easier than in many peer countries</li>
+                        </ul>
+                    </div>
+                    <div class="swot-box weak">
+                        <div class="swot-title"><span class="sw-dot" style="background:var(--red);"></span>Weaknesses
+                        </div>
+                        <ul class="plain red">
+                            <li>PayPal, Stripe and Wise receiving accounts are unavailable — friction clients from those
+                                regions notice immediately</li>
+                            <li>Lower visibility on platforms than India, the Philippines or Eastern Europe, where
+                                reputational density is higher</li>
+                            <li>Banking and PAN paperwork adds a real setup delay before your first payout</li>
+                            <li>Internet and power reliability outside Kathmandu Valley can undermine trust on
+                                time-sensitive contracts</li>
+                            <li>Limited access to structured mentorship in system design and interview-style technical
+                                communication</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 05 · <b>Positioning</b></div>
+                <div class="pageno"><b>13</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 14 : SWOT 2 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Where you stand — part 2</div>
+                <h1 class="title">Opportunities and threats</h1>
+                <div class="swot-grid" style="margin-top:22px;">
+                    <div class="swot-box opp">
+                        <div class="swot-title"><span class="sw-dot"
+                                style="background:var(--accent);"></span>Opportunities</div>
+                        <ul class="plain">
+                            <li>Azure and cloud-certified profiles are still underrepresented relative to demand for
+                                cloud migration work</li>
+                            <li>A steady, unglamorous backlog of legacy .NET modernization work that larger agencies
+                                deprioritize</li>
+                            <li>Part-time and hourly contract categories have become first-class listings on major
+                                platforms rather than an afterthought</li>
+                            <li>A growing Nepali remote-worker community sharing referrals and vetted-client leads</li>
+                            <li>Improved bank familiarity with inward freelance remittance reduces friction year over
+                                year</li>
+                        </ul>
+                    </div>
+                    <div class="swot-box threat">
+                        <div class="swot-title"><span class="sw-dot" style="background:var(--red);"></span>Threats</div>
+                        <ul class="plain red">
+                            <li>AI-assisted coding tools are compressing demand for routine junior-level implementation
+                                work</li>
+                            <li>Direct competition from India, the Philippines, Vietnam and Eastern Europe on both price
+                                and platform reputation</li>
+                            <li>Currency conversion and platform fees can quietly erode 10–15% of gross earnings if
+                                payment rails aren't chosen carefully</li>
+                            <li>Open bidding marketplaces trend toward a race to the bottom on price without a clear
+                                differentiation strategy</li>
+                            <li>Token-based or non-standard payment models (as used by some newer platforms) carry
+                                regulatory uncertainty for Nepal-based recipients</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 05 · <b>Positioning</b></div>
+                <div class="pageno"><b>14</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 15 : PROFILE -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Building your case</div>
+                <h1 class="title">A profile that gets replies</h1>
+                <div class="grid-2" style="margin-top:24px;">
+                    <div>
+                        <ul class="plain">
+                            <li><b>Lead with outcomes, not tools.</b> "Cut API response time 40% migrating a .NET
+                                Framework app to .NET 8" beats a bare list of technologies.</li>
+                            <li><b>Keep a live GitHub</b> with two or three clean, well-documented projects — a small
+                                Angular app hitting a .NET API deployed on Azure is a complete, checkable story.</li>
+                            <li><b>Match your headline to search behavior.</b> Clients search "Angular Azure developer,"
+                                not "passionate coder" — say what you do, plainly.</li>
+                            <li><b>One paragraph of context beats a resume dump.</b> Two years, current stack, timezone
+                                availability, and what kind of engagement you want.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <p style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px;">Portfolio
+                            checklist</p>
+                        <div class="checklist" style="columns:1;">
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>One end-to-end project: Angular front end, .NET API, deployed to Azure</p>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>A short case study — problem, decision, result — for each portfolio piece</p>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>A LinkedIn profile matching your platform headline word for word</p>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkmark"></div>
+                                <p>At least one recorded client testimonial, even from unpaid early work</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 05 · <b>Positioning</b></div>
+                <div class="pageno"><b>15</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 16 : WINNING FIRST CLIENTS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">The first three clients</div>
+                <h1 class="title">Outreach beats bidding, early on</h1>
+                <div class="grid-3" style="margin-top:26px; flex:1;">
+                    <div class="card">
+                        <div class="tag">Move 1</div>
+                        <h3>Apply narrow, not wide</h3>
+                        <p>Ten tailored proposals that reference the client's actual codebase or stack outperform fifty
+                            generic ones — especially while your review count is at zero.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag teal">Move 2</div>
+                        <h3>Price to get the first win</h3>
+                        <p>Your first two or three contracts exist to generate reviews and a case study — price at the
+                            low end of your band, then raise rates once you have proof.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag">Move 3</div>
+                        <h3>Ask one scoping question</h3>
+                        <p>A single sharp, specific question in your proposal signals real engagement far more than a
+                            longer generic pitch does.</p>
+                    </div>
+                </div>
+                <div class="col-note" style="margin-top:6px;">Once you have three completed contracts and two
+                    testimonials, direct outreach — cold LinkedIn messages to CTOs of small US/EU software shops —
+                    starts converting at a noticeably higher rate than bidding ever will.</div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 05 · <b>Positioning</b></div>
+                <div class="pageno"><b>16</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 17 : SUSTAINABLE PART-TIME -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Making it last</div>
+                <h1 class="title">Part-time only works if it stays part-time</h1>
+                <div class="grid-2" style="margin-top:24px;">
+                    <div>
+                        <ul class="plain">
+                            <li><b>Check your employment contract first.</b> Confirm there's no exclusivity or
+                                non-compete clause before taking outside paid work — this protects both incomes.</li>
+                            <li><b>Block hours, don't steal them.</b> Early mornings, evenings or weekends — never your
+                                employer's paid hours or their infrastructure.</li>
+                            <li><b>Cap it at 10–15 hours a week</b> until you've proven you can sustain the pace without
+                                your day-job output slipping.</li>
+                            <li><b>Separate tooling completely.</b> Your own laptop, your own accounts, your own repos —
+                                no shared credentials or company hardware.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <p style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:12px;">A realistic
+                            weekly split</p>
+                        <div class="bars" style="height:150px;">
+                            <div class="bar-col">
+                                <div class="bar-val">40</div>
+                                <div class="bar" style="height:100%;"></div>
+                                <div class="bar-label">Day job<div class="bar-sub">hrs/week</div>
+                                </div>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-val">10</div>
+                                <div class="bar alt" style="height:25%;"></div>
+                                <div class="bar-label">Client work<div class="bar-sub">hrs/week</div>
+                                </div>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-val">4</div>
+                                <div class="bar" style="height:10%;"></div>
+                                <div class="bar-label">Learning<div class="bar-sub">hrs/week</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 06 · <b>Execution</b></div>
+                <div class="pageno"><b>17</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 18 : 90-DAY PLAN -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">The path from zero to first contracts</div>
+                <h1 class="title">A 90-day action plan</h1>
+                <div class="timeline" style="margin-top:14px;">
+                    <div class="tl-item">
+                        <div class="tl-phase">
+                            <div class="wk">Weeks 1–2</div>
+                            <div class="ph">Foundations</div>
+                        </div>
+                        <div class="tl-body">
+                            <p>Open PAN and link it to your bank; create Payoneer; build one end-to-end portfolio
+                                project; write your platform profile and LinkedIn headline.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-phase">
+                            <div class="wk">Weeks 3–6</div>
+                            <div class="ph">First proposals</div>
+                        </div>
+                        <div class="tl-body">
+                            <p>Join Upwork plus one specialist platform; send 3–5 tailored proposals a week; price at
+                                the low end of your band to win the first contract.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-phase">
+                            <div class="wk">Weeks 7–10</div>
+                            <div class="ph">First delivery</div>
+                        </div>
+                        <div class="tl-body">
+                            <p>Deliver your first contract cleanly, request a written testimonial, and start a second
+                                engagement in parallel if hours allow.</p>
+                        </div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-phase">
+                            <div class="wk">Weeks 11–13</div>
+                            <div class="ph">Reposition</div>
+                        </div>
+                        <div class="tl-body">
+                            <p>Raise your rate 15–25% for new proposals, begin direct cold outreach to small agencies,
+                                and evaluate whether Toptal or Braintrust screening is now realistic.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 06 · <b>Execution</b></div>
+                <div class="pageno"><b>18</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 19 : CERTIFICATIONS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="kicker">Worth the study time</div>
+                <h1 class="title">Certifications and resources</h1>
+                <div class="grid-3" style="margin-top:26px; flex:1;">
+                    <div class="card">
+                        <div class="tag">Cloud</div>
+                        <h3>Azure certifications</h3>
+                        <p>AZ-204 (Developer Associate) is the single highest-leverage certificate for this stack;
+                            AZ-400 (DevOps Engineer) is the natural follow-on once you're placing CI/CD-heavy contracts.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="tag teal">Frontend</div>
+                        <h3>Angular depth</h3>
+                        <p>Go past tutorials into the official Angular documentation's signals and standalone-components
+                            guidance, plus one real state-management project using NgRx or signal stores.</p>
+                    </div>
+                    <div class="card">
+                        <div class="tag">Fundamentals</div>
+                        <h3>System design</h3>
+                        <p>A structured system-design study track — even a few weeks of it — is what moves a profile
+                            from "can code" to "can be trusted with architecture decisions," and it shows in proposal
+                            quality.</p>
+                    </div>
+                </div>
+                <div class="col-note" style="margin-top:6px;">Treat certifications as proof, not substitute — pair each
+                    one with a portfolio project that actually uses it.</div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Section 06 · <b>Execution</b></div>
+                <div class="pageno"><b>19</b> / 20</div>
+            </div>
+        </section>
+
+        <!-- 20 : CLOSING -->
+        <section class="slide">
+            <div class="slide-content" style="justify-content:center;">
+                <div class="kicker">Closing checklist</div>
+                <h1 class="title" style="font-size:34px;">Everything in this guide, in one page</h1>
+                <div class="checklist" style="margin-top:26px;">
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>PAN registered</b> and linked to a bank experienced with foreign remittance</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>Payoneer account</b> active and connected to your chosen platform</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>One end-to-end portfolio project</b> — Angular, .NET, deployed on Azure</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>Profile live</b> on Upwork plus one specialist platform from this guide</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>Weekly hour cap set</b> and cleared against your day-job contract</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>First three proposals sent</b>, priced at the low end of your band</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>Simple income ledger started</b> for tax clearance later</p>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkmark"></div>
+                        <p><b>90-day calendar</b> blocked with the four phases from this guide</p>
+                    </div>
+                </div>
+                <div class="dek" style="margin-top:26px; font-size:14.5px;">Re-check platform fees, tax rules and rate
+                    bands roughly every two quarters — this market moves fast, and this guide is a starting point, not a
+                    permanent reference.</div>
+            </div>
+            <div class="foot-row">
+                <div class="foot-label">Written from remote client work, based in Nepal · <b>August 2026</b></div>
+                <div class="pageno"><b>20</b> / 20</div>
+            </div>
+        </section>
+
+    </div>
+
+    <button class="navbtn" id="prevBtn" aria-label="Previous slide">&#8249;</button>
+    <button class="navbtn" id="nextBtn" aria-label="Next slide">&#8250;</button>
+    <div class="progress" id="progress"></div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressEl = document.getElementById('progress');
+        const curNum = document.getElementById('curNum');
+        const deck = document.getElementById('deck');
+
+        slides.forEach((slide, i) => {
+            const dot = document.createElement('span');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            progressEl.appendChild(dot);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    document.querySelectorAll('.progress span').forEach((d, i) => d.classList.toggle('active', i === index));
+                    curNum.textContent = String(index + 1).padStart(2, '0');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+    </script>
+
+</body>
+
+</html>

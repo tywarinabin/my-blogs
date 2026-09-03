@@ -140,6 +140,16 @@ const posts = [
     date: 'Aug 30, 2026',
     readTime: '—',
     url: 'https://pujaatlas-qvxwqccg.manus.space?title=NEPAL%20HINDU%20RITUAL%20REFERENCE01&excerpt=Fifty%20pujas%2C%20festivals%2C%20family%20programs%2C%20and%20life-cycle%20observances%20connected%20to%20Nepali%20Hindu%20practice.&source=https%3A%2F%2Fpujaatlas-qvxwqccg.manus.space%2Fsources'
+  },
+  {
+    id: 'remote-work-guide-nepal',
+    title: 'The Part-Time Remote Playbook for Nepali Developers',
+    excerpt: 'A working guide to finding legitimate part-time and freelance work in .NET, Angular and Azure.',
+    category: 'research',
+    image: 'https://images.unsplash.com/photo-1542314831-c53cd3816124?w=600&h=400&fit=crop',
+    date: 'Aug 2026',
+    readTime: '15 min read',
+    url: 'research/marketnepal.html'
   }
 ];
 
