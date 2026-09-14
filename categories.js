@@ -162,6 +162,16 @@ const posts = [
     readTime: '6 min read',
     url: 'research/agi.html'
   },
+  {
+    id: 'vpc-cloud-networking',
+    title: 'Understanding VPC: Cloud Networking Fundamentals',
+    excerpt: 'A comprehensive guide to Virtual Private Cloud architecture, networking concepts, and best practices for secure cloud infrastructure.',
+    category: 'research',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop',
+    date: 'Sep 14, 2026',
+    readTime: '8 min read',
+    url: 'research/vpc.html'
+  }
 ];
 
 function getCategory(id) {

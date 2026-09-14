@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+    <title>AWS VPC Networking — Beginner to Advanced</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --ink: #111827;
+            --panel: #FFFFFF;
+            --panel2: #F9FAFB;
+            --paper: #111827;
+            --muted: #6B7280;
+            --orange: #F59E0B;
+            --orange-dim: #D97706;
+            --azure: #3B82F6;
+            --danger: #EF4444;
+            --good: #10B981;
+            --purple: #7C3AED;
+            --line: #E5E7EB;
+            --line-soft: #F3F4F6;
+            --radius: 12px;
+            --font: 'DM Sans', sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #F9FAFB;
+            color: var(--ink);
+            font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(circle at 1px 1px, #E5E7EB 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        ::selection {
+            background: var(--purple);
+            color: #FFFFFF;
+        }
+
+        a {
+            color: var(--purple);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        main#deck {
+            height: 100vh;
+            height: 100svh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            min-height: 100svh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 4vw;
+            position: relative;
+        }
+
+        .slide.center {
+            justify-content: center;
+        }
+
+        .slide-inner {
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--panel);
+            padding: 48px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--line);
+        }
+
+        .kicker {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .num {
+            font-family: var(--mono);
+            color: var(--purple);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+        }
+
+        .tag {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 100px;
+            border: 1px solid currentColor;
+            letter-spacing: 0.02em;
+        }
+
+        .tag-beginner {
+            color: var(--good);
+        }
+
+        .tag-intermediate {
+            color: var(--orange);
+        }
+
+        .tag-advanced {
+            color: var(--danger);
+        }
+
+        .tag-reference {
+            color: var(--muted);
+        }
+
+        .tag-azure {
+            color: var(--azure);
+            border-color: var(--azure);
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin: 0 0 18px 0;
+            color: var(--ink);
+        }
+
+        h2 {
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+        }
+
+        p {
+            line-height: 1.6;
+            margin: 0 0 14px 0;
+            color: #374151;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: #4B5563;
+            max-width: 660px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .mono {
+            font-family: var(--mono);
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        @media(max-width:860px) {
+            .slide-inner {
+                padding: 32px 24px;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--panel2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #FFFFFF;
+            font-size: 16px;
+        }
+
+        .ib-purple {
+            background: var(--purple);
+        }
+
+        .ib-blue {
+            background: var(--azure);
+        }
+
+        .ib-red {
+            background: var(--danger);
+        }
+
+        .ib-green {
+            background: var(--good);
+        }
+
+        .ib-orange {
+            background: var(--orange);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 520px;
+            background: var(--panel);
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        th {
+            background: #F3F4F6;
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td {
+            color: #4B5563;
+        }
+
+        td.num,
+        td strong {
+            color: var(--ink);
+        }
+
+        td.num {
+            font-family: var(--mono);
+            text-align: right;
+        }
+
+        .diagram {
+            background: var(--panel2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .dbox {
+            border: 1.5px dashed #D1D5DB;
+            border-radius: 12px;
+            padding: 20px 16px 16px 16px;
+            position: relative;
+            background: var(--panel);
+        }
+
+        .dbox-label {
+            position: absolute;
+            top: -11px;
+            left: 14px;
+            background: var(--panel);
+            padding: 0 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F3F4F6;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-family: var(--mono);
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flow i {
+            color: var(--muted);
+        }
+
+        .list-clean {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .list-clean li {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line-soft);
+            align-items: flex-start;
+        }
+
+        .list-clean li:last-child {
+            border-bottom: none;
+        }
+
+        .list-clean i {
+            color: var(--purple);
+            margin-top: 3px;
+            flex-shrink: 0;
+            width: 18px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            gap: 14px;
+            padding: 12px 8px;
+            border-bottom: 1px solid var(--line-soft);
+            align-items: flex-start;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+
+        .checklist li:hover {
+            background: #F9FAFB;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #D1D5DB;
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s;
+            background: #fff;
+        }
+
+        .checklist .box i {
+            font-size: 12px;
+            opacity: 0;
+            color: #FFFFFF;
+        }
+
+        .checklist li.done .box {
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+
+        .checklist li.done .box i {
+            opacity: 1;
+        }
+
+        .checklist li.done span.txt {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media(max-width:700px) {
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .swot-cell {
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--line);
+        }
+
+        .swot-cell h4 {
+            margin: 0 0 12px 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ink);
+        }
+
+        .swot-s {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+        }
+
+        .swot-w {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+
+        .swot-o {
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+        }
+
+        .swot-t {
+            background: #FFFBEB;
+            border-color: #FDE68A;
+        }
+
+        .swot-cell ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #4B5563;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .pill-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .hero-cidr {
+            font-family: var(--mono);
+            font-weight: 800;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--purple);
+            letter-spacing: -0.02em;
+            background: #F3F4F6;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            margin: 10px 0;
+        }
+
+        .footer-meta {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-weight: 600;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media(max-width:860px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .badge-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F3F4F6;
+            border: 1px solid var(--line);
+            border-radius: 100px;
+            padding: 4px 12px 4px 8px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .badge-inline .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .incident-card {
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            border-radius: var(--radius);
+            padding: 24px;
+            font-family: var(--mono);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #7F1D1D;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media(max-width:860px) {
+            .glossary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:560px) {
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .g-item {
+            background: var(--panel2);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .g-item .icon-badge {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        .g-item h5 {
+            margin: 0 0 4px 0;
+            font-size: 0.9rem;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .g-item p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #4B5563;
+            line-height: 1.5;
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0 24px 0;
+        }
+
+        .section-divider .line {
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .section-divider span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* progress + nav */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--line-soft);
+            z-index: 60;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--purple);
+            width: 2%;
+            transition: width .3s ease;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 16px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 4vw;
+            z-index: 55;
+            pointer-events: none;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            pointer-events: auto;
+            color: var(--ink);
+            background: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand i {
+            color: var(--purple);
+        }
+
+        .counter {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink);
+            pointer-events: auto;
+            background: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFFFFF;
+            border: 1px solid var(--line);
+            border-radius: 100px;
+            padding: 8px;
+            z-index: 60;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            max-width: 92vw;
+        }
+
+        .navbar button {
+            background: #F3F4F6;
+            border: 1px solid transparent;
+            color: var(--ink);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .navbar button:hover:not(:disabled) {
+            background: #E5E7EB;
+            color: var(--purple);
+        }
+
+        .navbar button:active:not(:disabled) {
+            background: var(--purple);
+            color: #FFFFFF;
+            transform: scale(0.95);
+        }
+
+        .navbar button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: transparent;
+        }
+
+        .navbar .navtitle {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+            padding: 0 16px;
+            max-width: 35vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        @media(max-width:560px) {
+            .navbar .navtitle {
+                display: none;
+            }
+
+            .topbar {
+                padding: 0 5vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="topbar">
+        <div class="brand"><i class="fa-brands fa-aws"></i> VPC FIELD GUIDE</div>
+        <div class="counter" id="counter">01 / 30</div>
+    </div>
+
+    <main id="deck">
+
+        <!-- 1 COVER -->
+        <section class="slide center">
+            <div class="slide-inner">
+                <div class="pill-row">
+                    <span class="tag tag-reference"><i class="fa-brands fa-aws"></i> AWS Networking</span>
+                    <span class="tag tag-azure"><i class="fa-brands fa-microsoft"></i> Built for Azure engineers</span>
+                </div>
+                <h1>Amazon VPC,<br>from your first CIDR<br>block to production.</h1>
+                <p class="lead">A 30-page field guide to Virtual Private Cloud networking — subnets, firewalls, private
+                    endpoints, routing, cost and risk — written for a junior developer who thinks in Azure and needs to
+                    ship on AWS.</p>
+                <div class="hero-cidr">10.0.0.0/16</div>
+                <p class="muted" style="font-size:0.85rem;margin-top:6px;">↳ this one line of text is the entire private
+                    network you're about to own. By page 8 you'll be able to read it fluently.</p>
+            </div>
+            <div class="footer-meta">
+                <span>30 PAGES · BEGINNER → ADVANCED</span>
+                <span>UPDATED SEP 2026</span>
+            </div>
+        </section>
+
+        <!-- 2 HOW TO READ -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">02</span><span class="tag tag-reference">Orientation</span></div>
+                <h2>How to read this deck</h2>
+                <p class="lead">Six blocks, each building on the last. Every page carries a difficulty tag so you know
+                    when it's safe to skim and when to slow down.</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-seedling" style="color:var(--good)"></i>Foundations</h3>
+                        <p>Pages 4–10. What a VPC actually is, IP math, CIDR, and the AZ-bound subnet model that trips
+                            up every Azure engineer first.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-route" style="color:var(--orange)"></i>Core building blocks</h3>
+                        <p>Pages 11–14. Route tables, gateways, NAT — the plumbing that decides whether traffic can
+                            leave, or arrive.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-shield-halved" style="color:var(--danger)"></i>Security &amp; access
+                        </h3>
+                        <p>Pages 15–20. Security Groups, NACLs, the firewall stack, and how to reach AWS services
+                            without ever touching the internet.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-diagram-project" style="color:var(--azure)"></i>Connectivity</h3>
+                        <p>Pages 17–18, 21–23. Peering, Transit Gateway, VPN, Direct Connect, DNS, and how you'll
+                            actually debug this in production.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-bolt" style="color:var(--purple)"></i>2026 &amp; Azure bridge</h3>
+                        <p>Pages 24–25. What shipped this year, and a full Rosetta Stone mapping every AWS term back to
+                            the Azure word you already know.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-book" style="color:var(--paper)"></i>Reference</h3>
+                        <p>Pages 26–30. Resource glossary, mistakes, IP problems, risk, cost, SWOT and a first-VPC
+                            checklist you can run today.</p>
+                    </div>
+                </div>
+                <div class="pill-row" style="margin-top:26px;">
+                    <span class="tag tag-beginner">Beginner</span><span
+                        class="tag tag-intermediate">Intermediate</span><span
+                        class="tag tag-advanced">Advanced</span><span class="tag tag-reference">Reference</span>
+                </div>
+                <p class="muted">Your Azure VNet instincts transfer for most of this. Every page flags the moments where
+                    AWS genuinely works differently.</p>
+            </div>
+        </section>
+
+        <!-- 3 INCIDENT -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">03</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>The 3:14 AM problem this deck exists to prevent</h2>
+                <p class="lead">A real shape of incident, told generically. Keep it in mind — later pages point back to
+                    exactly which resource on this page failed.</p>
+                <div class="incident-card">
+                    <div>03:14 — PagerDuty: unauthorized connection attempts against prod-orders-db</div>
+                    <div>03:16 — DB sits in a subnet named "private-db-subnet-1"</div>
+                    <div>03:19 — Root cause #1: the subnet's route table still had a leftover <span
+                            style="color:var(--danger)">0.0.0.0/0 → igw-0a1b2c3</span> route from a proof-of-concept,
+                        three months ago</div>
+                    <div>03:22 — Root cause #2: the security group allowed <span
+                            style="color:var(--danger)">0.0.0.0/0</span> on port 5432 "just for testing"</div>
+                    <div>03:25 — No VPC Flow Logs were enabled, so nobody could see how long the exposure had existed
+                    </div>
+                </div>
+                <p style="margin-top:22px;">Nothing here required a zero-day. It required a route table nobody reviewed,
+                    a security group nobody tightened, and logging nobody turned on. Pages 10, 11, 15 and 23 are the
+                    direct fix for each line above.</p>
+            </div>
+        </section>
+
+        <!-- 4 WHAT IS A VPC -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">04</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>What is a VPC, really?</h2>
+                <p class="lead">Amazon Virtual Private Cloud (VPC) is a logically isolated network that you define
+                    inside a single AWS Region: your own IP address range, your own subnets, your own route tables and
+                    gateways.</p>
+                <div class="two-col">
+                    <div class="card">
+                        <h3><i class="fa-brands fa-microsoft" style="color:var(--azure)"></i>For the Azure engineer</h3>
+                        <p>A VPC is your VNet. Same job — a private, software-defined network boundary — different
+                            rulebook for how subnets, routing and security get attached to it. That rulebook is the
+                            whole point of this deck.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i>The trap: the
+                            Default VPC</h3>
+                        <p>Every AWS account gets one pre-built VPC per Region with public subnets already wired to an
+                            Internet Gateway. It's meant for a five-minute demo. Treating it as a production network is
+                            mistake #1 on page 27.</p>
+                    </div>
+                </div>
+                <div class="table-wrap" style="margin-top:20px;">
+                    <table>
+                        <tr>
+                            <th>Property</th>
+                            <th>What it means for you</th>
+                        </tr>
+                        <tr>
+                            <td>Regional</td>
+                            <td>A VPC lives in exactly one Region and doesn't cross Region boundaries.</td>
+                        </tr>
+                        <tr>
+                            <td>Isolated by default</td>
+                            <td>Nothing outside the VPC can reach inside it unless you explicitly open a path.</td>
+                        </tr>
+                        <tr>
+                            <td>Free to create</td>
+                            <td>The VPC, subnets, route tables and security groups cost nothing — the traffic-moving
+                                pieces (NAT, endpoints, gateways) are what you pay for.</td>
+                        </tr>
+                        <tr>
+                            <td>You define the IP space</td>
+                            <td>You pick the CIDR block on day one — see page 7 before you do.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 NETWORKING REFRESHER -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">05</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>Networking refresher: LAN, WAN &amp; how a packet moves</h2>
+                <p class="lead">A VPC is just a LAN that AWS runs for you. The vocabulary below is the vocabulary
+                    everything else in this deck is built from.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Term</th>
+                            <th>Definition</th>
+                            <th>AWS equivalent</th>
+                        </tr>
+                        <tr>
+                            <td>LAN</td>
+                            <td>A network confined to one physical or logical location.</td>
+                            <td>A subnet inside your VPC</td>
+                        </tr>
+                        <tr>
+                            <td>WAN</td>
+                            <td>A network connecting separate locations over long distances.</td>
+                            <td>Direct Connect / Site-to-Site VPN (page 21)</td>
+                        </tr>
+                        <tr>
+                            <td>The Internet</td>
+                            <td>The public WAN of WANs — anyone can be a node.</td>
+                            <td>Reached only through an Internet Gateway (page 12)</td>
+                        </tr>
+                        <tr>
+                            <td>Router</td>
+                            <td>A device that forwards a packet toward its destination based on the destination IP.</td>
+                            <td>A Route Table (page 11)</td>
+                        </tr>
+                        <tr>
+                            <td>Firewall</td>
+                            <td>A device or rule set that permits or blocks traffic.</td>
+                            <td>Security Group / NACL / Network Firewall (page 15–16)</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <h3><i class="fa-solid fa-layer-group" style="color:var(--purple)"></i>The three layers you'll keep
+                        bumping into</h3>
+                    <div class="grid-3">
+                        <div><strong>Layer 3 — IP / routing</strong>
+                            <p class="muted" style="font-size:0.87rem;">VPC CIDR blocks, route tables, peering, Transit
+                                Gateway. "Can a packet even get there?"</p>
+                        </div>
+                        <div><strong>Layer 4 — TCP/UDP ports</strong>
+                            <p class="muted" style="font-size:0.87rem;">Security Groups and NACLs filter by port and
+                                protocol. "Is this port allowed?"</p>
+                        </div>
+                        <div><strong>Layer 7 — HTTP/application</strong>
+                            <p class="muted" style="font-size:0.87rem;">ALB, WAF, VPC Lattice inspect the actual
+                                request. "Is this a legitimate request?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 IP ADDRESSING BASICS -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">06</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>IP addressing basics</h2>
+                <p class="lead">Every resource in your VPC gets an IPv4 address: four 8-bit numbers (0–255), written as
+                    dotted decimal. Everything else in this deck is arithmetic on top of that fact.</p>
+                <div class="two-col">
+                    <div>
+                        <div class="chip" style="font-size:1.1rem;padding:14px 18px;">10 . 0 . 1 . 25</div>
+                        <p style="margin-top:16px;" class="muted">32 bits total, split into 4 octets. AWS (and Azure)
+                            both use this exact structure — this part of your Azure knowledge transfers with zero
+                            changes.</p>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <tr>
+                                <th>Private range (RFC 1918)</th>
+                                <th>Size</th>
+                            </tr>
+                            <tr>
+                                <td class="mono">10.0.0.0/8</td>
+                                <td class="num">16.7M IPs</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">172.16.0.0/12</td>
+                                <td class="num">1.05M IPs</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">192.168.0.0/16</td>
+                                <td class="num">65,536 IPs</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <h3><i class="fa-solid fa-globe" style="color:var(--azure)"></i>Public vs. private, in one sentence
+                    </h3>
+                    <p>A private IP is only reachable inside your own network; a public IP is reachable from the
+                        internet and must be globally unique. AWS is steadily rolling out IPv6 too — roughly
+                        three-quarters of AWS services now support it, which quietly solves the address-exhaustion
+                        problems on page 28.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 CIDR -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">07</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>CIDR notation, decoded</h2>
+                <p class="lead">CIDR (Classless Inter-Domain Routing) is the "/16" after the IP address. It tells you
+                    how many of the 32 bits are fixed (the network) and how many are free to assign (the hosts).</p>
+                <div class="diagram">
+                    <div class="flow" style="font-family:var(--mono);font-size:1.3rem;justify-content:center;">
+                        <span style="color:var(--orange)">10.0.0.0</span><span class="muted">/</span><span
+                            style="color:var(--good)">16</span>
+                    </div>
+                    <p class="muted" style="text-align:center;margin-top:10px;">16 network bits (fixed) + 16 host bits
+                        (free) = 2¹⁶ addresses</p>
+                </div>
+                <div class="table-wrap" style="margin-top:20px;">
+                    <table>
+                        <tr>
+                            <th>CIDR</th>
+                            <th>Host bits</th>
+                            <th>Total addresses</th>
+                            <th>Typical use</th>
+                        </tr>
+                        <tr>
+                            <td class="mono">/16</td>
+                            <td class="num">16</td>
+                            <td class="num">65,536</td>
+                            <td>A whole VPC</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">/24</td>
+                            <td class="num">8</td>
+                            <td class="num">256</td>
+                            <td>A typical subnet</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">/26</td>
+                            <td class="num">6</td>
+                            <td class="num">64</td>
+                            <td>A smaller tier subnet</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">/28</td>
+                            <td class="num">4</td>
+                            <td class="num">16</td>
+                            <td>NAT / endpoint subnets</td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="muted" style="margin-top:14px;">Formula to memorize: total addresses = 2^(32 − prefix length).
+                    Smaller prefix number = bigger network.</p>
+            </div>
+        </section>
+
+        <!-- 8 SUBNETTING -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">08</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>Subnetting, worked example — and the 5 addresses you never get</h2>
+                <p class="lead">Carve your VPC's /16 into /24 subnets, one per tier per Availability Zone. But every
+                    subnet loses 5 addresses to AWS itself before you get to use any.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Address in 10.0.1.0/24</th>
+                            <th>Reserved for</th>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.0.1.0</td>
+                            <td>Network address</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.0.1.1</td>
+                            <td>VPC router</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.0.1.2</td>
+                            <td>Amazon-provided DNS</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.0.1.3</td>
+                            <td>Reserved for future use</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.0.1.255</td>
+                            <td>Network broadcast (unused, but still reserved)</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="grid-2" style="margin-top:20px;">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-calculator" style="color:var(--orange)"></i>Do the math before you
+                            deploy</h3>
+                        <p>A /24 gives you 256 total, 251 usable. A /28 gives you 16 total but only <strong>11
+                                usable</strong> — easy to blow through once an Auto Scaling Group, EKS node group, or a
+                            burst of Lambda concurrency starts consuming addresses.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i>Junior mistake
+                        </h3>
+                        <p>Sizing subnets for "what we need today" instead of "what we'll need in a year." Resizing a
+                            live subnet's CIDR is painful — oversize modestly up front instead.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9 VPC ANATOMY -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">09</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>Anatomy of a VPC: Region → AZ → CIDR → Subnet</h2>
+                <p class="lead">This is the single biggest structural difference from Azure: <strong>a subnet lives in
+                        exactly one Availability Zone and can never span AZs.</strong></p>
+                <div class="diagram">
+                    <div class="dbox" style="padding:22px;">
+                        <div class="dbox-label">REGION · ap-south-1</div>
+                        <div class="dbox" style="margin-bottom:14px;">
+                            <div class="dbox-label">VPC · 10.0.0.0/16</div>
+                            <div class="grid-2">
+                                <div class="dbox">
+                                    <div class="dbox-label">AZ-a</div>
+                                    <div class="chip" style="margin-bottom:8px;width:100%;">public-subnet-a ·
+                                        10.0.0.0/24</div>
+                                    <div class="chip" style="width:100%;">private-subnet-a · 10.0.1.0/24</div>
+                                </div>
+                                <div class="dbox">
+                                    <div class="dbox-label">AZ-b</div>
+                                    <div class="chip" style="margin-bottom:8px;width:100%;">public-subnet-b ·
+                                        10.0.2.0/24</div>
+                                    <div class="chip" style="width:100%;">private-subnet-b · 10.0.3.0/24</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top:18px;">In Azure, one subnet's address space is simply whatever you assign — it
+                    isn't tied to a zone. In AWS, high availability across 2 tiers × 2 AZs already means <strong>4
+                        subnets minimum</strong>, and that number only grows as you add tiers.</p>
+            </div>
+        </section>
+
+        <!-- 10 PUBLIC VS PRIVATE -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">10</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>Public vs. private subnets: the actual rule</h2>
+                <p class="lead">Nothing about a subnet is inherently "public." A subnet is public purely because its
+                    route table sends internet-bound traffic to an Internet Gateway. That's it — that's the whole rule.
+                </p>
+                <div class="card">
+                    <h3><i class="fa-solid fa-code-branch" style="color:var(--orange)"></i>Decision tree</h3>
+                    <div class="list-clean">
+                        <li><i class="fa-solid fa-question"></i><span>Does this resource need to accept traffic directly
+                                from the internet? <strong>Yes</strong> → public subnet, route 0.0.0.0/0 to an Internet
+                                Gateway, likely with an Elastic IP.</span></li>
+                        <li><i class="fa-solid fa-question"></i><span><strong>No</strong>, but it needs to call out to
+                                the internet (e.g. pull a package) → private subnet, route 0.0.0.0/0 to a NAT
+                                Gateway.</span></li>
+                        <li><i class="fa-solid fa-question"></i><span><strong>No</strong> outbound internet needed at
+                                all, only AWS APIs → private subnet, no NAT — use VPC Endpoints instead (page
+                                19).</span></li>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:16px;border-color:rgba(255,107,92,0.3);">
+                    <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i>The mistake from
+                        page 3</h3>
+                    <p>"Private" describes the route table, not the resource's security. The database in the 3:14 AM
+                        incident was in a subnet named "private" that still had a live route to the Internet Gateway —
+                        the name lied.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11 ROUTE TABLES -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">11</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>Route tables: the plumbing diagram</h2>
+                <p class="lead">Every subnet is associated with exactly one route table. A route table can serve many
+                    subnets. Every VPC gets a "local" route for free that lets all subnets talk to each other — and it
+                    can never be deleted.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Destination</th>
+                            <th>Target</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.0.0.0/16</td>
+                            <td class="mono">local</td>
+                            <td>Default route — every subnet can reach every other subnet in the VPC</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">0.0.0.0/0</td>
+                            <td class="mono">igw-0a1b2c3</td>
+                            <td>Send all other traffic to the internet — this makes the subnet <strong>public</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="mono">0.0.0.0/0</td>
+                            <td class="mono">nat-0d4e5f6</td>
+                            <td>Send all other traffic through a NAT Gateway — the subnet stays <strong>private</strong>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <p style="margin-top:16px;">Routing follows <strong>longest prefix match</strong> — the router picks the
+                    most specific route that matches the destination, falling back to 0.0.0.0/0 only when nothing more
+                    specific applies.</p>
+            </div>
+        </section>
+
+        <!-- 12 IGW -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">12</span><span class="tag tag-beginner">Beginner</span></div>
+                <h2>Internet Gateway &amp; Egress-only Internet Gateway</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-tower-broadcast" style="color:var(--orange)"></i>Internet Gateway
+                            (IGW)</h3>
+                        <p>A horizontally-scaled, redundant, AWS-managed component attached to exactly one VPC. It
+                            performs the 1:1 NAT translation between a resource's private IP and its public/Elastic IP,
+                            and is the only door between your VPC and the internet.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--azure)"></i>Egress-only
+                            IGW</h3>
+                        <p>The IPv6 equivalent of a NAT Gateway: lets IPv6 resources in a private subnet initiate
+                            outbound connections, while blocking anyone from initiating an inbound one. Stateful,
+                            outbound-only, no cost.</p>
+                    </div>
+                </div>
+                <p style="margin-top:18px;" class="muted">Two rules, always together: the IGW must be <em>attached</em>
+                    to the VPC, and a route table must <em>point</em> to it. Forgetting either one is a common "why
+                    can't I reach my EC2 instance" support ticket.</p>
+            </div>
+        </section>
+
+        <!-- 13 NAT -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">13</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>NAT Gateway vs. NAT Instance</h2>
+                <p class="lead">Private subnets that need outbound internet access (patches, package registries,
+                    third-party APIs) route through a NAT.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th></th>
+                            <th>NAT Gateway</th>
+                            <th>NAT Instance</th>
+                        </tr>
+                        <tr>
+                            <td>Managed by</td>
+                            <td>AWS</td>
+                            <td>You (it's just an EC2 box)</td>
+                        </tr>
+                        <tr>
+                            <td>Availability</td>
+                            <td>Highly available within its AZ</td>
+                            <td>Single point of failure unless you build HA yourself</td>
+                        </tr>
+                        <tr>
+                            <td>Throughput</td>
+                            <td>Scales automatically, high Gbps</td>
+                            <td>Capped by instance type</td>
+                        </tr>
+                        <tr>
+                            <td>Cost model</td>
+                            <td class="mono">$0.045/hr + $0.045/GB processed</td>
+                            <td>Just the EC2 instance cost</td>
+                        </tr>
+                        <tr>
+                            <td>Best for</td>
+                            <td>Production</td>
+                            <td>Cost-sensitive dev/test only</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="card" style="margin-top:18px;">
+                    <h3><i class="fa-solid fa-bolt" style="color:var(--purple)"></i>2026 update: Regional NAT Gateway
+                    </h3>
+                    <p>A single managed NAT Gateway can now automatically expand across every AZ where you run
+                        workloads, so you skip provisioning one per AZ manually. It doesn't reduce the hourly bill — AWS
+                        still charges per active AZ — but it removes the route-table busywork of the old per-AZ pattern.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14 EIP -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">14</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>Elastic IPs &amp; the public IPv4 tax</h2>
+                <p class="lead">An Elastic IP (EIP) is a static public IPv4 address you own and can move between
+                    resources. Since February 2024, AWS bills for <strong>every public IPv4 address</strong>, not just
+                    unattached ones.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-dollar-sign" style="color:var(--orange)"></i>The rate</h3>
+                        <p class="mono" style="font-size:1.3rem;color:var(--orange);">$0.005/hr</p>
+                        <p class="muted">≈ $3.60/month per public IPv4 address — attached and running, attached and
+                            idle, or simply reserved. It applies whether it's an EIP, an instance's auto-assigned public
+                            IP, or a NAT Gateway's public IP.</p>
+                    </div>
+                    <div class="card" style="border-color:rgba(255,107,92,0.3);">
+                        <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i>Silent cost
+                            creep</h3>
+                        <p>Allocating an EIP for a test, then forgetting to release it, is one of the most common small
+                            — but permanent — line items on a junior engineer's first AWS bill. Nothing alerts you; it
+                            just accrues.</p>
+                    </div>
+                </div>
+                <p class="muted" style="margin-top:16px;">IPAM's Public IP Insights (page 24) gives you a free, org-wide
+                    view of every public IPv4 address in use — worth checking monthly.</p>
+            </div>
+        </section>
+
+        <!-- 15 SG vs NACL -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">15</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>Security Groups vs. Network ACLs</h2>
+                <p class="lead">AWS gives you two firewall layers where Azure gives you one (the NSG). Knowing which
+                    does what is the single highest-leverage security fact in this deck.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th></th>
+                            <th>Security Group</th>
+                            <th>Network ACL</th>
+                        </tr>
+                        <tr>
+                            <td>Applies at</td>
+                            <td>The network interface (instance level)</td>
+                            <td>The subnet boundary</td>
+                        </tr>
+                        <tr>
+                            <td>State</td>
+                            <td><strong>Stateful</strong> — return traffic is auto-allowed</td>
+                            <td><strong>Stateless</strong> — inbound and outbound must both be defined</td>
+                        </tr>
+                        <tr>
+                            <td>Rule types</td>
+                            <td>Allow only</td>
+                            <td>Allow and explicit deny</td>
+                        </tr>
+                        <tr>
+                            <td>Evaluation</td>
+                            <td>All matching rules are combined (union)</td>
+                            <td>Numbered rules, evaluated in order, first match wins</td>
+                        </tr>
+                        <tr>
+                            <td>Default behavior</td>
+                            <td>Deny all inbound, allow all outbound</td>
+                            <td>Default NACL allows everything both ways</td>
+                        </tr>
+                        <tr>
+                            <td>Can attach multiple?</td>
+                            <td>Yes — up to 5 per ENI by default</td>
+                            <td>One NACL per subnet</td>
+                        </tr>
+                    </table>
+                </div>
+                <p style="margin-top:16px;" class="muted">Practical guidance: make Security Groups your primary,
+                    day-to-day firewall. Reach for NACLs only when you need a subnet-wide explicit deny — for example,
+                    blocking a known-bad CIDR range regardless of what any Security Group says.</p>
+            </div>
+        </section>
+
+        <!-- 16 FIREWALL STACK -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">16</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>The full firewall stack</h2>
+                <p class="lead">Five layers, from instance to edge. Most junior architectures only need the first two —
+                    know the rest exist for when compliance or scale demands them.</p>
+                <div class="list-clean">
+                    <li><i class="fa-solid fa-1"></i><span><strong>Security Group</strong> — instance-level, stateful,
+                            L3/L4. Your default tool.</span></li>
+                    <li><i class="fa-solid fa-2"></i><span><strong>Network ACL</strong> — subnet-level, stateless,
+                            L3/L4. Coarse, subnet-wide backstop.</span></li>
+                    <li><i class="fa-solid fa-3"></i><span><strong>AWS Network Firewall</strong> — VPC-wide stateful
+                            inspection, intrusion detection/prevention, domain filtering, deployed via Gateway Load
+                            Balancer. 2026 added an explicit-proxy capability. Priced per endpoint-hour (≈$0.395/hr
+                            primary AZ, $0.158/hr each additional AZ) plus $0.065/GB processed.</span></li>
+                    <li><i class="fa-solid fa-4"></i><span><strong>AWS WAF</strong> — Layer 7, inspects actual HTTP
+                            requests in front of an ALB, CloudFront, or API Gateway. Blocks SQL injection, XSS, bad
+                            bots.</span></li>
+                    <li><i class="fa-solid fa-5"></i><span><strong>AWS Shield</strong> — DDoS protection. Standard is
+                            free and automatic on CloudFront/Route 53; Shield Advanced adds larger-scale protection and
+                            a response team.</span></li>
+                </div>
+            </div>
+        </section>
+
+        <!-- 17 PEERING -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">17</span><span class="tag tag-intermediate">Intermediate</span>
+                </div>
+                <h2>VPC Peering</h2>
+                <p class="lead">A private, 1:1 connection between two VPCs, riding entirely on the AWS backbone — no
+                    bandwidth bottleneck, no gateway to manage.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-circle-info" style="color:var(--azure)"></i>The catch: non-transitive
+                        </h3>
+                        <p>If VPC A peers with B, and B peers with C, <strong>A cannot reach C</strong> through B. Each
+                            pair needs its own explicit peering connection.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-dollar-sign" style="color:var(--orange)"></i>Cost</h3>
+                        <p>Free within the same Region and AZ. Cross-Region peering runs about <span
+                                class="mono">$0.01–$0.02/GB</span> per direction. No hourly attachment fee.</p>
+                    </div>
+                </div>
+                <p style="margin-top:18px;" class="muted">Peering does not support overlapping CIDR blocks between the
+                    two VPCs — plan your address ranges org-wide before you need to peer (see page 28).</p>
+            </div>
+        </section>
+
+        <!-- 18 TGW -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">18</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>Transit Gateway: the hub-and-spoke fix</h2>
+                <p class="lead">Peering N VPCs together directly needs N×(N-1)/2 connections — 45 connections for just
+                    10 VPCs. Transit Gateway replaces that mesh with a single regional router.</p>
+                <div class="diagram">
+                    <div class="flow" style="justify-content:center;gap:24px;">
+                        <div class="chip">VPC A</div><i class="fa-solid fa-arrow-right"></i>
+                        <div class="chip" style="background:var(--orange);color:#0E1A2B;font-weight:700;">Transit
+                            Gateway</div>
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <div class="chip">VPC B</div>
+                    </div>
+                    <p class="muted" style="text-align:center;margin-top:12px;">…plus VPN attachments, Direct Connect,
+                        and (new for 2026) native AWS Network Firewall attachments, all through the same hub.</p>
+                </div>
+                <div class="table-wrap" style="margin-top:20px;">
+                    <table>
+                        <tr>
+                            <th></th>
+                            <th>VPC Peering</th>
+                            <th>Transit Gateway</th>
+                        </tr>
+                        <tr>
+                            <td>Hourly cost</td>
+                            <td class="num">$0</td>
+                            <td class="num">$0.05/attachment (~$36.50/mo)</td>
+                        </tr>
+                        <tr>
+                            <td>Data processing</td>
+                            <td class="num">$0 same-Region</td>
+                            <td class="num">$0.02/GB</td>
+                        </tr>
+                        <tr>
+                            <td>Best for</td>
+                            <td>A handful of VPCs</td>
+                            <td>Roughly 10+ VPCs, or hybrid on-prem fan-out</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 19 ENDPOINTS -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">19</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>VPC Endpoints: Gateway vs. Interface</h2>
+                <p class="lead">This is the direct answer to "how do I reach AWS services from a private subnet without
+                    an internet route?" — the technical heart of the private-endpoint pattern you asked about.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-door-open" style="color:var(--good)"></i>Gateway Endpoint</h3>
+                        <p><strong>S3 and DynamoDB only.</strong> Works as a route-table entry, not a network interface.
+                            No hourly charge, no per-GB charge — it's free, and it's the single highest-value cost
+                            optimization in this whole deck.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-plug" style="color:var(--purple)"></i>Interface Endpoint (PrivateLink)
+                        </h3>
+                        <p>An ENI with a private IP, dropped directly into your subnet, for almost every other AWS
+                            service — Secrets Manager, ECR, CloudWatch, SQS, SNS, KMS, STS and more. Priced at <span
+                                class="mono">$0.01/hr per AZ + $0.01/GB</span>.</p>
+                    </div>
+                </div>
+                <p style="margin-top:18px;" class="muted">This is the same job Azure's <strong>Private Endpoint /
+                        Private Link</strong> does — the concept transfers almost exactly, only the billing shape
+                    differs.</p>
+            </div>
+        </section>
+
+        <!-- 20 FULLY PRIVATE -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">20</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>Going fully private: zero internet exposure</h2>
+                <p class="lead">Combine both endpoint types and a private subnet needs neither a NAT Gateway nor an
+                    Internet Gateway route to talk to AWS services.</p>
+                <div class="diagram">
+                    <div class="dbox">
+                        <div class="dbox-label">private-subnet-a · no route to IGW or NAT</div>
+                        <div class="grid-3" style="margin-top:6px;">
+                            <div class="chip" style="justify-content:center;"><i
+                                    class="fa-solid fa-server"></i>&nbsp;EC2 / ECS task</div>
+                            <div class="chip" style="justify-content:center;"><i
+                                    class="fa-solid fa-door-open"></i>&nbsp;S3 via Gateway EP</div>
+                            <div class="chip" style="justify-content:center;"><i
+                                    class="fa-solid fa-plug"></i>&nbsp;Secrets Manager via Interface EP</div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top:18px;">2026 extended this further with <strong>cross-Region PrivateLink</strong>
+                    for AWS managed services — a private subnet in one Region can now reach a supported service in
+                    another Region without ever routing through the public internet.</p>
+            </div>
+        </section>
+
+        <!-- 21 HYBRID -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">21</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>Hybrid connectivity: reaching on-prem or another cloud</h2>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Service</th>
+                            <th>What it's for</th>
+                            <th>Cost</th>
+                            <th>Azure equivalent</th>
+                        </tr>
+                        <tr>
+                            <td>Site-to-Site VPN</td>
+                            <td>IPsec tunnel over the public internet, network-to-network</td>
+                            <td class="num">$0.05/hr</td>
+                            <td>Virtual Private Gateway</td>
+                        </tr>
+                        <tr>
+                            <td>Client VPN</td>
+                            <td>Individual remote users connecting in</td>
+                            <td class="num">$0.10/hr + $0.05/hr per connection</td>
+                            <td>Point-to-Site VPN</td>
+                        </tr>
+                        <tr>
+                            <td>Direct Connect</td>
+                            <td>Dedicated physical line — lowest latency, most reliable, longest lead time</td>
+                            <td class="num">~$0.02/GB + port-hour</td>
+                            <td>ExpressRoute</td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="muted" style="margin-top:16px;">Pick VPN when you need something running this week. Pick
+                    Direct Connect when you need guaranteed bandwidth and predictable latency for a production hybrid
+                    workload.</p>
+            </div>
+        </section>
+
+        <!-- 22 DNS -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">22</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>DNS inside a VPC</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-magnifying-glass" style="color:var(--orange)"></i>Route 53 Resolver
+                        </h3>
+                        <p>Every VPC gets a resolver automatically reachable at the base of its CIDR block plus two (the
+                            reserved <span class="mono">.2</span> address from page 8). It resolves both public DNS and
+                            your private zones.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-lock" style="color:var(--good)"></i>Private Hosted Zones</h3>
+                        <p>DNS names that resolve only inside the VPCs you attach them to — never leaking to the public
+                            internet. Direct equivalent of Azure Private DNS.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-arrows-left-right" style="color:var(--azure)"></i>Resolver endpoints
+                        </h3>
+                        <p>Inbound and outbound endpoints let your VPC and an on-prem DNS server resolve each other's
+                            names — the backbone of hybrid DNS.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-network-wired" style="color:var(--purple)"></i>DHCP option sets</h3>
+                        <p>Control which DNS servers and domain name instances receive on boot — useful when you need to
+                            point at a custom or on-prem resolver.</p>
+                    </div>
+                </div>
+                <p class="muted" style="margin-top:16px;">2026 addition: Route 53 Global Resolver now offers anycast
+                    IPs, simplifying DNS resolution for architectures spanning many Regions.</p>
+            </div>
+        </section>
+
+        <!-- 23 MONITORING -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">23</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>Monitoring &amp; troubleshooting</h2>
+                <p class="lead">If page 3's incident had these three switched on, it would have been caught in minutes
+                    instead of surviving for months.</p>
+                <div class="list-clean">
+                    <li><i class="fa-solid fa-file-lines"></i><span><strong>VPC Flow Logs</strong> — record every
+                            accepted and rejected connection's metadata (source, destination, port, action) at the ENI,
+                            subnet, or whole-VPC level. Send to CloudWatch Logs for quick queries with short retention,
+                            and to S3 for cheap long-term storage. The direct equivalent of Azure NSG flow logs.</span>
+                    </li>
+                    <li><i class="fa-solid fa-route"></i><span><strong>VPC Reachability Analyzer</strong> — point it at
+                            two resources and it traces the exact path between them, telling you precisely which
+                            Security Group, NACL, or route table entry is blocking traffic.</span></li>
+                    <li><i class="fa-solid fa-shield-halved"></i><span><strong>Network Access Analyzer</strong> —
+                            continuously checks your network against rules you define (e.g. "no database subnet should
+                            ever be internet-reachable") and flags violations before they become incidents.</span></li>
+                </div>
+            </div>
+        </section>
+
+        <!-- 24 2026 -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">24</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>What's new in 2026</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-diagram-project" style="color:var(--good)"></i>VPC Lattice</h3>
+                        <p>An application-networking layer that connects services across VPCs and accounts without you
+                            managing load balancers, peering, or PrivateLink by hand. Works at HTTP/HTTPS/gRPC, uses IAM
+                            auth policies, gives every service a stable DNS name. 2025–26 added custom DNS and
+                            configurable IPs for resource gateways. Priced at roughly <span class="mono">$0.025/hr +
+                                $0.025/GB + $0.10 per 1M requests</span>.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-map" style="color:var(--orange)"></i>IPAM (IP Address Manager)</h3>
+                        <p>Central planning, allocation and audit of IP space across your whole AWS Organization — now
+                            including subnet-level CIDR management, not just VPC-level. This is how serious teams avoid
+                            the CIDR-overlap problem on page 28.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-route" style="color:var(--azure)"></i>VPC Route Server</h3>
+                        <p>Dynamic, BGP-based routing between virtual network appliances inside a VPC — now live in 30
+                            Regions. Useful for advanced firewall and SD-WAN appliance architectures.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-lock" style="color:var(--danger)"></i>VPC Encryption Controls</h3>
+                        <p>Monitor or enforce encryption-in-transit across every path in and between your VPCs — aimed
+                            at HIPAA/PCI/FedRAMP compliance. Became a paid, per-non-empty-VPC-hour feature starting
+                            March 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 25 ROSETTA -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">25</span><span class="tag tag-azure">Azure Bridge</span></div>
+                <h2>The AWS ⇄ Azure Rosetta Stone</h2>
+                <p class="lead">You already know 80% of this. Here's the vocabulary swap.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Azure</th>
+                            <th>AWS</th>
+                        </tr>
+                        <tr>
+                            <td>Virtual network</td>
+                            <td>Virtual Network (VNet)</td>
+                            <td>Virtual Private Cloud (VPC)</td>
+                        </tr>
+                        <tr>
+                            <td>Segment</td>
+                            <td>Subnet</td>
+                            <td>Subnet</td>
+                        </tr>
+                        <tr>
+                            <td>Firewall</td>
+                            <td>Network Security Group (NSG) — one layer</td>
+                            <td>Security Group + NACL — two layers</td>
+                        </tr>
+                        <tr>
+                            <td>Network card</td>
+                            <td>Network Interface Card (NIC)</td>
+                            <td>Elastic Network Interface (ENI)</td>
+                        </tr>
+                        <tr>
+                            <td>Static public IP</td>
+                            <td>Public IP address</td>
+                            <td>Elastic IP (EIP)</td>
+                        </tr>
+                        <tr>
+                            <td>Network-to-network link</td>
+                            <td>Virtual Network Peering</td>
+                            <td>VPC Peering</td>
+                        </tr>
+                        <tr>
+                            <td>Hub-and-spoke router</td>
+                            <td>Virtual WAN</td>
+                            <td>Transit Gateway</td>
+                        </tr>
+                        <tr>
+                            <td>Private service access</td>
+                            <td>Private Endpoint / Private Link</td>
+                            <td>VPC Interface Endpoint / PrivateLink</td>
+                        </tr>
+                        <tr>
+                            <td>Dedicated line</td>
+                            <td>ExpressRoute</td>
+                            <td>Direct Connect</td>
+                        </tr>
+                        <tr>
+                            <td>Edge firewall</td>
+                            <td>Azure Firewall</td>
+                            <td>AWS Network Firewall</td>
+                        </tr>
+                        <tr>
+                            <td>Private DNS</td>
+                            <td>Azure Private DNS</td>
+                            <td>Route 53 + Resolver / Private Hosted Zone</td>
+                        </tr>
+                    </table>
+                </div>
+                <p style="margin-top:16px;" class="muted">Mindset shifts that don't map cleanly: AWS subnets must be
+                    explicitly public or private (Azure subnets are neutral until an NSG says otherwise); AWS subnets
+                    are locked to one AZ (Azure subnets aren't zone-bound the same way); AWS lets you stack up to 5
+                    Security Groups per ENI, while an Azure NIC takes exactly one NSG.</p>
+            </div>
+        </section>
+
+        <!-- 26 GLOSSARY -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">26</span><span class="tag tag-reference">Reference</span></div>
+                <h2>AWS networking resource glossary</h2>
+                <p class="lead">Every resource named in this deck, what it does, in one line.</p>
+                <div class="glossary-grid">
+                    <div class="g-item">
+                        <div class="icon-badge ib-purple"><i class="fa-solid fa-network-wired"></i></div>
+                        <div>
+                            <h5>VPC</h5>
+                            <p>Your isolated virtual network and its IP address space.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-purple"><i class="fa-solid fa-diagram-project"></i></div>
+                        <div>
+                            <h5>Subnet</h5>
+                            <p>A slice of the VPC's CIDR, pinned to one Availability Zone.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-purple"><i class="fa-solid fa-route"></i></div>
+                        <div>
+                            <h5>Route Table</h5>
+                            <p>Decides where traffic leaving a subnet goes next.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-purple"><i class="fa-solid fa-tower-broadcast"></i></div>
+                        <div>
+                            <h5>Internet Gateway</h5>
+                            <p>The VPC's one door to the public internet.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-purple"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <div>
+                            <h5>Egress-only IGW</h5>
+                            <p>Outbound-only internet door for IPv6 private subnets.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-purple"><i class="fa-solid fa-ethernet"></i></div>
+                        <div>
+                            <h5>ENI</h5>
+                            <p>A virtual network card attached to a resource; carries its IP and security groups.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-blue"><i class="fa-solid fa-shuffle"></i></div>
+                        <div>
+                            <h5>NAT Gateway</h5>
+                            <p>Lets a private subnet reach the internet outbound only.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-blue"><i class="fa-solid fa-link"></i></div>
+                        <div>
+                            <h5>VPC Peering</h5>
+                            <p>A private, non-transitive link between two VPCs.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-blue"><i class="fa-solid fa-sitemap"></i></div>
+                        <div>
+                            <h5>Transit Gateway</h5>
+                            <p>A regional hub connecting many VPCs, VPNs and Direct Connect links.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-blue"><i class="fa-solid fa-shield"></i></div>
+                        <div>
+                            <h5>Site-to-Site VPN</h5>
+                            <p>Encrypted tunnel between your VPC and an on-prem network.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-blue"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                        <div>
+                            <h5>Direct Connect</h5>
+                            <p>A dedicated physical line from your data center to AWS.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-blue"><i class="fa-solid fa-route"></i></div>
+                        <div>
+                            <h5>VPC Route Server</h5>
+                            <p>BGP-based dynamic routing for virtual network appliances.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-red"><i class="fa-solid fa-user-shield"></i></div>
+                        <div>
+                            <h5>Security Group</h5>
+                            <p>Stateful, instance-level allow-only firewall.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-red"><i class="fa-solid fa-ban"></i></div>
+                        <div>
+                            <h5>Network ACL</h5>
+                            <p>Stateless, subnet-level allow/deny firewall, evaluated in order.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-red"><i class="fa-solid fa-fire"></i></div>
+                        <div>
+                            <h5>AWS Network Firewall</h5>
+                            <p>VPC-wide stateful inspection, IDS/IPS, domain filtering.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-red"><i class="fa-solid fa-fingerprint"></i></div>
+                        <div>
+                            <h5>AWS WAF</h5>
+                            <p>Layer 7 filtering for HTTP requests hitting your ALB/CloudFront/API GW.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-red"><i class="fa-solid fa-umbrella"></i></div>
+                        <div>
+                            <h5>AWS Shield</h5>
+                            <p>DDoS protection, automatic (Standard) or managed (Advanced).</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-green"><i class="fa-solid fa-door-open"></i></div>
+                        <div>
+                            <h5>VPC Endpoint (Gateway)</h5>
+                            <p>Free, route-table-based private access to S3 and DynamoDB.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-green"><i class="fa-solid fa-plug"></i></div>
+                        <div>
+                            <h5>VPC Endpoint (Interface)</h5>
+                            <p>PrivateLink ENI for private access to most other AWS services.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-green"><i class="fa-solid fa-diagram-project"></i></div>
+                        <div>
+                            <h5>VPC Lattice</h5>
+                            <p>Managed service-to-service application networking across VPCs/accounts.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-orange"><i class="fa-solid fa-map"></i></div>
+                        <div>
+                            <h5>IPAM</h5>
+                            <p>Org-wide IP address planning, allocation and audit.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-orange"><i class="fa-solid fa-file-lines"></i></div>
+                        <div>
+                            <h5>VPC Flow Logs</h5>
+                            <p>Metadata log of every accepted/rejected connection.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-orange"><i class="fa-solid fa-route"></i></div>
+                        <div>
+                            <h5>Reachability Analyzer</h5>
+                            <p>Traces the exact path — and blocker — between two resources.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-orange"><i class="fa-solid fa-globe"></i></div>
+                        <div>
+                            <h5>Route 53 / Resolver</h5>
+                            <p>DNS for the internet and for private, VPC-scoped zones.</p>
+                        </div>
+                    </div>
+                    <div class="g-item">
+                        <div class="icon-badge ib-orange"><i class="fa-solid fa-address-card"></i></div>
+                        <div>
+                            <h5>Elastic IP</h5>
+                            <p>A static public IPv4 address you can move between resources.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 27 MISTAKES -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">27</span><span class="tag tag-reference">Reference</span></div>
+                <h2>Common junior mistakes</h2>
+                <ul class="checklist" id="mistakesList">
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Building on the
+                            Default VPC instead of a purpose-built one</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Picking overlapping
+                            CIDR ranges across VPCs you'll later need to peer</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Leaving 0.0.0.0/0 open
+                            on SSH (22) or RDP (3389) "just for now"</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Trusting the word
+                            "private" in a subnet's name instead of checking its route table</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Running a single NAT
+                            Gateway for every AZ — one outage, or a cross-AZ data bill, away from a bad week</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Skipping the free
+                            S3/DynamoDB Gateway Endpoint and paying NAT processing fees for traffic that could cost
+                            $0</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Sizing subnets too
+                            small, then hitting IP exhaustion the moment autoscaling kicks in</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Nobody documents why a
+                            route table entry exists — mystery routes nobody dares remove</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Allocating an Elastic
+                            IP for a test and forgetting to release it</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Turning on VPC Flow
+                            Logs only after an incident, instead of before one</span>
+                    </li>
+                </ul>
+                <p class="muted" style="margin-top:14px;font-size:0.82rem;">Tap an item to mark it "reviewed" for your
+                    own architecture.</p>
+            </div>
+        </section>
+
+        <!-- 28 IP PROBLEMS -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">28</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>IP problems, and how they actually get fixed</h2>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Fix</th>
+                        </tr>
+                        <tr>
+                            <td>CIDR overlap blocks Peering or Transit Gateway</td>
+                            <td>Plan non-overlapping /16 ranges per environment org-wide, before you need to connect
+                                anything — use IPAM.</td>
+                        </tr>
+                        <tr>
+                            <td>A subnet runs out of IPs</td>
+                            <td>Add a secondary CIDR block to the VPC and a new, larger subnet rather than trying to
+                                resize the original.</td>
+                        </tr>
+                        <tr>
+                            <td>EKS pods exhaust available IPs</td>
+                            <td>Configure a secondary CIDR in the CGNAT range (100.64.0.0/10) for the VPC CNI to
+                                allocate pod IPs from, separate from your primary range.</td>
+                        </tr>
+                        <tr>
+                            <td>Lambda-in-VPC eats ENIs fast</td>
+                            <td>Give Lambda its own dedicated, generously-sized subnet with headroom, separate from
+                                other workloads.</td>
+                        </tr>
+                        <tr>
+                            <td>Running low on address space long-term</td>
+                            <td>Start the IPv6 migration path — the majority of AWS services now support it, and it
+                                removes exhaustion as a category of problem.</td>
+                        </tr>
+                        <tr>
+                            <td>Cross-account IP conflicts inside an Organization</td>
+                            <td>Centralize allocation through IPAM pools shared via AWS Resource Access Manager.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 29 RISK & COST -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">29</span><span class="tag tag-advanced">Advanced</span></div>
+                <h2>Risks, challenges &amp; the real cost picture</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i>Security
+                            misconfiguration</h3>
+                        <p>An open Security Group or a stale route table entry is invisible until something finds it.
+                            This is the highest-frequency risk for junior-run infrastructure.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-scale-balanced" style="color:var(--azure)"></i>Compliance</h3>
+                        <p>HIPAA, PCI-DSS and FedRAMP workloads increasingly expect enforced encryption-in-transit — see
+                            VPC Encryption Controls on page 24.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-dollar-sign" style="color:var(--orange)"></i>Cost sprawl</h3>
+                        <p>NAT Gateways, Transit Gateway attachments, and Interface Endpoints all bill hourly whether or
+                            not they carry traffic — they multiply quietly across AZs and accounts.</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-diagram-project" style="color:var(--purple)"></i>Operational
+                            complexity</h3>
+                        <p>Multi-account, multi-Region hub-and-spoke designs are powerful but genuinely hard to reason
+                            about without strong tagging and documentation discipline.</p>
+                    </div>
+                </div>
+                <div class="table-wrap" style="margin-top:20px;">
+                    <table>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Cost</th>
+                        </tr>
+                        <tr>
+                            <td>NAT Gateway</td>
+                            <td class="num">$0.045/hr + $0.045/GB</td>
+                        </tr>
+                        <tr>
+                            <td>Public IPv4 address</td>
+                            <td class="num">$0.005/hr (~$3.60/mo)</td>
+                        </tr>
+                        <tr>
+                            <td>VPC Interface Endpoint</td>
+                            <td class="num">$0.01/hr/AZ + $0.01/GB</td>
+                        </tr>
+                        <tr>
+                            <td>VPC Gateway Endpoint (S3/DynamoDB)</td>
+                            <td class="num">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Transit Gateway attachment</td>
+                            <td class="num">$0.05/hr + $0.02/GB</td>
+                        </tr>
+                        <tr>
+                            <td>Site-to-Site VPN</td>
+                            <td class="num">$0.05/hr</td>
+                        </tr>
+                        <tr>
+                            <td>AWS Network Firewall</td>
+                            <td class="num">~$0.395/hr primary AZ + $0.065/GB</td>
+                        </tr>
+                        <tr>
+                            <td>Cross-AZ data transfer</td>
+                            <td class="num">$0.01/GB each direction</td>
+                        </tr>
+                        <tr>
+                            <td>Internet egress (first 10TB)</td>
+                            <td class="num">$0.09/GB</td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="muted" style="margin-top:12px;">Highest-leverage fix, in order: add Gateway Endpoints first
+                    (free), consolidate NAT Gateways for non-production, and prefer Peering over Transit Gateway under
+                    roughly 10 VPCs.</p>
+            </div>
+        </section>
+
+        <!-- 30 SWOT / FINALE -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="kicker"><span class="num">30</span><span class="tag tag-reference">Reference</span></div>
+                <h2>SWOT, a case study, and your first VPC</h2>
+                <div class="section-divider"><span>SWOT</span>
+                    <div class="line"></div>
+                </div>
+                <div class="swot-grid">
+                    <div class="swot-cell swot-s">
+                        <h4><i class="fa-solid fa-arrow-up" style="color:var(--good)"></i>Strengths</h4>
+                        <ul>
+                            <li>Complete control over IP space and routing</li>
+                            <li>Mature, deeply documented ecosystem</li>
+                            <li>Core primitives (VPC, subnet, route table, SG) are free</li>
+                        </ul>
+                    </div>
+                    <div class="swot-cell swot-w">
+                        <h4><i class="fa-solid fa-arrow-down" style="color:var(--danger)"></i>Weaknesses</h4>
+                        <ul>
+                            <li>Steeper learning curve than Azure's neutral-subnet model</li>
+                            <li>Costs hide in many small hourly line items</li>
+                            <li>Two firewall layers to reason about instead of one</li>
+                        </ul>
+                    </div>
+                    <div class="swot-cell swot-o">
+                        <h4><i class="fa-solid fa-lightbulb" style="color:var(--azure)"></i>Opportunities</h4>
+                        <ul>
+                            <li>PrivateLink &amp; Lattice keep cutting operational overhead</li>
+                            <li>IPAM makes org-scale IP planning tractable</li>
+                            <li>Growing IPv6 support removes exhaustion risk</li>
+                        </ul>
+                    </div>
+                    <div class="swot-cell swot-t">
+                        <h4><i class="fa-solid fa-triangle-exclamation" style="color:var(--orange)"></i>Threats</h4>
+                        <ul>
+                            <li>One misconfigured route table or SG is still a live risk</li>
+                            <li>Multi-cloud terminology confusion for mixed teams</li>
+                            <li>Cost sprawl if nobody owns the network bill</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-divider" style="margin-top:26px;"><span>Case Study</span>
+                    <div class="line"></div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Layer</th>
+                            <th>Azure VNet today</th>
+                            <th>AWS VPC target</th>
+                        </tr>
+                        <tr>
+                            <td>Frontend (Angular)</td>
+                            <td>Public subnet, NSG</td>
+                            <td>Public subnet, ALB + Security Group</td>
+                        </tr>
+                        <tr>
+                            <td>API (.NET)</td>
+                            <td>Private subnet, NSG + Private Endpoint</td>
+                            <td>Private subnet, Security Group + Interface Endpoint</td>
+                        </tr>
+                        <tr>
+                            <td>Database (SQL)</td>
+                            <td>Private subnet, Private Link to managed SQL</td>
+                            <td>Private subnet, Security Group, no route to IGW/NAT</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="section-divider" style="margin-top:26px;"><span>Build your first VPC</span>
+                    <div class="line"></div>
+                </div>
+                <ul class="checklist" id="firstVpcList">
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Plan a non-overlapping
+                            /16 CIDR (use IPAM if more than one team will build VPCs)</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Create public +
+                            private /24 subnets across at least 2 AZs</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Attach an Internet
+                            Gateway and route public subnets to it</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Add a NAT Gateway or
+                            endpoints for private subnet egress</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Write tight Security
+                            Group rules — no 0.0.0.0/0 on admin ports</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Turn on VPC Flow Logs
+                            from day one</span>
+                    </li>
+                    <li>
+                        <div class="box"><i class="fa-solid fa-check"></i></div><span class="txt">Run Reachability
+                            Analyzer between your tiers before calling it done</span>
+                    </li>
+                </ul>
+                <p style="margin-top:24px;" class="muted">Your Azure instincts got you 80% of the way here. This deck
+                    was the other 20% — the part that's genuinely AWS-shaped.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="navbar">
+        <button id="prevBtn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="navtitle" id="navTitle">Cover</div>
+        <button id="nextBtn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </nav>
+
+    <script>
+        const titles = [
+            "Cover", "How to Read This Deck", "The 3:14 AM Incident", "What Is a VPC?",
+            "Networking Refresher", "IP Addressing Basics", "CIDR, Decoded", "Subnetting & Reserved IPs",
+            "Anatomy of a VPC", "Public vs Private Subnets", "Route Tables", "Internet Gateway",
+            "NAT Gateway vs Instance", "Elastic IPs & Cost", "Security Groups vs NACLs", "The Firewall Stack",
+            "VPC Peering", "Transit Gateway", "VPC Endpoints", "Going Fully Private",
+            "Hybrid Connectivity", "DNS Inside a VPC", "Monitoring & Troubleshooting", "What's New in 2026",
+            "AWS ⇄ Azure Rosetta Stone", "Resource Glossary", "Common Junior Mistakes", "IP Problems & Fixes",
+            "Risks, Challenges & Cost", "SWOT, Case Study & Checklist"
+        ];
+        const deck = document.getElementById('deck');
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const total = slides.length;
+        const counter = document.getElementById('counter');
+        const navTitle = document.getElementById('navTitle');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let current = 0;
+
+        function pad(n) { return n.toString().padStart(2, '0'); }
+        function updateUI(i) {
+            current = i;
+            counter.textContent = pad(i + 1) + " / " + total;
+            navTitle.textContent = titles[i] || "";
+            progressFill.style.width = ((i) / (total - 1)) * 100 + "%";
+            prevBtn.disabled = i === 0;
+            nextBtn.disabled = i === total - 1;
+        }
+        function goTo(i) {
+            i = Math.max(0, Math.min(total - 1, i));
+            slides[i].scrollIntoView({ behavior: 'smooth' });
+        }
+        prevBtn.addEventListener('click', () => goTo(current - 1));
+        nextBtn.addEventListener('click', () => goTo(current + 1));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting && e.intersectionRatio > 0.5) {
+                    const idx = slides.indexOf(e.target);
+                    if (idx > -1) updateUI(idx);
+                }
+            });
+        }, { root: deck, threshold: [0.5, 0.6, 0.7] });
+        slides.forEach(s => observer.observe(s));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(current + 1); }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+        });
+
+        document.querySelectorAll('.checklist li').forEach(li => {
+            li.addEventListener('click', () => li.classList.toggle('done'));
+        });
+
+        updateUI(0);
+    </script>
+</body>
+
+</html>
