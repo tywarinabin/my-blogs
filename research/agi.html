@@ -35,10 +35,14 @@
             --line: #E4E1D9;
             --line-dark: rgba(255, 255, 255, 0.10);
             --ease: cubic-bezier(0.4, 0, 0.2, 1);
+            --pad-x: 20px;
+            --pad-top: 28px;
+            --pad-bottom: 88px;
         }
 
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html,
@@ -52,14 +56,15 @@
             background: var(--navy);
             color: var(--ink);
             overflow: hidden;
-            height: 100vh;
+            height: 100dvh;
             width: 100vw;
+            -webkit-text-size-adjust: 100%;
         }
 
         .deck {
             position: relative;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
         }
 
         .slide {
@@ -69,10 +74,12 @@
             flex-direction: column;
             opacity: 0;
             visibility: hidden;
-            transform: translateX(24px);
+            transform: translateX(16px);
             transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
             background: var(--paper);
-            padding: 64px 88px 56px;
+            padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .slide.active {
@@ -94,14 +101,15 @@
 
         /* ---------- shared type ---------- */
         .eyebrow {
-            font-size: 13px;
+            font-size: clamp(11px, 2.6vw, 13px);
             font-weight: 700;
             letter-spacing: 0.02em;
             color: var(--wine);
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
         }
 
         .dark .eyebrow {
@@ -118,25 +126,29 @@
         }
 
         h1.big {
-            font-size: 56px;
-            line-height: 1.05;
+            font-size: clamp(28px, 7.5vw, 56px);
+            line-height: 1.08;
             font-weight: 800;
             letter-spacing: -0.02em;
-            margin: 0 0 20px;
-            max-width: 14ch;
+            margin: 0 0 16px;
+            max-width: 16ch;
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 8.5vw, 64px) !important;
         }
 
         h2.head {
-            font-size: 38px;
-            line-height: 1.1;
+            font-size: clamp(22px, 5.2vw, 38px);
+            line-height: 1.12;
             font-weight: 800;
             letter-spacing: -0.015em;
-            margin: 0 0 14px;
-            max-width: 18ch;
+            margin: 0 0 12px;
+            max-width: 20ch;
         }
 
         p.lede {
-            font-size: 18px;
+            font-size: clamp(14.5px, 2.6vw, 18px);
             line-height: 1.55;
             color: var(--ink-soft);
             max-width: 62ch;
@@ -148,33 +160,40 @@
         }
 
         .slide-head {
-            margin-bottom: 36px;
+            margin-bottom: 22px;
+            flex: none;
         }
 
         .body-area {
-            flex: 1;
+            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             min-height: 0;
         }
 
-        /* ---------- footer / nav chrome ---------- */
+        /* ---------- footer / nav chrome (in-flow, not overlapping controls) ---------- */
         .slide-foot {
-            position: absolute;
-            left: 88px;
-            right: 88px;
-            bottom: 28px;
+            flex: none;
+            margin-top: 20px;
+            padding-top: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12px;
+            gap: 10px;
+            font-size: 11px;
             color: var(--ink-soft);
+            border-top: 1px solid var(--line);
         }
 
         .dark .slide-foot,
         .wine-bg .slide-foot {
             color: rgba(255, 255, 255, 0.55);
+            border-top-color: var(--line-dark);
+        }
+
+        .wine-bg .slide-foot {
+            border-top-color: rgba(255, 255, 255, 0.18);
         }
 
         .slide-foot .brand {
@@ -185,6 +204,11 @@
         .dark .slide-foot .brand,
         .wine-bg .slide-foot .brand {
             color: #fff;
+        }
+
+        .slide-foot span:last-child {
+            text-align: right;
+            white-space: nowrap;
         }
 
         .progress-track {
@@ -203,49 +227,55 @@
             transition: width 0.4s var(--ease);
         }
 
+        /* ---------- compact bottom-center nav pill ---------- */
         .controls {
             position: fixed;
-            right: 32px;
-            bottom: 26px;
+            left: 50%;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
             display: flex;
-            gap: 10px;
+            gap: 6px;
             z-index: 50;
             align-items: center;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 5px;
+            border-radius: 22px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
         }
 
         .ctrl-count {
-            font-size: 13px;
+            font-size: 10.5px;
             color: #fff;
-            background: rgba(15, 23, 42, 0.55);
-            padding: 8px 12px;
-            border-radius: 20px;
+            padding: 0 9px;
             font-variant-numeric: tabular-nums;
-            backdrop-filter: blur(6px);
+            letter-spacing: 0.02em;
+            opacity: 0.9;
         }
 
         .ctrl-btn {
-            width: 44px;
-            height: 44px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: none;
             cursor: pointer;
             background: var(--wine);
             color: #fff;
-            font-size: 16px;
+            font-size: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: background 0.2s var(--ease), transform 0.15s var(--ease);
-            box-shadow: 0 6px 16px rgba(109, 27, 52, 0.35);
         }
 
         .ctrl-btn:hover {
             background: var(--wine-light);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .ctrl-btn:disabled {
-            opacity: 0.35;
+            opacity: 0.3;
             cursor: not-allowed;
             transform: none;
         }
@@ -255,15 +285,16 @@
             background: var(--wine);
             color: #fff;
             border: none;
-            padding: 14px 26px;
+            padding: 12px 22px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 14px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             transition: background 0.2s var(--ease), transform 0.15s var(--ease);
+            white-space: nowrap;
         }
 
         .btn-primary:hover {
@@ -273,10 +304,10 @@
         .pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
+            gap: 7px;
+            padding: 6px 13px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             background: var(--wine-pale);
             color: var(--wine);
@@ -287,30 +318,55 @@
             color: #E4A0B6;
         }
 
-        /* ---------- grids / cards ---------- */
-        .grid-3 {
+        /* ---------- grids / cards (mobile-first: stack, then widen) ---------- */
+        .grid-3,
+        .grid-4 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+            grid-template-columns: 1fr;
+            gap: 14px;
         }
 
         .grid-2 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
+            grid-template-columns: 1fr;
+            gap: 16px;
         }
 
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+        @media (min-width:600px) {
+
+            .grid-3,
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+            }
+
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+        }
+
+        @media (min-width:980px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 22px;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+
+            .grid-2 {
+                gap: 28px;
+            }
         }
 
         .card {
             background: #fff;
             border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 26px;
+            padding: 18px 20px;
         }
 
         .dark .card {
@@ -319,26 +375,26 @@
         }
 
         .card .icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
             background: var(--wine);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
-            margin-bottom: 16px;
+            font-size: 16px;
+            margin-bottom: 12px;
         }
 
         .card h3 {
-            font-size: 17px;
+            font-size: 15.5px;
             font-weight: 700;
-            margin: 0 0 8px;
+            margin: 0 0 6px;
         }
 
         .card p {
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.55;
             color: var(--ink-soft);
             margin: 0;
@@ -349,32 +405,54 @@
         }
 
         .card .stat {
-            font-size: 30px;
+            font-size: clamp(22px, 5.5vw, 30px);
             font-weight: 800;
             color: var(--wine);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .dark .card .stat {
             color: #DE8BA6;
         }
 
+        @media (min-width:980px) {
+            .card {
+                padding: 26px;
+            }
+
+            .card .icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                font-size: 18px;
+                margin-bottom: 16px;
+            }
+
+            .card h3 {
+                font-size: 17px;
+            }
+
+            .card p {
+                font-size: 14px;
+            }
+        }
+
         /* ---------- matrix / table ---------- */
         .matrix-3col {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            flex-direction: column;
             border: 1px solid var(--line);
             border-radius: 14px;
             overflow: hidden;
         }
 
         .matrix-3col .col {
-            padding: 26px;
-            border-right: 1px solid var(--line);
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
         }
 
         .matrix-3col .col:last-child {
-            border-right: none;
+            border-bottom: none;
         }
 
         .matrix-3col .col.hi {
@@ -383,9 +461,9 @@
         }
 
         .matrix-3col .col h4 {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
-            margin: 0 0 14px;
+            margin: 0 0 10px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -398,9 +476,9 @@
         }
 
         .matrix-3col .col li {
-            font-size: 13.5px;
+            font-size: 13px;
             line-height: 1.6;
-            padding: 8px 0;
+            padding: 7px 0;
             border-top: 1px solid var(--line);
             color: var(--ink-soft);
         }
@@ -414,25 +492,59 @@
             border-top: none;
         }
 
+        @media (min-width:820px) {
+            .matrix-3col {
+                flex-direction: row;
+            }
+
+            .matrix-3col .col {
+                padding: 26px;
+                border-bottom: none;
+                border-right: 1px solid var(--line);
+                flex: 1;
+            }
+
+            .matrix-3col .col:last-child {
+                border-right: none;
+            }
+
+            .matrix-3col .col h4 {
+                font-size: 16px;
+            }
+
+            .matrix-3col .col li {
+                font-size: 13.5px;
+            }
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 0 calc(var(--pad-x) * -1);
+            padding: 0 var(--pad-x);
+        }
+
         table.dtable {
             width: 100%;
+            min-width: 480px;
             border-collapse: collapse;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         table.dtable th {
             text-align: left;
-            font-size: 12px;
+            font-size: 10.5px;
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--ink-soft);
             font-weight: 700;
-            padding: 10px 14px;
+            padding: 9px 10px;
             border-bottom: 2px solid var(--ink);
+            white-space: nowrap;
         }
 
         table.dtable td {
-            padding: 13px 14px;
+            padding: 11px 10px;
             border-bottom: 1px solid var(--line);
         }
 
@@ -457,8 +569,8 @@
         .bar-wrap {
             background: var(--paper-2);
             border-radius: 6px;
-            height: 10px;
-            width: 120px;
+            height: 9px;
+            width: 90px;
             overflow: hidden;
             display: inline-block;
             vertical-align: middle;
@@ -473,35 +585,54 @@
             background: var(--wine);
         }
 
+        @media (min-width:700px) {
+            table.dtable {
+                font-size: 14px;
+            }
+
+            table.dtable th {
+                font-size: 12px;
+                padding: 10px 14px;
+            }
+
+            table.dtable td {
+                padding: 13px 14px;
+            }
+
+            .bar-wrap {
+                width: 120px;
+                height: 10px;
+            }
+        }
+
         /* ---------- 2x2 swot ---------- */
         .swot-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 16px;
+            grid-template-columns: 1fr;
+            gap: 12px;
             flex: 1;
         }
 
         .swot-cell {
-            border-radius: 14px;
-            padding: 24px;
+            border-radius: 12px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
         }
 
         .swot-cell h4 {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
-            margin: 0 0 10px;
+            margin: 0 0 8px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .swot-cell ul {
             margin: 0;
-            padding-left: 18px;
-            font-size: 13px;
+            padding-left: 17px;
+            font-size: 12.5px;
             line-height: 1.6;
             color: inherit;
         }
@@ -538,21 +669,43 @@
             color: #B4531F;
         }
 
+        @media (min-width:700px) {
+            .swot-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .swot-cell {
+                border-radius: 14px;
+                padding: 24px;
+            }
+
+            .swot-cell h4 {
+                font-size: 15px;
+            }
+
+            .swot-cell ul {
+                font-size: 13px;
+            }
+        }
+
         /* ---------- timeline / funnel ---------- */
         .timeline-h {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 0;
             position: relative;
-            padding-top: 20px;
+            padding-left: 24px;
         }
 
         .timeline-h::before {
             content: '';
             position: absolute;
-            top: 38px;
-            left: 0;
-            right: 0;
-            height: 2px;
+            top: 6px;
+            bottom: 6px;
+            left: 7px;
+            width: 2px;
             background: var(--line);
         }
 
@@ -561,20 +714,25 @@
         }
 
         .tl-step {
-            flex: 1;
-            text-align: center;
-            padding: 0 10px;
+            text-align: left;
+            padding: 0 0 22px;
             position: relative;
         }
 
+        .tl-step:last-child {
+            padding-bottom: 0;
+        }
+
         .tl-dot {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: var(--wine);
             border: 3px solid var(--paper);
-            margin: 0 auto 14px;
-            position: relative;
+            margin: 0;
+            position: absolute;
+            left: -24px;
+            top: 1px;
             z-index: 2;
         }
 
@@ -585,7 +743,7 @@
         .tl-step h4 {
             font-size: 13.5px;
             font-weight: 700;
-            margin: 0 0 6px;
+            margin: 0 0 4px;
         }
 
         .tl-step p {
@@ -599,10 +757,41 @@
             color: #AEB6C7;
         }
 
+        @media (min-width:900px) {
+            .timeline-h {
+                flex-direction: row;
+                justify-content: space-between;
+                padding-top: 20px;
+                padding-left: 0;
+            }
+
+            .timeline-h::before {
+                top: 38px;
+                bottom: auto;
+                left: 0;
+                right: 0;
+                width: auto;
+                height: 2px;
+            }
+
+            .tl-step {
+                flex: 1;
+                text-align: center;
+                padding: 0 10px;
+            }
+
+            .tl-dot {
+                position: relative;
+                left: auto;
+                top: auto;
+                margin: 0 auto 14px;
+            }
+        }
+
         .funnel {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             max-width: 720px;
             margin: 0 auto;
             width: 100%;
@@ -612,62 +801,80 @@
             background: var(--wine);
             color: #fff;
             border-radius: 10px;
-            padding: 16px 24px;
+            padding: 13px 18px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 2px;
             font-weight: 700;
-            font-size: 14.5px;
+            font-size: 13.5px;
         }
 
         .funnel-step span.d {
             font-weight: 500;
-            font-size: 12.5px;
+            font-size: 11.5px;
             opacity: 0.85;
         }
 
-        .funnel-step:nth-child(1) {
-            opacity: 1;
-        }
-
         .funnel-step:nth-child(2) {
-            margin-left: 5%;
-            width: 90%;
             background: #8A2A47;
         }
 
         .funnel-step:nth-child(3) {
-            margin-left: 10%;
-            width: 80%;
             background: #A13D5C;
         }
 
         .funnel-step:nth-child(4) {
-            margin-left: 15%;
-            width: 70%;
             background: #B95171;
         }
 
         .funnel-step:nth-child(5) {
-            margin-left: 20%;
-            width: 60%;
             background: #D06786;
+        }
+
+        @media (min-width:640px) {
+            .funnel-step {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 24px;
+                font-size: 14.5px;
+            }
+
+            .funnel-step:nth-child(2) {
+                margin-left: 5%;
+                width: 90%;
+            }
+
+            .funnel-step:nth-child(3) {
+                margin-left: 10%;
+                width: 80%;
+            }
+
+            .funnel-step:nth-child(4) {
+                margin-left: 15%;
+                width: 70%;
+            }
+
+            .funnel-step:nth-child(5) {
+                margin-left: 20%;
+                width: 60%;
+            }
         }
 
         /* ---------- stack diagram (layered) ---------- */
         .stack {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .stack-layer {
             border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 16px 22px;
+            padding: 13px 16px;
             display: flex;
-            align-items: center;
-            gap: 16px;
+            flex-direction: column;
+            gap: 8px;
             background: #fff;
         }
 
@@ -677,24 +884,25 @@
         }
 
         .stack-layer .tag {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             color: #fff;
             background: var(--wine);
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 6px;
             white-space: nowrap;
+            align-self: flex-start;
         }
 
         .stack-layer h4 {
             margin: 0;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
         }
 
         .stack-layer p {
             margin: 2px 0 0;
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--ink-soft);
         }
 
@@ -702,17 +910,59 @@
             color: #AEB6C7;
         }
 
+        @media (min-width:640px) {
+            .stack-layer {
+                flex-direction: row;
+                align-items: center;
+                gap: 16px;
+                padding: 16px 22px;
+            }
+
+            .stack-layer .tag {
+                align-self: auto;
+            }
+
+            .stack-layer h4 {
+                font-size: 14.5px;
+            }
+
+            .stack-layer p {
+                font-size: 12.5px;
+            }
+        }
+
         /* ---------- misc ---------- */
         .split {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 48px;
+            grid-template-columns: 1fr;
+            gap: 22px;
             align-items: center;
             flex: 1;
         }
 
+        @media (min-width:820px) {
+            .split {
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 48px;
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        @media (min-width:900px) {
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 40px;
+            }
+        }
+
         .big-number {
-            font-size: 76px;
+            font-size: clamp(40px, 10vw, 76px);
             font-weight: 800;
             color: var(--wine);
             line-height: 1;
@@ -738,9 +988,9 @@
         }
 
         ul.check li {
-            padding: 9px 0 9px 30px;
+            padding: 8px 0 8px 26px;
             position: relative;
-            font-size: 14.5px;
+            font-size: 13.5px;
             border-top: 1px solid var(--line);
             color: var(--ink-soft);
         }
@@ -759,15 +1009,22 @@
             font-weight: 700;
             position: absolute;
             left: 2px;
-            top: 8px;
+            top: 7px;
             color: #0D9488;
-            font-size: 13px;
+            font-size: 12px;
             line-height: 1;
         }
 
         ul.crossed li::before {
             content: '\2715';
             color: var(--wine);
+        }
+
+        @media (min-width:700px) {
+            ul.check li {
+                font-size: 14.5px;
+                padding: 9px 0 9px 30px;
+            }
         }
 
         .hero-visual {
@@ -778,8 +1035,8 @@
 
         .node-orbit {
             position: relative;
-            width: 320px;
-            height: 320px;
+            width: 200px;
+            height: 200px;
         }
 
         .node-center {
@@ -787,22 +1044,22 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 96px;
-            height: 96px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             background: var(--wine);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #fff;
-            font-size: 34px;
-            box-shadow: 0 0 0 14px rgba(156, 51, 85, 0.14), 0 0 0 30px rgba(156, 51, 85, 0.08);
+            font-size: 24px;
+            box-shadow: 0 0 0 10px rgba(156, 51, 85, 0.14), 0 0 0 20px rgba(156, 51, 85, 0.08);
         }
 
         .node-sat {
             position: absolute;
-            width: 58px;
-            height: 58px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: var(--navy-soft);
             border: 1px solid var(--line-dark);
@@ -810,7 +1067,7 @@
             align-items: center;
             justify-content: center;
             color: #EAECF1;
-            font-size: 20px;
+            font-size: 14px;
         }
 
         .n1 {
@@ -845,100 +1102,81 @@
             left: 0;
         }
 
+        @media (min-width:640px) {
+            .node-orbit {
+                width: 280px;
+                height: 280px;
+            }
+
+            .node-center {
+                width: 88px;
+                height: 88px;
+                font-size: 30px;
+            }
+
+            .node-sat {
+                width: 52px;
+                height: 52px;
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width:980px) {
+            .node-orbit {
+                width: 320px;
+                height: 320px;
+            }
+
+            .node-center {
+                width: 96px;
+                height: 96px;
+                font-size: 34px;
+                box-shadow: 0 0 0 14px rgba(156, 51, 85, 0.14), 0 0 0 30px rgba(156, 51, 85, 0.08);
+            }
+
+            .node-sat {
+                width: 58px;
+                height: 58px;
+                font-size: 20px;
+            }
+        }
+
         .qmark-card {
             border: 1px dashed var(--line-dark);
             border-radius: 14px;
-            padding: 22px;
+            padding: 18px;
             background: rgba(255, 255, 255, 0.04);
         }
 
         .qmark-card h4 {
             margin: 0 0 6px;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
         }
 
         .qmark-card p {
             margin: 0;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #AEB6C7;
         }
 
-        /* ---------- mobile responsive ---------- */
-        @media (max-width: 768px) {
-            .slide {
-                width: 100%;
-                height: 100%;
-                max-width: none;
-                max-height: none;
-                border-radius: 0;
-                padding: 32px 24px 80px;
-                overflow-y: auto;
-                justify-content: flex-start;
+        @media (min-width:700px) {
+            :root {
+                --pad-x: 48px;
+                --pad-top: 40px;
+                --pad-bottom: 76px;
+            }
+        }
+
+        @media (min-width:1100px) {
+            :root {
+                --pad-x: 88px;
+                --pad-top: 56px;
+                --pad-bottom: 60px;
             }
 
-            .grid-3,
-            .grid-2,
-            .grid-4,
-            .matrix-3col,
-            .swot-grid {
-                grid-template-columns: 1fr !important;
-                gap: 16px;
-            }
-
-            .split {
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-            }
-
-            .matrix-3col .col {
-                border-right: none;
-                border-bottom: 1px solid var(--line);
-            }
-
-            h1.big {
-                font-size: 40px;
-            }
-
-            h2.head {
-                font-size: 28px;
-            }
-
-            p.lede {
-                font-size: 16px;
-            }
-
-            .slide-foot {
-                bottom: 12px;
-                left: 24px;
-                right: 24px;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
-                font-size: 10px;
-            }
-
-            .controls {
-                right: 16px;
-                bottom: 16px;
-                gap: 6px;
-            }
-
-            .ctrl-btn {
-                width: 36px;
-                height: 36px;
-            }
-
-            .node-orbit {
-                transform: scale(0.6);
-            }
-
-            /* override inline grid for slide 1 */
-            .slide.active .body-area[style] {
-                display: flex !important;
-                flex-direction: column;
-                gap: 24px !important;
+            .body-area {
+                justify-content: center;
             }
         }
     </style>
@@ -949,14 +1187,13 @@
 
         <!-- SLIDE 1 : TITLE -->
         <section class="slide dark active">
-            <div class="body-area" style="display:grid;grid-template-columns:1.2fr 0.8fr;align-items:center;gap:40px;">
+            <div class="body-area hero-grid">
                 <div>
                     <div class="pill"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
                             <path fill="currentColor"
                                 d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm16 48l0 160 160 0 0-160-160 0z" />
                         </svg> A Technical Briefing for Software Engineers</div>
-                    <h1 class="big" style="max-width:12ch;font-size:64px;margin-top:22px;">AGI & The Developer's Future
-                    </h1>
+                    <h1 class="big hero-title" style="max-width:14ch;margin-top:18px;">AGI & The Developer's Future</h1>
                     <p class="lede" style="font-size:19px;">How Artificial General Intelligence is reshaping
                         architecture, tooling, and the junior engineer's career — grounded in where the frontier
                         actually stands in September 2026.</p>
@@ -1251,64 +1488,66 @@
                     It's the clearest signal we have on genuine generalization.</p>
             </div>
             <div class="body-area">
-                <table class="dtable">
-                    <tr>
-                        <th>Model</th>
-                        <th>Lab</th>
-                        <th>ARC-AGI-2 score</th>
-                        <th></th>
-                    </tr>
-                    <tr class="hi">
-                        <td>GPT-6 Astra</td>
-                        <td>OpenAI</td>
-                        <td>95.0%</td>
-                        <td>
-                            <div class="bar-wrap">
-                                <div class="bar-fill" style="width:95%"></div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>GPT-5.6 Sol</td>
-                        <td>OpenAI</td>
-                        <td>92.5%</td>
-                        <td>
-                            <div class="bar-wrap">
-                                <div class="bar-fill" style="width:92.5%"></div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Claude Opus 5</td>
-                        <td>Anthropic</td>
-                        <td>90.4%</td>
-                        <td>
-                            <div class="bar-wrap">
-                                <div class="bar-fill" style="width:90.4%"></div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Claude Fable 5.1</td>
-                        <td>Anthropic</td>
-                        <td>90.0%</td>
-                        <td>
-                            <div class="bar-wrap">
-                                <div class="bar-fill" style="width:90%"></div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Average individual human</td>
-                        <td>—</td>
-                        <td>~66%</td>
-                        <td>
-                            <div class="bar-wrap">
-                                <div class="bar-fill" style="width:66%;background:#0D9488"></div>
-                            </div>
-                        </td>
-                    </tr>
-                </table>
+                <div class="table-scroll">
+                    <table class="dtable">
+                        <tr>
+                            <th>Model</th>
+                            <th>Lab</th>
+                            <th>ARC-AGI-2 score</th>
+                            <th></th>
+                        </tr>
+                        <tr class="hi">
+                            <td>GPT-6 Astra</td>
+                            <td>OpenAI</td>
+                            <td>95.0%</td>
+                            <td>
+                                <div class="bar-wrap">
+                                    <div class="bar-fill" style="width:95%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>GPT-5.6 Sol</td>
+                            <td>OpenAI</td>
+                            <td>92.5%</td>
+                            <td>
+                                <div class="bar-wrap">
+                                    <div class="bar-fill" style="width:92.5%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Claude Opus 5</td>
+                            <td>Anthropic</td>
+                            <td>90.4%</td>
+                            <td>
+                                <div class="bar-wrap">
+                                    <div class="bar-fill" style="width:90.4%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Claude Fable 5.1</td>
+                            <td>Anthropic</td>
+                            <td>90.0%</td>
+                            <td>
+                                <div class="bar-wrap">
+                                    <div class="bar-fill" style="width:90%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Average individual human</td>
+                            <td>—</td>
+                            <td>~66%</td>
+                            <td>
+                                <div class="bar-wrap">
+                                    <div class="bar-fill" style="width:66%;background:#0D9488"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
                 <p style="font-size:12.5px;color:var(--ink-soft);margin-top:14px;">Note: top scores climbed from single
                     digits (early 2025) past the human-average baseline within about 18 months — but a saturating
                     benchmark measures narrow puzzle-solving, not lived general intelligence.</p>
@@ -1335,7 +1574,8 @@
                     </ul>
                 </div>
                 <div class="card" style="text-align:center;padding:40px 20px;">
-                    <svg class="ico" viewBox="0 0 512 512" style="font-size:40px;color:var(--wine);" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 512 512" style="font-size:clamp(26px,6vw,40px);color:var(--wine);"
+                        aria-hidden="true">
                         <path fill="currentColor"
                             d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9S384 204.9 384 192l0-32-32 0c-10.1 0-19.6 4.7-25.6 12.8l-32.4 43.2-40-53.3 21.2-28.3C293.3 110.2 321.8 96 352 96l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6zM154 296l40 53.3-21.2 28.3C154.7 401.8 126.2 416 96 416l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c10.1 0 19.6-4.7 25.6-12.8L154 296zM438.6 470.6c-9.2 9.2-22.9 11.9-34.9 6.9S384 460.9 384 448l0-32-32 0c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8l-64 0c-17.7 0-32-14.3-32-32S14.3 96 32 96l64 0c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z" />
                     </svg>
@@ -1860,28 +2100,30 @@
                 <h2 class="head">Evaluation & benchmarking dilemmas</h2>
             </div>
             <div class="body-area">
-                <table class="dtable" style="color:#EAECF1;">
-                    <tr>
-                        <th>Benchmark</th>
-                        <th>What it measures</th>
-                        <th>Known limitation</th>
-                    </tr>
-                    <tr>
-                        <td>SWE-bench</td>
-                        <td>Real-world GitHub issue resolution</td>
-                        <td>Contamination risk — issues may leak into training data</td>
-                    </tr>
-                    <tr>
-                        <td>ARC-AGI-2</td>
-                        <td>Novel visual pattern induction</td>
-                        <td>Saturating fast; top scores jumped 90pts in 18 months</td>
-                    </tr>
-                    <tr>
-                        <td>General QA benchmarks</td>
-                        <td>Broad factual/reasoning recall</td>
-                        <td>Rewards memorization over genuine understanding</td>
-                    </tr>
-                </table>
+                <div class="table-scroll">
+                    <table class="dtable" style="color:#EAECF1;">
+                        <tr>
+                            <th>Benchmark</th>
+                            <th>What it measures</th>
+                            <th>Known limitation</th>
+                        </tr>
+                        <tr>
+                            <td>SWE-bench</td>
+                            <td>Real-world GitHub issue resolution</td>
+                            <td>Contamination risk — issues may leak into training data</td>
+                        </tr>
+                        <tr>
+                            <td>ARC-AGI-2</td>
+                            <td>Novel visual pattern induction</td>
+                            <td>Saturating fast; top scores jumped 90pts in 18 months</td>
+                        </tr>
+                        <tr>
+                            <td>General QA benchmarks</td>
+                            <td>Broad factual/reasoning recall</td>
+                            <td>Rewards memorization over genuine understanding</td>
+                        </tr>
+                    </table>
+                </div>
                 <p style="font-size:13px;color:#AEB6C7;margin-top:16px;">Every public benchmark eventually gets gamed,
                     memorized, or saturated — which is why labs keep releasing new, harder ones rather than trusting old
                     leaderboards.</p>
@@ -1897,33 +2139,35 @@
                 <h2 class="head">Architectural trade-offs, summarized</h2>
             </div>
             <div class="body-area">
-                <table class="dtable">
-                    <tr>
-                        <th>Dimension</th>
-                        <th>Small / narrow model</th>
-                        <th>Frontier reasoning model</th>
-                    </tr>
-                    <tr>
-                        <td>Cost per request</td>
-                        <td>Low</td>
-                        <td>High, scales with "thinking" time</td>
-                    </tr>
-                    <tr>
-                        <td>Latency</td>
-                        <td>Fast</td>
-                        <td>Slower under deep reasoning modes</td>
-                    </tr>
-                    <tr>
-                        <td>Capability ceiling</td>
-                        <td>Task-specific, bounded</td>
-                        <td>Broad, still improving rapidly</td>
-                    </tr>
-                    <tr>
-                        <td>Safety surface area</td>
-                        <td>Small, easy to audit</td>
-                        <td>Large, harder to fully specify</td>
-                    </tr>
-                </table>
+                <div class="table-scroll">
+                    <table class="dtable">
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Small / narrow model</th>
+                            <th>Frontier reasoning model</th>
+                        </tr>
+                        <tr>
+                            <td>Cost per request</td>
+                            <td>Low</td>
+                            <td>High, scales with "thinking" time</td>
+                        </tr>
+                        <tr>
+                            <td>Latency</td>
+                            <td>Fast</td>
+                            <td>Slower under deep reasoning modes</td>
+                        </tr>
+                        <tr>
+                            <td>Capability ceiling</td>
+                            <td>Task-specific, bounded</td>
+                            <td>Broad, still improving rapidly</td>
+                        </tr>
+                        <tr>
+                            <td>Safety surface area</td>
+                            <td>Small, easy to audit</td>
+                            <td>Large, harder to fully specify</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
             <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
                     Challenges</span></div>
@@ -2138,33 +2382,35 @@
                 <h2 class="head">Open source vs. closed source sovereignty</h2>
             </div>
             <div class="body-area">
-                <table class="dtable">
-                    <tr>
-                        <th>Dimension</th>
-                        <th>Open-weight models</th>
-                        <th>Closed frontier models</th>
-                    </tr>
-                    <tr>
-                        <td>Transparency</td>
-                        <td>Weights inspectable, self-hostable</td>
-                        <td>Black box, accessed via API only</td>
-                    </tr>
-                    <tr>
-                        <td>Capability ceiling</td>
-                        <td>Trails frontier by months to a year</td>
-                        <td>Sets the current state of the art</td>
-                    </tr>
-                    <tr>
-                        <td>Governance</td>
-                        <td>Distributed, harder to enforce safety norms</td>
-                        <td>Centralized, but concentrates power</td>
-                    </tr>
-                    <tr>
-                        <td>National sovereignty</td>
-                        <td>Lets countries build independent AI capacity</td>
-                        <td>Creates dependency on a few providers</td>
-                    </tr>
-                </table>
+                <div class="table-scroll">
+                    <table class="dtable">
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Open-weight models</th>
+                            <th>Closed frontier models</th>
+                        </tr>
+                        <tr>
+                            <td>Transparency</td>
+                            <td>Weights inspectable, self-hostable</td>
+                            <td>Black box, accessed via API only</td>
+                        </tr>
+                        <tr>
+                            <td>Capability ceiling</td>
+                            <td>Trails frontier by months to a year</td>
+                            <td>Sets the current state of the art</td>
+                        </tr>
+                        <tr>
+                            <td>Governance</td>
+                            <td>Distributed, harder to enforce safety norms</td>
+                            <td>Centralized, but concentrates power</td>
+                        </tr>
+                        <tr>
+                            <td>National sovereignty</td>
+                            <td>Lets countries build independent AI capacity</td>
+                            <td>Creates dependency on a few providers</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
             <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 6 · Ethics,
                     Governance & Finale</span></div>
