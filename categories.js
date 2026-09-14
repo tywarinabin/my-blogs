@@ -69,6 +69,7 @@ const categories = {
   }
 };
 
+
 const posts = [
   {
     id: 'the-future-of-liquid-ui-design',
@@ -150,7 +151,17 @@ const posts = [
     date: 'Aug 2026',
     readTime: '15 min read',
     url: 'research/marketnepal.html'
-  }
+  },
+  {
+    id: 'future-of-agi',
+    title: 'The Future of AGI',
+    excerpt: 'Delving into the possibilities and challenges of building Artificial General Intelligence.',
+    category: 'agi',
+    image: 'https://picsum.photos/seed/agi/600/400',
+    date: 'Sep 1, 2026',
+    readTime: '6 min read',
+    url: 'research/agi.html'
+  },
 ];
 
 function getCategory(id) {

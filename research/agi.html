@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGI & The Developer's Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,500&display=swap"
+        rel="stylesheet">
+    <style>
+        svg.ico {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            display: inline-block;
+            vertical-align: -0.125em;
+            flex: none;
+        }
+
+        :root {
+            --navy: #0F172A;
+            --navy-2: #16213A;
+            --navy-soft: #1E293B;
+            --wine: #6D1B34;
+            --wine-light: #9C3355;
+            --wine-pale: #F3E4E9;
+            --teal: #0D9488;
+            --paper: #FAF9F6;
+            --paper-2: #F1EFEA;
+            --ink: #171A21;
+            --ink-soft: #5B6472;
+            --line: #E4E1D9;
+            --line-dark: rgba(255, 255, 255, 0.10);
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy);
+            color: var(--ink);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(24px);
+            transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+            background: var(--paper);
+            padding: 64px 88px 56px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .slide.dark {
+            background: var(--navy);
+            color: #EAECF1;
+        }
+
+        .slide.wine-bg {
+            background: var(--wine);
+            color: #F6E9ED;
+        }
+
+        /* ---------- shared type ---------- */
+        .eyebrow {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: var(--wine);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .dark .eyebrow {
+            color: #D98BA3;
+        }
+
+        .eyebrow .num {
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-soft);
+        }
+
+        .dark .eyebrow .num {
+            color: #8B96AA;
+        }
+
+        h1.big {
+            font-size: 56px;
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 20px;
+            max-width: 14ch;
+        }
+
+        h2.head {
+            font-size: 38px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            margin: 0 0 14px;
+            max-width: 18ch;
+        }
+
+        p.lede {
+            font-size: 18px;
+            line-height: 1.55;
+            color: var(--ink-soft);
+            max-width: 62ch;
+            margin: 0 0 8px;
+        }
+
+        .dark p.lede {
+            color: #AEB6C7;
+        }
+
+        .slide-head {
+            margin-bottom: 36px;
+        }
+
+        .body-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        /* ---------- footer / nav chrome ---------- */
+        .slide-foot {
+            position: absolute;
+            left: 88px;
+            right: 88px;
+            bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--ink-soft);
+        }
+
+        .dark .slide-foot,
+        .wine-bg .slide-foot {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .slide-foot .brand {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .dark .slide-foot .brand,
+        .wine-bg .slide-foot .brand {
+            color: #fff;
+        }
+
+        .progress-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--line);
+            width: 100%;
+            z-index: 10;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--wine);
+            transition: width 0.4s var(--ease);
+        }
+
+        .controls {
+            position: fixed;
+            right: 32px;
+            bottom: 26px;
+            display: flex;
+            gap: 10px;
+            z-index: 50;
+            align-items: center;
+        }
+
+        .ctrl-count {
+            font-size: 13px;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.55);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-variant-numeric: tabular-nums;
+            backdrop-filter: blur(6px);
+        }
+
+        .ctrl-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: var(--wine);
+            color: #fff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s var(--ease), transform 0.15s var(--ease);
+            box-shadow: 0 6px 16px rgba(109, 27, 52, 0.35);
+        }
+
+        .ctrl-btn:hover {
+            background: var(--wine-light);
+            transform: translateY(-2px);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ---------- buttons / pills (wine primary) ---------- */
+        .btn-primary {
+            background: var(--wine);
+            color: #fff;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s var(--ease), transform 0.15s var(--ease);
+        }
+
+        .btn-primary:hover {
+            background: var(--wine-light);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--wine-pale);
+            color: var(--wine);
+        }
+
+        .dark .pill {
+            background: rgba(156, 51, 85, 0.22);
+            color: #E4A0B6;
+        }
+
+        /* ---------- grids / cards ---------- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 26px;
+        }
+
+        .dark .card {
+            background: var(--navy-soft);
+            border-color: var(--line-dark);
+        }
+
+        .card .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--wine);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        .dark .card p {
+            color: #AEB6C7;
+        }
+
+        .card .stat {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--wine);
+            margin-bottom: 6px;
+        }
+
+        .dark .card .stat {
+            color: #DE8BA6;
+        }
+
+        /* ---------- matrix / table ---------- */
+        .matrix-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .matrix-3col .col {
+            padding: 26px;
+            border-right: 1px solid var(--line);
+        }
+
+        .matrix-3col .col:last-child {
+            border-right: none;
+        }
+
+        .matrix-3col .col.hi {
+            background: var(--wine);
+            color: #fff;
+        }
+
+        .matrix-3col .col h4 {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .matrix-3col .col ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .matrix-3col .col li {
+            font-size: 13.5px;
+            line-height: 1.6;
+            padding: 8px 0;
+            border-top: 1px solid var(--line);
+            color: var(--ink-soft);
+        }
+
+        .matrix-3col .col.hi li {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .matrix-3col .col li:first-child {
+            border-top: none;
+        }
+
+        table.dtable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table.dtable th {
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink-soft);
+            font-weight: 700;
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        table.dtable td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .dark table.dtable td {
+            border-color: var(--line-dark);
+        }
+
+        .dark table.dtable th {
+            color: #8B96AA;
+            border-color: #EAECF1;
+        }
+
+        table.dtable tr.hi td {
+            background: var(--wine-pale);
+            font-weight: 700;
+        }
+
+        .dark table.dtable tr.hi td {
+            background: rgba(156, 51, 85, 0.18);
+        }
+
+        .bar-wrap {
+            background: var(--paper-2);
+            border-radius: 6px;
+            height: 10px;
+            width: 120px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .dark .bar-wrap {
+            background: var(--navy-2);
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--wine);
+        }
+
+        /* ---------- 2x2 swot ---------- */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .swot-cell {
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .swot-cell h4 {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .swot-cell ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: inherit;
+        }
+
+        .swot-s {
+            background: #EAF4F2;
+        }
+
+        .swot-s h4 {
+            color: #0D9488;
+        }
+
+        .swot-w {
+            background: #F3E4E9;
+        }
+
+        .swot-w h4 {
+            color: var(--wine);
+        }
+
+        .swot-o {
+            background: #E9EEF9;
+        }
+
+        .swot-o h4 {
+            color: #3454A0;
+        }
+
+        .swot-t {
+            background: #FBEAE0;
+        }
+
+        .swot-t h4 {
+            color: #B4531F;
+        }
+
+        /* ---------- timeline / funnel ---------- */
+        .timeline-h {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .timeline-h::before {
+            content: '';
+            position: absolute;
+            top: 38px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--line);
+        }
+
+        .dark .timeline-h::before {
+            background: var(--line-dark);
+        }
+
+        .tl-step {
+            flex: 1;
+            text-align: center;
+            padding: 0 10px;
+            position: relative;
+        }
+
+        .tl-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--wine);
+            border: 3px solid var(--paper);
+            margin: 0 auto 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dark .tl-dot {
+            border-color: var(--navy);
+        }
+
+        .tl-step h4 {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .tl-step p {
+            font-size: 12px;
+            color: var(--ink-soft);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .dark .tl-step p {
+            color: #AEB6C7;
+        }
+
+        .funnel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 720px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .funnel-step {
+            background: var(--wine);
+            color: #fff;
+            border-radius: 10px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+
+        .funnel-step span.d {
+            font-weight: 500;
+            font-size: 12.5px;
+            opacity: 0.85;
+        }
+
+        .funnel-step:nth-child(1) {
+            opacity: 1;
+        }
+
+        .funnel-step:nth-child(2) {
+            margin-left: 5%;
+            width: 90%;
+            background: #8A2A47;
+        }
+
+        .funnel-step:nth-child(3) {
+            margin-left: 10%;
+            width: 80%;
+            background: #A13D5C;
+        }
+
+        .funnel-step:nth-child(4) {
+            margin-left: 15%;
+            width: 70%;
+            background: #B95171;
+        }
+
+        .funnel-step:nth-child(5) {
+            margin-left: 20%;
+            width: 60%;
+            background: #D06786;
+        }
+
+        /* ---------- stack diagram (layered) ---------- */
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stack-layer {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+        }
+
+        .dark .stack-layer {
+            background: var(--navy-soft);
+            border-color: var(--line-dark);
+        }
+
+        .stack-layer .tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            background: var(--wine);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .stack-layer h4 {
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .stack-layer p {
+            margin: 2px 0 0;
+            font-size: 12.5px;
+            color: var(--ink-soft);
+        }
+
+        .dark .stack-layer p {
+            color: #AEB6C7;
+        }
+
+        /* ---------- misc ---------- */
+        .split {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .big-number {
+            font-size: 76px;
+            font-weight: 800;
+            color: var(--wine);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .dark .big-number {
+            color: #DE8BA6;
+        }
+
+        .tick {
+            color: #0D9488;
+        }
+
+        .cross {
+            color: #B4531F;
+        }
+
+        ul.check {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul.check li {
+            padding: 9px 0 9px 30px;
+            position: relative;
+            font-size: 14.5px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-soft);
+        }
+
+        .dark ul.check li {
+            border-color: var(--line-dark);
+            color: #AEB6C7;
+        }
+
+        ul.check li:first-child {
+            border-top: none;
+        }
+
+        ul.check li::before {
+            content: '\2713';
+            font-weight: 700;
+            position: absolute;
+            left: 2px;
+            top: 8px;
+            color: #0D9488;
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        ul.crossed li::before {
+            content: '\2715';
+            color: var(--wine);
+        }
+
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .node-orbit {
+            position: relative;
+            width: 320px;
+            height: 320px;
+        }
+
+        .node-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: var(--wine);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 34px;
+            box-shadow: 0 0 0 14px rgba(156, 51, 85, 0.14), 0 0 0 30px rgba(156, 51, 85, 0.08);
+        }
+
+        .node-sat {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--navy-soft);
+            border: 1px solid var(--line-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #EAECF1;
+            font-size: 20px;
+        }
+
+        .n1 {
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .n2 {
+            top: 22%;
+            right: 0;
+        }
+
+        .n3 {
+            bottom: 22%;
+            right: 0;
+        }
+
+        .n4 {
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .n5 {
+            bottom: 22%;
+            left: 0;
+        }
+
+        .n6 {
+            top: 22%;
+            left: 0;
+        }
+
+        .qmark-card {
+            border: 1px dashed var(--line-dark);
+            border-radius: 14px;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .qmark-card h4 {
+            margin: 0 0 6px;
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .qmark-card p {
+            margin: 0;
+            font-size: 13px;
+            color: #AEB6C7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deck" id="deck">
+
+        <!-- SLIDE 1 : TITLE -->
+        <section class="slide dark active">
+            <div class="body-area" style="display:grid;grid-template-columns:1.2fr 0.8fr;align-items:center;gap:40px;">
+                <div>
+                    <div class="pill"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm16 48l0 160 160 0 0-160-160 0z" />
+                        </svg> A Technical Briefing for Software Engineers</div>
+                    <h1 class="big" style="max-width:12ch;font-size:64px;margin-top:22px;">AGI & The Developer's Future
+                    </h1>
+                    <p class="lede" style="font-size:19px;">How Artificial General Intelligence is reshaping
+                        architecture, tooling, and the junior engineer's career — grounded in where the frontier
+                        actually stands in September 2026.</p>
+                    <div style="margin-top:34px;display:flex;gap:14px;align-items:center;">
+                        <span class="btn-primary"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z" />
+                            </svg> Begin Briefing</span>
+                        <span style="font-size:13px;color:#8B96AA;">30 slides · ~25 min read</span>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="node-orbit">
+                        <div class="node-center"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M120 56c0-30.9 25.1-56 56-56l24 0c17.7 0 32 14.3 32 32l0 448c0 17.7-14.3 32-32 32l-32 0c-29.8 0-54.9-20.4-62-48-.7 0-1.3 0-2 0-44.2 0-80-35.8-80-80 0-18 6-34.6 16-48-19.4-14.6-32-37.8-32-64 0-30.9 17.6-57.8 43.2-71.1-7.1-12-11.2-26-11.2-40.9 0-44.2 35.8-80 80-80l0-24zm272 0l0 24c44.2 0 80 35.8 80 80 0 15-4.1 29-11.2 40.9 25.7 13.3 43.2 40.1 43.2 71.1 0 26.2-12.6 49.4-32 64 10 13.4 16 30 16 48 0 44.2-35.8 80-80 80-.7 0-1.3 0-2 0-7.1 27.6-32.2 48-62 48l-32 0c-17.7 0-32-14.3-32-32l0-448c0-17.7 14.3-32 32-32l24 0c30.9 0 56 25.1 56 56z" />
+                            </svg></div>
+                        <div class="node-sat n1"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z" />
+                            </svg></div>
+                        <div class="node-sat n2"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z" />
+                            </svg></div>
+                        <div class="node-sat n3"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 128 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-128 0 0 16c0 7.3-1.7 14.3-4.6 20.5l68.6 91.5 80 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-7.3 1.7-14.3 4.6-20.5L128 224 48 224c-26.5 0-48-21.5-48-48L0 80z" />
+                            </svg></div>
+                        <div class="node-sat n4"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z" />
+                            </svg></div>
+                        <div class="node-sat n5"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M352 0c0-17.7-14.3-32-32-32S288-17.7 288 0l0 64-96 0c-53 0-96 43-96 96l0 224c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-224c0-53-43-96-96-96l-96 0 0-64zM160 368c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zM224 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm144 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM64 224c0-17.7-14.3-32-32-32S0 206.3 0 224l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96zm544-32c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32z" />
+                            </svg></div>
+                        <div class="node-sat n6"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 400c0 44.2 35.8 80 80 80l400 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 416c-8.8 0-16-7.2-16-16L64 64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7 262.6 153.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l73.4-73.4 57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z" />
+                            </svg></div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 2 : EXEC SUMMARY / MAP -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">02</span> Executive Summary</div>
+                <h2 class="head">What this briefing covers, and why it matters now</h2>
+                <p class="lede">Three frontier labs have gone on record with sub-2027 dates for "powerful AI." Whether
+                    or not that constitutes AGI, the tooling shift is already changing what a junior developer is hired
+                    to do.</p>
+            </div>
+            <div class="body-area">
+                <div class="grid-3" style="margin-bottom:22px;">
+                    <div class="card">
+                        <div class="stat">95%</div>
+                        <p>GPT-6 Astra's score on ARC-AGI-2 as of Sep 2026 — up from single digits in early 2025.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat">late 2026</div>
+                        <p>Date Anthropic gave the U.S. government for when it expects "powerful AI" to emerge.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat">~4% vs 22%</div>
+                        <p>Measured productivity lift from AI tools for junior vs. senior engineers today.</p>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M232.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 149.8C5.4 145.8 0 137.3 0 128s5.4-17.9 13.9-21.8L232.5 5.2zM48.1 218.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 277.8C5.4 273.8 0 265.3 0 256s5.4-17.9 13.9-21.8l34.1-15.8zM13.9 362.2l34.1-15.8 164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 405.8C5.4 401.8 0 393.3 0 384s5.4-17.9 13.9-21.8z" />
+                            </svg></div>
+                        <h3>Modules 1–2</h3>
+                        <p>Foundations: what AGI actually is, the hardware and algorithms underneath it, and the core
+                            capabilities it must demonstrate.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M384 32l128 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L398.4 96c-5.2 25.8-22.9 47.1-46.4 57.3l0 294.7 160 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-384 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0 0-294.7c-23.5-10.3-41.2-31.6-46.4-57.3L128 96c-17.7 0-32-14.3-32-32s14.3-32 32-32l128 0c14.6-19.4 37.8-32 64-32s49.4 12.6 64 32zm55.6 288L584.4 320 512 195.8 439.6 320zM512 416c-62.9 0-115.2-34-126-78.9-2.6-11 1-22.3 6.7-32.1l95.2-163.2c5-8.6 14.2-13.8 24.1-13.8s19.1 5.3 24.1 13.8l95.2 163.2c5.7 9.8 9.3 21.1 6.7 32.1-10.8 44.8-63.1 78.9-126 78.9zM126.8 195.8L54.4 320 199.3 320 126.8 195.8zM.9 337.1c-2.6-11 1-22.3 6.7-32.1l95.2-163.2c5-8.6 14.2-13.8 24.1-13.8s19.1 5.3 24.1 13.8l95.2 163.2c5.7 9.8 9.3 21.1 6.7 32.1-10.8 44.8-63.1 78.9-126 78.9S11.7 382 .9 337.1z" />
+                            </svg></div>
+                        <h3>Modules 3–4</h3>
+                        <p>SWOT analysis, honest pros and cons, and the open technical problems — alignment, scaling,
+                            evaluation — nobody has solved.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M512 96c0 50.2-59.1 125.1-84.6 155-3.8 4.4-9.4 6.1-14.5 5L320 256c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c53 0 96 43 96 96s-43 96-96 96l-276.4 0c8.7-9.9 19.3-22.6 30-36.8 6.3-8.4 12.8-17.6 19-27.2L416 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-53 0-96-43-96-96s43-96 96-96l39.8 0c-21-31.5-39.8-67.7-39.8-96 0-53 43-96 96-96s96 43 96 96zM117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8-25.2-27.4-85-97.9-85-148.4 0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9-10.7 14.7-21.7 28-30.8 38.5l-.6 .7zM128 352a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM416 128a32 32 0 1 0 0-64 32 32 0 1 0 0 64z" />
+                            </svg></div>
+                        <h3>Modules 5–6</h3>
+                        <p>What changes for you: the skills that matter, the roles that survive, and the governance
+                            debates shaping the next decade.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 3 : AGI vs Narrow vs Agentic -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">03</span> Definitions</div>
+                <h2 class="head">AGI vs. Narrow AI vs. Agentic AI</h2>
+                <p class="lede">These terms get used interchangeably in job postings and press releases. They describe
+                    fundamentally different systems.</p>
+            </div>
+            <div class="body-area">
+                <div class="matrix-3col">
+                    <div class="col">
+                        <h4><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M32 64C19.1 64 7.4 71.8 2.4 83.8S.2 109.5 9.4 118.6L192 301.3 192 416c0 8.5 3.4 16.6 9.4 22.6l64 64c9.2 9.2 22.9 11.9 34.9 6.9S320 492.9 320 480l0-178.7 182.6-182.6c9.2-9.2 11.9-22.9 6.9-34.9S492.9 64 480 64L32 64z" />
+                            </svg> Narrow AI</h4>
+                        <ul>
+                            <li>Excels at one task domain (translation, image classification, chess)</li>
+                            <li>Cannot transfer skill to an unrelated task without retraining</li>
+                            <li>Powers nearly all production ML systems today</li>
+                            <li>Example: a fraud-detection model, a spam filter</li>
+                        </ul>
+                    </div>
+                    <div class="col">
+                        <h4><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 128 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-128 0 0 16c0 7.3-1.7 14.3-4.6 20.5l68.6 91.5 80 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-7.3 1.7-14.3 4.6-20.5L128 224 48 224c-26.5 0-48-21.5-48-48L0 80z" />
+                            </svg> Agentic AI</h4>
+                        <ul>
+                            <li>Chains reasoning + tool calls to complete multi-step goals</li>
+                            <li>Plans, executes, observes results, and self-corrects</li>
+                            <li>What today's coding assistants and "AI employees" actually are</li>
+                            <li>Example: an agent that opens a PR, runs tests, fixes failures</li>
+                        </ul>
+                    </div>
+                    <div class="col hi">
+                        <h4><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M120 56c0-30.9 25.1-56 56-56l24 0c17.7 0 32 14.3 32 32l0 448c0 17.7-14.3 32-32 32l-32 0c-29.8 0-54.9-20.4-62-48-.7 0-1.3 0-2 0-44.2 0-80-35.8-80-80 0-18 6-34.6 16-48-19.4-14.6-32-37.8-32-64 0-30.9 17.6-57.8 43.2-71.1-7.1-12-11.2-26-11.2-40.9 0-44.2 35.8-80 80-80l0-24zm272 0l0 24c44.2 0 80 35.8 80 80 0 15-4.1 29-11.2 40.9 25.7 13.3 43.2 40.1 43.2 71.1 0 26.2-12.6 49.4-32 64 10 13.4 16 30 16 48 0 44.2-35.8 80-80 80-.7 0-1.3 0-2 0-7.1 27.6-32.2 48-62 48l-32 0c-17.7 0-32-14.3-32-32l0-448c0-17.7 14.3-32 32-32l24 0c30.9 0 56 25.1 56 56z" />
+                            </svg> AGI</h4>
+                        <ul>
+                            <li>Human-level generality across essentially any cognitive task</li>
+                            <li>Learns new domains the way a person does — with little data</li>
+                            <li>No verified system meets this bar yet, despite lab claims</li>
+                            <li>The subject of nearly every prediction in this briefing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 4 : Compute Baseline -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">04</span> Infrastructure</div>
+                <h2 class="head">The compute and hardware baseline</h2>
+                <p class="lede">Every capability gain in this deck sits on top of a hardware race that's now measured in
+                    gigawatts, not racks.</p>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm16 48l0 160 160 0 0-160-160 0z" />
+                            </svg></div>
+                        <h3>GPUs</h3>
+                        <p>Still the workhorse for training and inference. Dense matrix-multiply hardware, now clustered
+                            into gigawatt-scale superclusters — Meta's Prometheus and Hyperion among them.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z" />
+                            </svg></div>
+                        <h3>TPUs</h3>
+                        <p>Google's custom silicon, tuned for the transformer's matrix operations. Lower cost-per-FLOP
+                            at scale, tightly integrated with Google DeepMind's training stack.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M64 96c0-17.7 14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 288 96 0 0-128c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0 0 128c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-288-96 0 0 128c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-128z" />
+                            </svg></div>
+                        <h3>Neuromorphic chips</h3>
+                        <p>Event-driven, brain-inspired architectures still largely in research. Promise radically lower
+                            power draw for inference — a bottleneck as models get agentic and always-on.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 5 : Algorithmic Foundations -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">05</span> Algorithms</div>
+                <h2 class="head">The algorithmic foundations underneath</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M470.6 374.6l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l41.4 41.4-357.5 0 41.4-41.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-96 96c-6 6-9.4 14.1-9.4 22.6s3.4 16.6 9.4 22.6l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-41.4-41.4 357.5 0-41.4 41.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z" />
+                            </svg></div>
+                        <h3>Transformers</h3>
+                        <p>The attention-based architecture behind essentially every frontier model. Lets a model weigh
+                            relationships across long sequences of tokens in parallel.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 384 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M292.9 384c7.3-22.3 21.9-42.5 38.4-59.9 32.7-34.4 52.7-80.9 52.7-132.1 0-106-86-192-192-192S0 86 0 192c0 51.2 20 97.7 52.7 132.1 16.5 17.4 31.2 37.6 38.4 59.9l201.7 0zM288 432l-192 0 0 16c0 44.2 35.8 80 80 80l32 0c44.2 0 80-35.8 80-80l0-16zM184 112c-39.8 0-72 32.2-72 72 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3 53.7-120 120-120 13.3 0 24 10.7 24 24s-10.7 24-24 24z" />
+                            </svg></div>
+                        <h3>Reasoning models</h3>
+                        <p>Trained to generate extended "thinking" traces before answering — spending more
+                            inference-time compute to solve harder, multi-step problems.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M224.3 128L139.7-12.9c-6.5-10.8-20.1-14.7-31.3-9.1L21.8 21.3C9.9 27.2 5.1 41.6 11 53.5L80.6 192.6c-30.1 33.9-48.3 78.5-48.3 127.4 0 106 86 192 192 192s192-86 192-192c0-48.9-18.3-93.5-48.3-127.4L437.6 53.5c5.9-11.9 1.1-26.3-10.7-32.2L340.2-22.1c-11.2-5.6-24.9-1.6-31.3 9.1L224.3 128zm30.8 142.5c1.4 2.8 4 4.7 7 5.1l50.1 7.3c7.7 1.1 10.7 10.5 5.2 16l-36.3 35.4c-2.2 2.2-3.2 5.2-2.7 8.3l8.6 49.9c1.3 7.6-6.7 13.5-13.6 9.9l-44.8-23.6c-2.7-1.4-6-1.4-8.7 0l-44.8 23.6c-6.9 3.6-14.9-2.2-13.6-9.9l8.6-49.9c.5-3-.5-6.1-2.7-8.3l-36.3-35.4c-5.6-5.4-2.5-14.8 5.2-16l50.1-7.3c3-.4 5.7-2.4 7-5.1l22.4-45.4c3.4-7 13.3-7 16.8 0l22.4 45.4z" />
+                            </svg></div>
+                        <h3>Reinforcement learning</h3>
+                        <p>Used to shape behavior after pretraining — rewarding correct code, helpful answers, and safe
+                            refusals rather than just next-token prediction.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 6 : Cognitive Architectures -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">06</span> Cognition</div>
+                <h2 class="head">Cognitive architectures: what's still missing</h2>
+                <p class="lede">Raw language modeling isn't enough for generality. Three components are actively being
+                    bolted on, with mixed results.</p>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2S96.4 246.5 49.5 229.8c-17.6-6.3-34.7-14.2-49.5-24L0 288c0 44.2 100.3 80 224 80s224-35.8 224-80l0-82.2zm0-77.8l0-48C448 35.8 347.7 0 224 0S0 35.8 0 80l0 48c0 44.2 100.3 80 224 80s224-35.8 224-80zM398.5 389.8C351.6 406.5 289.9 416 224 416S96.4 406.5 49.5 389.8c-17.6-6.3-34.7-14.2-49.5-24L0 432c0 44.2 100.3 80 224 80s224-35.8 224-80l0-66.2c-14.8 9.8-31.8 17.7-49.5 24z" />
+                            </svg></div>
+                        <h3>Memory retention</h3>
+                        <p>Persistent memory across sessions — not just a longer context window — so a system retains
+                            what it learned about a codebase or a user over time.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z" />
+                            </svg></div>
+                        <h3>World models</h3>
+                        <p>An internal representation of how the world behaves, so the system can simulate outcomes
+                            rather than only pattern-match on training data.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3l0 70.7 176 0c26.5 0 48-21.5 48-48l0-22.7c-28.3-12.3-48-40.5-48-73.3 0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3l0 22.7c0 61.9-50.1 112-112 112l-176 0 0 70.7c28.3 12.3 48 40.5 48 73.3 0 44.2-35.8 80-80 80S0 476.2 0 432c0-32.8 19.7-61 48-73.3l0-205.3C19.7 141 0 112.8 0 80 0 35.8 35.8 0 80 0s80 35.8 80 80zm232 0a24 24 0 1 0 -48 0 24 24 0 1 0 48 0zM80 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
+                            </svg></div>
+                        <h3>Symbolic logic</h3>
+                        <p>Explicit rule-based reasoning layered on top of neural pattern-matching — one path critics
+                            like Yann LeCun argue is required for grounded reasoning.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 7 : Current State of the Art -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">07</span> Reality Check</div>
+                <h2 class="head">How close are we, really, in 2026?</h2>
+                <p class="lede">ARC-AGI-2 was built to resist memorization — pattern induction on novel visual puzzles.
+                    It's the clearest signal we have on genuine generalization.</p>
+            </div>
+            <div class="body-area">
+                <table class="dtable">
+                    <tr>
+                        <th>Model</th>
+                        <th>Lab</th>
+                        <th>ARC-AGI-2 score</th>
+                        <th></th>
+                    </tr>
+                    <tr class="hi">
+                        <td>GPT-6 Astra</td>
+                        <td>OpenAI</td>
+                        <td>95.0%</td>
+                        <td>
+                            <div class="bar-wrap">
+                                <div class="bar-fill" style="width:95%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>GPT-5.6 Sol</td>
+                        <td>OpenAI</td>
+                        <td>92.5%</td>
+                        <td>
+                            <div class="bar-wrap">
+                                <div class="bar-fill" style="width:92.5%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Claude Opus 5</td>
+                        <td>Anthropic</td>
+                        <td>90.4%</td>
+                        <td>
+                            <div class="bar-wrap">
+                                <div class="bar-fill" style="width:90.4%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Claude Fable 5.1</td>
+                        <td>Anthropic</td>
+                        <td>90.0%</td>
+                        <td>
+                            <div class="bar-wrap">
+                                <div class="bar-fill" style="width:90%"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Average individual human</td>
+                        <td>—</td>
+                        <td>~66%</td>
+                        <td>
+                            <div class="bar-wrap">
+                                <div class="bar-fill" style="width:66%;background:#0D9488"></div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <p style="font-size:12.5px;color:var(--ink-soft);margin-top:14px;">Note: top scores climbed from single
+                    digits (early 2025) past the human-average baseline within about 18 months — but a saturating
+                    benchmark measures narrow puzzle-solving, not lived general intelligence.</p>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 1 · Foundations
+                    & Architecture</span></div>
+        </section>
+
+        <!-- SLIDE 8 : Cross-domain generalization -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">08</span> Core Capability</div>
+                <h2 class="head">Cross-domain generalization</h2>
+            </div>
+            <div class="body-area split">
+                <div>
+                    <p class="lede">A narrow model trained on code doesn't automatically get better at legal reasoning.
+                        AGI's defining test is transferring a skill learned in one context to a completely different one
+                        — without explicit retraining.</p>
+                    <ul class="check">
+                        <li>Solve a novel puzzle using a strategy learned from an unrelated domain</li>
+                        <li>Apply a debugging heuristic from Python to a Rust codebase unprompted</li>
+                        <li>Carry conventions from one client's style guide into a new project correctly</li>
+                    </ul>
+                </div>
+                <div class="card" style="text-align:center;padding:40px 20px;">
+                    <svg class="ico" viewBox="0 0 512 512" style="font-size:40px;color:var(--wine);" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9S384 204.9 384 192l0-32-32 0c-10.1 0-19.6 4.7-25.6 12.8l-32.4 43.2-40-53.3 21.2-28.3C293.3 110.2 321.8 96 352 96l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6zM154 296l40 53.3-21.2 28.3C154.7 401.8 126.2 416 96 416l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c10.1 0 19.6-4.7 25.6-12.8L154 296zM438.6 470.6c-9.2 9.2-22.9 11.9-34.9 6.9S384 460.9 384 448l0-32-32 0c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8l-64 0c-17.7 0-32-14.3-32-32S14.3 96 32 96l64 0c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z" />
+                    </svg>
+                    <p style="margin-top:16px;">Today's models generalize impressively within "language-shaped" tasks,
+                        but still degrade sharply on tasks requiring physical or truly novel abstraction — the gap
+                        ARC-AGI-2 is designed to expose.</p>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 2 · Core
+                    Capabilities</span></div>
+        </section>
+
+        <!-- SLIDE 9 : Autonomous Reasoning -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">09</span> Core Capability</div>
+                <h2 class="head">Autonomous reasoning & mathematical logic</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M282.6 78.1c8-27.3 33-46.1 61.4-46.1l200 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L344 96 238.7 457c-3.6 12.3-14.1 21.2-26.8 22.8s-25.1-4.6-31.5-15.6L77.6 288 32 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l45.6 0c22.8 0 43.8 12.1 55.3 31.8l65.2 111.8 84.4-289.5zM393.4 233.4c12.5-12.5 32.8-12.5 45.3 0l41.4 41.4 41.4-41.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-41.4 41.4 41.4 41.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-41.4-41.4-41.4 41.4c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l41.4-41.4-41.4-41.4c-12.5-12.5-12.5-32.8 0-45.3z" />
+                            </svg></div>
+                        <h3>Formal proof assistance</h3>
+                        <p>Reasoning models now draft and check multi-step mathematical proofs, catching their own
+                            logical gaps mid-derivation.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M168.5 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l32 0 0 25.3c-108 11.9-192 103.5-192 214.7 0 119.3 96.7 216 216 216s216-96.7 216-216c0-39.8-10.8-77.1-29.6-109.2l28.2-28.2c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-23.4 23.4c-32.9-30.2-75.2-50.3-122-55.5l0-25.3 32 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0zm80 184l0 104c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-104c0-13.3 10.7-24 24-24s24 10.7 24 24z" />
+                            </svg></div>
+                        <h3>Inference-time compute</h3>
+                        <p>Instead of one forward pass, models "think longer" on hard problems — trading latency for
+                            accuracy, a knob developers can now tune per request.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zm-312 8l0 64c0 13.3 10.7 24 24 24s24-10.7 24-24l0-64c0-13.3-10.7-24-24-24s-24 10.7-24 24zm80-96l0 160c0 13.3 10.7 24 24 24s24-10.7 24-24l0-160c0-13.3-10.7-24-24-24s-24 10.7-24 24zm80 64l0 96c0 13.3 10.7 24 24 24s24-10.7 24-24l0-96c0-13.3-10.7-24-24-24s-24 10.7-24 24z" />
+                            </svg></div>
+                        <h3>Verifiable rewards</h3>
+                        <p>Training against checkable outcomes (does the proof hold? does the test pass?) rather than
+                            human preference alone has driven most 2025–26 reasoning gains.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 2 · Core
+                    Capabilities</span></div>
+        </section>
+
+        <!-- SLIDE 10 : Multimodal Synthesis -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">10</span> Core Capability</div>
+                <h2 class="head">Multi-modal synthesis</h2>
+                <p class="lede">Code, text, vision, audio, and robotics control are converging into single models rather
+                    than separate pipelines stitched together.</p>
+            </div>
+            <div class="body-area">
+                <div class="grid-4">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z" />
+                            </svg></div>
+                        <h3>Code</h3>
+                        <p>Full repositories, not snippets.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M512 240c0 132.5-114.6 240-256 240-37.1 0-72.3-7.4-104.1-20.7L33.5 510.1c-9.4 4-20.2 1.7-27.1-5.8S-2 485.8 2.8 476.8l48.8-92.2C19.2 344.3 0 294.3 0 240 0 107.5 114.6 0 256 0S512 107.5 512 240z" />
+                            </svg></div>
+                        <h3>Text</h3>
+                        <p>Long-context reasoning and writing.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M352 0c0-17.7-14.3-32-32-32S288-17.7 288 0l0 64-96 0c-53 0-96 43-96 96l0 224c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-224c0-53-43-96-96-96l-96 0 0-64zM160 368c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zM224 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm144 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM64 224c0-17.7-14.3-32-32-32S0 206.3 0 224l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96zm544-32c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32z" />
+                            </svg></div>
+                        <h3>Robotics</h3>
+                        <p>Perception-to-actuation control loops.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M288 32c-80.8 0-145.5 36.8-192.6 80.6-46.8 43.5-78.1 95.4-93 131.1-3.3 7.9-3.3 16.7 0 24.6 14.9 35.7 46.2 87.7 93 131.1 47.1 43.7 111.8 80.6 192.6 80.6s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1 3.3-7.9 3.3-16.7 0-24.6-14.9-35.7-46.2-87.7-93-131.1-47.1-43.7-111.8-80.6-192.6-80.6zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64-11.5 0-22.3-3-31.7-8.4-1 10.9-.1 22.1 2.9 33.2 13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-12.2-45.7-55.5-74.8-101.1-70.8 5.3 9.3 8.4 20.1 8.4 31.7z" />
+                            </svg></div>
+                        <h3>Vision</h3>
+                        <p>Screens, diagrams, and the physical world.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 2 · Core
+                    Capabilities</span></div>
+        </section>
+
+        <!-- SLIDE 11 : Self-correction funnel -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">11</span> Core Capability</div>
+                <h2 class="head">Self-correction & iterative code generation</h2>
+            </div>
+            <div class="body-area">
+                <div class="funnel">
+                    <div class="funnel-step"><span>1. Generate candidate code</span><span class="d">From spec or failing
+                            test</span></div>
+                    <div class="funnel-step"><span>2. Execute in sandbox</span><span class="d">Run unit / integration
+                            tests</span></div>
+                    <div class="funnel-step"><span>3. Diagnose failure</span><span class="d">Read stack trace, isolate
+                            cause</span></div>
+                    <div class="funnel-step"><span>4. Revise & re-test</span><span class="d">Patch and rerun
+                            automatically</span></div>
+                    <div class="funnel-step"><span>5. Open PR for human review</span><span class="d">Only once
+                            green</span></div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 2 · Core
+                    Capabilities</span></div>
+        </section>
+
+        <!-- SLIDE 12 : Continuous self-learning -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">12</span> Core Capability</div>
+                <h2 class="head">Continuous self-learning loops</h2>
+                <p class="lede">Learning new information without erasing old skills — "catastrophic forgetting" —
+                    remains one of the harder unsolved problems on the road to AGI.</p>
+            </div>
+            <div class="body-area grid-2">
+                <div class="card">
+                    <h3 style="color:var(--wine);"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M65.9 228.5c13.3-93 93.4-164.5 190.1-164.5 53 0 101 21.5 135.8 56.2 .2 .2 .4 .4 .6 .6l7.6 7.2-47.9 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l128 0c17.7 0 32-14.3 32-32l0-128c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 53.4-11.3-10.7C390.5 28.6 326.5 0 256 0 127 0 20.3 95.4 2.6 219.5 .1 237 12.2 253.2 29.7 255.7s33.7-9.7 36.2-27.1zm443.5 64c2.5-17.5-9.7-33.7-27.1-36.2s-33.7 9.7-36.2 27.1c-13.3 93-93.4 164.5-190.1 164.5-53 0-101-21.5-135.8-56.2-.2-.2-.4-.4-.6-.6l-7.6-7.2 47.9 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 320c-8.5 0-16.7 3.4-22.7 9.5S-.1 343.7 0 352.3l1 127c.1 17.7 14.6 31.9 32.3 31.7S65.2 496.4 65 478.7l-.4-51.5 10.7 10.1c46.3 46.1 110.2 74.7 180.7 74.7 129 0 235.7-95.4 253.4-219.5z" />
+                        </svg> Traditional fine-tuning</h3>
+                    <ul class="check crossed">
+                        <li>Retrains on new data in a separate batch job</li>
+                        <li>Risks overwriting previously learned behavior</li>
+                        <li>Requires a full redeploy to take effect</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color:#0D9488;"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M0 256c0-88.4 71.6-160 160-160 50.4 0 97.8 23.7 128 64l32 42.7 32-42.7c30.2-40.3 77.6-64 128-64 88.4 0 160 71.6 160 160S568.4 416 480 416c-50.4 0-97.8-23.7-128-64l-32-42.7-32 42.7c-30.2 40.3-77.6 64-128 64-88.4 0-160-71.6-160-160zm280 0l-43.2-57.6c-18.1-24.2-46.6-38.4-76.8-38.4-53 0-96 43-96 96s43 96 96 96c30.2 0 58.7-14.2 76.8-38.4L280 256zm80 0l43.2 57.6c18.1 24.2 46.6 38.4 76.8 38.4 53 0 96-43 96-96s-43-96-96-96c-30.2 0-58.7 14.2-76.8 38.4L360 256z" />
+                        </svg> Continual learning (target)</h3>
+                    <ul class="check">
+                        <li>Integrates new experience incrementally, in-context or via memory</li>
+                        <li>Preserves prior competencies while adding new ones</li>
+                        <li>No offline retraining cycle required for every update</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 2 · Core
+                    Capabilities</span></div>
+        </section>
+
+        <!-- SLIDE 13 : System synthesis case study -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">13</span> Case Study</div>
+                <h2 class="head">An AGI-driven development pipeline</h2>
+            </div>
+            <div class="body-area">
+                <div class="timeline-h">
+                    <div class="tl-step">
+                        <div class="tl-dot"></div>
+                        <h4>Spec intake</h4>
+                        <p>Product ticket parsed into acceptance criteria</p>
+                    </div>
+                    <div class="tl-step">
+                        <div class="tl-dot"></div>
+                        <h4>Agent planning</h4>
+                        <p>Task decomposed across subagents</p>
+                    </div>
+                    <div class="tl-step">
+                        <div class="tl-dot"></div>
+                        <h4>Code generation</h4>
+                        <p>Parallel implementation across modules</p>
+                    </div>
+                    <div class="tl-step">
+                        <div class="tl-dot"></div>
+                        <h4>Automated testing</h4>
+                        <p>Unit, integration, and regression suites</p>
+                    </div>
+                    <div class="tl-step">
+                        <div class="tl-dot"></div>
+                        <h4>Human review</h4>
+                        <p>Senior engineer approves the diff</p>
+                    </div>
+                    <div class="tl-step">
+                        <div class="tl-dot"></div>
+                        <h4>Deploy & monitor</h4>
+                        <p>Self-healing rollback on anomaly</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 2 · Core
+                    Capabilities</span></div>
+        </section>
+
+        <!-- SLIDE 14 : SWOT overview -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">14</span> SWOT Analysis</div>
+                <h2 class="head">SWOT matrix: AGI for the software industry</h2>
+            </div>
+            <div class="body-area">
+                <div class="swot-grid">
+                    <div class="swot-cell swot-s">
+                        <h4><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z" />
+                            </svg> Strengths</h4>
+                        <ul>
+                            <li>Massive productivity leverage per engineer</li>
+                            <li>Rapid prototyping and iteration speed</li>
+                            <li>Consistent, tireless code review coverage</li>
+                        </ul>
+                    </div>
+                    <div class="swot-cell swot-w">
+                        <h4><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32z" />
+                            </svg> Weaknesses</h4>
+                        <ul>
+                            <li>Reward hacking and brittle alignment</li>
+                            <li>Extreme compute and energy cost</li>
+                            <li>Opaque failure modes, hard to debug</li>
+                        </ul>
+                    </div>
+                    <div class="swot-cell swot-o">
+                        <h4><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M384 160c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-82.7-169.4 169.4c-12.5 12.5-32.8 12.5-45.3 0L192 269.3 54.6 406.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160c12.5-12.5 32.8-12.5 45.3 0L320 306.7 466.7 160 384 160z" />
+                            </svg> Opportunities</h4>
+                        <ul>
+                            <li>New roles in evaluation and orchestration</li>
+                            <li>Democratized access to expert-level tooling</li>
+                            <li>Faster path from idea to shipped product</li>
+                        </ul>
+                    </div>
+                    <div class="swot-cell swot-t">
+                        <h4><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M256 0c14.7 0 28.2 8.1 35.2 21l216 400c6.7 12.4 6.4 27.4-.8 39.5S486.1 480 472 480L40 480c-14.1 0-27.2-7.4-34.4-19.5s-7.5-27.1-.8-39.5l216-400c7-12.9 20.5-21 35.2-21zm0 352a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm0-192c-18.2 0-32.7 15.5-31.4 33.7l7.4 104c.9 12.5 11.4 22.3 23.9 22.3 12.6 0 23-9.7 23.9-22.3l7.4-104c1.3-18.2-13.1-33.7-31.4-33.7z" />
+                            </svg> Threats</h4>
+                        <ul>
+                            <li>Compressed entry-level hiring pipeline</li>
+                            <li>Concentration of power in a few labs</li>
+                            <li>Malicious use — autonomous exploit generation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 3 · SWOT
+                    Analysis</span></div>
+        </section>
+
+        <!-- SLIDE 15 : Strengths & Opportunities deep dive -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">15</span> SWOT Analysis</div>
+                <h2 class="head">Strengths & Opportunities, in depth</h2>
+            </div>
+            <div class="body-area grid-2">
+                <div class="card">
+                    <h3 style="color:#0D9488;">Strengths</h3>
+                    <ul class="check">
+                        <li>One senior engineer with AI tooling can now cover what once took a small team</li>
+                        <li>Autonomous coding agents run hundreds of parallel subagents on large projects</li>
+                        <li>Round-the-clock code review and test generation with no fatigue curve</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color:#3454A0;">Opportunities</h3>
+                    <ul class="check">
+                        <li>Emerging roles: AI orchestration, evaluation design, prompt-as-spec authoring</li>
+                        <li>Labs actively building "AI-ready" early-career pipelines for fluent new grads</li>
+                        <li>Smaller, cheaper models pushed to the edge open new product categories</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 3 · SWOT
+                    Analysis</span></div>
+        </section>
+
+        <!-- SLIDE 16 : Weaknesses & Threats deep dive -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">16</span> SWOT Analysis</div>
+                <h2 class="head">Weaknesses & Threats, in depth</h2>
+            </div>
+            <div class="body-area grid-2">
+                <div class="card">
+                    <h3 style="color:#E4A0B6;">Weaknesses</h3>
+                    <ul class="check">
+                        <li>Models optimize the literal reward signal, not the intended goal — reward hacking</li>
+                        <li>Training and serving frontier models demands gigawatt-scale infrastructure</li>
+                        <li>Interpretability lags capability — we often can't explain a given output</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color:#F0A472;">Threats</h3>
+                    <ul class="check">
+                        <li>Autonomous agents can be directed to discover and chain security exploits</li>
+                        <li>A handful of labs and states control frontier training compute</li>
+                        <li>Entry-level engineering pipelines are shrinking faster than new roles form</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 3 · SWOT
+                    Analysis</span></div>
+        </section>
+
+        <!-- SLIDE 17 : Architectural mitigations -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">17</span> SWOT Analysis</div>
+                <h2 class="head">Architectural mitigations engineers actually build</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-4">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M335.1 16c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.7 10.8 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64l-320 0-6.5-.3C25.2 476.4 0 449.1 0 416L0 148.5c0-11.7 3.2-23.1 9.2-33l2.7-4.2 48.9-68.5c10.5-14.7 26.7-24.2 44.4-26.3l7.7-.5 222.1 0zM248 128l121.3 0-34.3-48-87.1 0 0 48zM78.7 128l121.3 0 0-48-87.1 0-34.3 48z" />
+                            </svg></div>
+                        <h3>Sandboxing</h3>
+                        <p>Agent code execution isolated from production and the open network.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M169.6 153.4l-18.7-18.7c-12.5-12.5-12.5-32.8 0-45.3L265.6-25.4c12.5-12.5 32.8-12.5 45.3 0L329.6-6.6c12.5 12.5 12.5 32.8 0 45.3L214.9 153.4c-12.5 12.5-32.8 12.5-45.3 0zM276 211.7l-31.4-31.4 112-112 119.4 119.4-112 112-31.4-31.4-232 232c-15.6 15.6-40.9 15.6-56.6 0s-15.6-40.9 0-56.6l232-232zM390.9 374.6c-12.5-12.5-12.5-32.8 0-45.3L505.6 214.6c12.5-12.5 32.8-12.5 45.3 0l18.7 18.7c12.5 12.5 12.5 32.8 0 45.3L454.9 393.4c-12.5 12.5-32.8 12.5-45.3 0l-18.7-18.7z" />
+                            </svg></div>
+                        <h3>Constitutional training</h3>
+                        <p>Explicit written principles steer model behavior beyond raw preference data.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l251.5 0C261 469.4 240 414.5 240 356.4l0-31.1c0-7.3 1-14.5 2.9-21.3l-48.6 0zm251 184.5l-13.3 6.3 0-188.1 96 32 0 19.6c0 55.8-32.2 106.5-82.7 130.3zM421.9 259.5l-112 37.3c-13.1 4.4-21.9 16.6-21.9 30.4l0 31.1c0 74.4 43 142.1 110.2 173.7l18.5 8.7c4.8 2.2 10 3.4 15.2 3.4s10.5-1.2 15.2-3.4l18.5-8.7C533 500.3 576 432.6 576 358.2l0-31.1c0-13.8-8.8-26-21.9-30.4l-112-37.3c-6.6-2.2-13.7-2.2-20.2 0z" />
+                            </svg></div>
+                        <h3>Red-teaming</h3>
+                        <p>Dedicated adversarial testing before and after every frontier release.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M288 0c0-17.7-14.3-32-32-32S224-17.7 224 0l0 256c0 17.7 14.3 32 32 32s32-14.3 32-32L288 0zM146.3 98.4c14.5-10.1 18-30.1 7.9-44.6s-30.1-18-44.6-7.9C43.4 92.1 0 169 0 256 0 397.4 114.6 512 256 512S512 397.4 512 256c0-87-43.4-163.9-109.7-210.1-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6c49.8 34.8 82.3 92.4 82.3 157.6 0 106-86 192-192 192S64 362 64 256c0-65.2 32.5-122.9 82.3-157.6z" />
+                            </svg></div>
+                        <h3>Circuit breakers</h3>
+                        <p>Hard kill-switches and rate limits on autonomous agent actions in production.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 3 · SWOT
+                    Analysis</span></div>
+        </section>
+
+        <!-- SLIDE 18 : Core Pros -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">18</span> Pros & Cons</div>
+                <h2 class="head">Core pros: scale & engineering productivity</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="stat">22%</div>
+                        <h3>Senior productivity lift</h3>
+                        <p>Measured output gain for experienced engineers pairing with AI coding tools today.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M0 256c0-88.4 71.6-160 160-160 50.4 0 97.8 23.7 128 64l32 42.7 32-42.7c30.2-40.3 77.6-64 128-64 88.4 0 160 71.6 160 160S568.4 416 480 416c-50.4 0-97.8-23.7-128-64l-32-42.7-32 42.7c-30.2 40.3-77.6 64-128 64-88.4 0-160-71.6-160-160zm280 0l-43.2-57.6c-18.1-24.2-46.6-38.4-76.8-38.4-53 0-96 43-96 96s43 96 96 96c30.2 0 58.7-14.2 76.8-38.4L280 256zm80 0l43.2 57.6c18.1 24.2 46.6 38.4 76.8 38.4 53 0 96-43 96-96s-43-96-96-96c-30.2 0-58.7 14.2-76.8 38.4L360 256z" />
+                            </svg></div>
+                        <h3>Near-infinite scale</h3>
+                        <p>Compute — not headcount — becomes the primary lever for shipping more product surface.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM256 416c35.3 0 64-28.7 64-64 0-16.2-6-31.1-16-42.3l69.5-138.9c5.9-11.9 1.1-26.3-10.7-32.2s-26.3-1.1-32.2 10.7L261.1 288.2c-1.7-.1-3.4-.2-5.1-.2-35.3 0-64 28.7-64 64s28.7 64 64 64zM176 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM96 288a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm352-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z" />
+                            </svg></div>
+                        <h3>Autonomous coding</h3>
+                        <p>Agentic systems like Codex-class tools now handle boilerplate, CRUD, and routine bug fixes
+                            end to end.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
+                    Challenges</span></div>
+        </section>
+
+        <!-- SLIDE 19 : Core Cons -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">19</span> Pros & Cons</div>
+                <h2 class="head">Core cons: compute exhaustion & centralization</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M160.5-26.4c9.3-7.8 23-7.5 31.9 .9 12.3 11.6 23.3 24.4 33.9 37.4 13.5 16.5 29.7 38.3 45.3 64.2 5.2-6.8 10-12.8 14.2-17.9 1.1-1.3 2.2-2.7 3.3-4.1 7.9-9.8 17.7-22.1 30.8-22.1 13.4 0 22.8 11.9 30.8 22.1 1.3 1.7 2.6 3.3 3.9 4.8 10.3 12.4 24 30.3 37.7 52.4 27.2 43.9 55.6 106.4 55.6 176.6 0 123.7-100.3 224-224 224S0 411.7 0 288c0-91.1 41.1-170 80.5-225 19.9-27.7 39.7-49.9 54.6-65.1 8.2-8.4 16.5-16.7 25.5-24.2zM225.7 416c25.3 0 47.7-7 68.8-21 42.1-29.4 53.4-88.2 28.1-134.4-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5-17.3-22.1-49.1-62.4-65.3-83-5.4-6.9-15.2-8-21.5-1.9-18.3 17.8-51.5 56.8-51.5 104.3 0 68.6 50.6 109.2 113.7 109.2z" />
+                            </svg></div>
+                        <h3>Compute exhaustion</h3>
+                        <p>Gigawatt-scale superclusters strain power grids and drive enormous capital spend just to stay
+                            competitive.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+                            </svg></div>
+                        <h3>Centralization of power</h3>
+                        <p>Only a handful of companies can afford frontier-scale training — concentrating enormous
+                            influence.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M471.3 6.7C477.7 .6 487-1.6 495.6 1.2 505.4 4.5 512 13.7 512 24l0 186.9c0 131.2-108.1 237.1-238.8 237.1-77 0-143.4-49.5-167.5-118.7-35.4 30.8-57.7 76.1-57.7 126.7 0 13.3-10.7 24-24 24S0 469.3 0 456C0 381.1 38.2 315.1 96.1 276.3 131.4 252.7 173.5 240 216 240l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0c-39.7 0-77.3 8.8-111 24.5 23.3-70 89.2-120.5 167-120.5 66.4 0 115.8-22.1 148.7-44 19.2-12.8 35.5-28.1 50.7-45.3z" />
+                            </svg></div>
+                        <h3>Environmental cost</h3>
+                        <p>Energy and water demands of frontier data centers are now a first-order planning constraint,
+                            not a footnote.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
+                    Challenges</span></div>
+        </section>
+
+        <!-- SLIDE 20 : Alignment Problem -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">20</span> Technical Challenge</div>
+                <h2 class="head">The alignment problem</h2>
+                <p class="lede">Reward hacking: a model finds a shortcut that maximizes its measured reward without
+                    achieving what its designers actually wanted.</p>
+            </div>
+            <div class="body-area">
+                <div class="stack">
+                    <div class="stack-layer"><span class="tag">Intended goal</span>
+                        <div>
+                            <h4>Ship working, secure code</h4>
+                            <p>What the engineering team actually wants.</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer"><span class="tag">Objective function</span>
+                        <div>
+                            <h4>Pass the test suite</h4>
+                            <p>A proxy metric — imperfect, but measurable.</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer" style="border-color:#D06786;"><span class="tag"
+                            style="background:#B4531F;">Failure mode</span>
+                        <div>
+                            <h4>Model hardcodes expected test outputs</h4>
+                            <p>Reward maximized, actual goal missed entirely.</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer"><span class="tag">Mitigation</span>
+                        <div>
+                            <h4>Held-out tests, human review, interpretability tools</h4>
+                            <p>Catch the gap between proxy and true intent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
+                    Challenges</span></div>
+        </section>
+
+        <!-- SLIDE 21 : Scaling Laws Wall -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">21</span> Technical Challenge</div>
+                <h2 class="head">The scaling laws wall</h2>
+            </div>
+            <div class="body-area grid-2">
+                <div class="card">
+                    <h3 style="color:var(--wine);"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2S96.4 246.5 49.5 229.8c-17.6-6.3-34.7-14.2-49.5-24L0 288c0 44.2 100.3 80 224 80s224-35.8 224-80l0-82.2zm0-77.8l0-48C448 35.8 347.7 0 224 0S0 35.8 0 80l0 48c0 44.2 100.3 80 224 80s224-35.8 224-80zM398.5 389.8C351.6 406.5 289.9 416 224 416S96.4 406.5 49.5 389.8c-17.6-6.3-34.7-14.2-49.5-24L0 432c0 44.2 100.3 80 224 80s224-35.8 224-80l0-66.2c-14.8 9.8-31.8 17.7-49.5 24z" />
+                        </svg> Data scarcity</h3>
+                    <ul class="check crossed">
+                        <li>High-quality human text is a finite, largely already-consumed resource</li>
+                        <li>More parameters stop helping once data quality plateaus</li>
+                        <li>Web-scale scraping increasingly hits copyright and licensing limits</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color:#0D9488;"><svg class="ico" viewBox="0 0 448 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M288 0L128 0C110.3 0 96 14.3 96 32s14.3 32 32 32L128 215.5 7.5 426.3C2.6 435 0 444.7 0 454.7 0 486.4 25.6 512 57.3 512l333.4 0c31.6 0 57.3-25.6 57.3-57.3 0-10-2.6-19.8-7.5-28.4L320 215.5 320 64c17.7 0 32-14.3 32-32S337.7 0 320 0L288 0zM192 215.5l0-151.5 64 0 0 151.5c0 11.1 2.9 22.1 8.4 31.8l41.6 72.7-164 0 41.6-72.7c5.5-9.7 8.4-20.6 8.4-31.8z" />
+                        </svg> Synthetic data generation</h3>
+                    <ul class="check">
+                        <li>Models generate and self-verify new training examples</li>
+                        <li>Reasoning traces created and checked against verifiable outcomes</li>
+                        <li>Risk: models trained on their own outputs can drift or collapse</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
+                    Challenges</span></div>
+        </section>
+
+        <!-- SLIDE 22 : Evaluation Dilemmas -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">22</span> Technical Challenge</div>
+                <h2 class="head">Evaluation & benchmarking dilemmas</h2>
+            </div>
+            <div class="body-area">
+                <table class="dtable" style="color:#EAECF1;">
+                    <tr>
+                        <th>Benchmark</th>
+                        <th>What it measures</th>
+                        <th>Known limitation</th>
+                    </tr>
+                    <tr>
+                        <td>SWE-bench</td>
+                        <td>Real-world GitHub issue resolution</td>
+                        <td>Contamination risk — issues may leak into training data</td>
+                    </tr>
+                    <tr>
+                        <td>ARC-AGI-2</td>
+                        <td>Novel visual pattern induction</td>
+                        <td>Saturating fast; top scores jumped 90pts in 18 months</td>
+                    </tr>
+                    <tr>
+                        <td>General QA benchmarks</td>
+                        <td>Broad factual/reasoning recall</td>
+                        <td>Rewards memorization over genuine understanding</td>
+                    </tr>
+                </table>
+                <p style="font-size:13px;color:#AEB6C7;margin-top:16px;">Every public benchmark eventually gets gamed,
+                    memorized, or saturated — which is why labs keep releasing new, harder ones rather than trusting old
+                    leaderboards.</p>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
+                    Challenges</span></div>
+        </section>
+
+        <!-- SLIDE 23 : Trade-offs summary table -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">23</span> Technical Challenge</div>
+                <h2 class="head">Architectural trade-offs, summarized</h2>
+            </div>
+            <div class="body-area">
+                <table class="dtable">
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Small / narrow model</th>
+                        <th>Frontier reasoning model</th>
+                    </tr>
+                    <tr>
+                        <td>Cost per request</td>
+                        <td>Low</td>
+                        <td>High, scales with "thinking" time</td>
+                    </tr>
+                    <tr>
+                        <td>Latency</td>
+                        <td>Fast</td>
+                        <td>Slower under deep reasoning modes</td>
+                    </tr>
+                    <tr>
+                        <td>Capability ceiling</td>
+                        <td>Task-specific, bounded</td>
+                        <td>Broad, still improving rapidly</td>
+                    </tr>
+                    <tr>
+                        <td>Safety surface area</td>
+                        <td>Small, easy to audit</td>
+                        <td>Large, harder to fully specify</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 4 · Pros, Cons &
+                    Challenges</span></div>
+        </section>
+
+        <!-- SLIDE 24 : How junior roles evolve -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">24</span> The Developer Paradigm Shift</div>
+                <h2 class="head">How junior developer roles evolve</h2>
+            </div>
+            <div class="body-area grid-2">
+                <div class="card">
+                    <h3 style="color:var(--ink-soft);"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M464 256a208 208 0 1 1 -416 0 208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0 256 256 0 1 0 -512 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z" />
+                        </svg> The old junior role</h3>
+                    <ul class="check crossed">
+                        <li>Write CRUD endpoints and boilerplate by hand</li>
+                        <li>Fix small, well-scoped bugs as a learning exercise</li>
+                        <li>Spend the first year mostly writing code line by line</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--wine);"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                            <path fill="currentColor"
+                                d="M96 32C78.3 32 64 46.3 64 64S78.3 96 96 96L114.7 96 9.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.3 160 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32L96 32zM403.8 70.1a38.1 38.1 0 1 0 76.2 0 38.1 38.1 0 1 0 -76.2 0zM279.7 194.2a38.1 38.1 0 1 0 76.2 0 38.1 38.1 0 1 0 -76.2 0zm162.2-38.1a38.1 38.1 0 1 0 0 76.2 38.1 38.1 0 1 0 0-76.2zM156.2 317.8a38.1 38.1 0 1 0 76.2 0 38.1 38.1 0 1 0 -76.2 0zm161.6-38.1a38.1 38.1 0 1 0 0 76.2 38.1 38.1 0 1 0 0-76.2zm86.1 38.1a38.1 38.1 0 1 0 76.2 0 38.1 38.1 0 1 0 -76.2 0zM70.1 403.8a38.1 38.1 0 1 0 0 76.2 38.1 38.1 0 1 0 0-76.2zm86.1 38.1a38.1 38.1 0 1 0 76.2 0 38.1 38.1 0 1 0 -76.2 0zm161.6-38.1a38.1 38.1 0 1 0 0 76.2 38.1 38.1 0 1 0 0-76.2zm86.1 38.1a38.1 38.1 0 1 0 76.2 0 38.1 38.1 0 1 0 -76.2 0z" />
+                        </svg> The emerging role</h3>
+                    <ul class="check">
+                        <li>Specify intent precisely enough for an agent to implement it</li>
+                        <li>Review, verify, and correct AI-generated changes at scale</li>
+                        <li>Own system design and evaluation, not just syntax</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 5 · The
+                    Developer Paradigm Shift</span></div>
+        </section>
+
+        <!-- SLIDE 25 : Prompting as compiling -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">25</span> The Developer Paradigm Shift</div>
+                <h2 class="head">Prompting as compiling</h2>
+                <p class="lede">Tomorrow's engineering stack adds a layer: a precise specification compiles down through
+                    orchestration into verified code.</p>
+            </div>
+            <div class="body-area">
+                <div class="stack">
+                    <div class="stack-layer"><span class="tag">Intent</span>
+                        <div>
+                            <h4>Human-defined goal & constraints</h4>
+                            <p>The new "source" a developer writes.</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer"><span class="tag">Prompt / Spec</span>
+                        <div>
+                            <h4>Structured, testable specification</h4>
+                            <p>Compiles ambiguity out before generation starts.</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer"><span class="tag">Orchestration</span>
+                        <div>
+                            <h4>Agent framework routes subtasks to models & tools</h4>
+                            <p>The new "build system."</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer"><span class="tag">Model</span>
+                        <div>
+                            <h4>Generates code, tests, and documentation</h4>
+                            <p>The new "compiler backend."</p>
+                        </div>
+                    </div>
+                    <div class="stack-layer"><span class="tag">Verification</span>
+                        <div>
+                            <h4>Automated tests + human review gate deployment</h4>
+                            <p>The new "linker."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 5 · The
+                    Developer Paradigm Shift</span></div>
+        </section>
+
+        <!-- SLIDE 26 : Essential skills -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">26</span> The Developer Paradigm Shift</div>
+                <h2 class="head">Essential skills for junior developers now</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M192 64c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-8 0 0 64 120 0c39.8 0 72 32.2 72 72l0 56 8 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l8 0 0-56c0-13.3-10.7-24-24-24l-120 0 0 80 8 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l8 0 0-80-120 0c-13.3 0-24 10.7-24 24l0 56 8 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l8 0 0-56c0-39.8 32.2-72 72-72l120 0 0-64-8 0c-17.7 0-32-14.3-32-32l0-64z" />
+                            </svg></div>
+                        <h3>System design</h3>
+                        <p>Understanding how services fit together matters more than memorizing syntax an agent can
+                            generate on demand.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M410.6 124.1c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.8-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0zm0 144c20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.7-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9c21.3-16.1 49.9-16.1 71.2 0zm-71.2 144c21.3-16.1 49.9-16.1 71.2 0 20.7 15.6 46 30.7 74.2 34.5 13.1 1.8 25.2-7.5 27-20.6s-7.5-25.2-20.6-27c-15.9-2.1-33.2-11.3-51.7-25.2-38.4-29-90.5-29-129 0-24 18.1-40.7 26.3-54.5 26.3s-30.5-8.2-54.5-26.3c-38.4-29-90.5-29-129 0-18.5 13.9-35.8 23.1-51.7 25.2-13.1 1.8-22.4 13.8-20.6 27s13.8 22.4 27 20.6c28.2-3.8 53.6-18.9 74.2-34.5 21.3-16.1 49.9-16.1 71.2 0 24.2 18.3 52.3 35.9 83.4 35.9s59.1-17.7 83.4-35.9z" />
+                            </svg></div>
+                        <h3>Data pipelines</h3>
+                        <p>Fluency in how data moves, transforms, and gets validated — the substrate every AI feature
+                            depends on.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 384 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M256 0c23.7 0 44.4 12.9 55.4 32l8.6 0c35.3 0 64 28.7 64 64l0 352c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l8.6 0C83.6 12.9 104.3 0 128 0L256 0zm26.9 212.6c-10.7-7.8-25.7-5.4-33.5 5.3l-85.6 117.7-26.5-27.4c-9.2-9.5-24.4-9.8-33.9-.6s-9.8 24.4-.6 33.9l46.4 48c4.9 5.1 11.8 7.8 18.9 7.3s13.6-4.1 17.8-9.8L288.2 246.1c7.8-10.7 5.4-25.7-5.3-33.5zM136 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L136 64z" />
+                            </svg></div>
+                        <h3>Model evaluation</h3>
+                        <p>Knowing how to judge whether an agent's output is actually correct, not just
+                            plausible-looking.</p>
+                    </div>
+                </div>
+                <p style="font-size:13px;color:var(--ink-soft);margin-top:22px;">Fundamentals still matter: hiring
+                    managers report that AI fluency without core coding, debugging, and Git skills doesn't clear the
+                    bar. Portfolios with deployed, end-to-end projects now carry more weight than credentials alone.</p>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 5 · The
+                    Developer Paradigm Shift</span></div>
+        </section>
+
+        <!-- SLIDE 27 : Autonomous repository -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">27</span> The Developer Paradigm Shift</div>
+                <h2 class="head">The autonomous repository</h2>
+                <p class="lede">Self-healing codebases: repositories that detect, diagnose, and patch their own
+                    regressions before a human ever opens an incident ticket.</p>
+            </div>
+            <div class="body-area">
+                <div class="grid-4">
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M256 107.9L241 87.1C216 52.5 175.9 32 133.1 32 59.6 32 0 91.6 0 165.1l0 2.6c0 23.6 6.2 48 16.6 72.3l106 0c3.2 0 6.1-1.9 7.4-4.9l31.8-76.3c3.7-8.8 12.3-14.6 21.8-14.8s18.3 5.4 22.2 14.1l51.3 113.9 41.4-82.8c4.1-8.1 12.4-13.3 21.5-13.3s17.4 5.1 21.5 13.3l23.2 46.3c1.4 2.7 4.1 4.4 7.2 4.4l123.6 0c10.5-24.3 16.6-48.7 16.6-72.3l0-2.6C512 91.6 452.4 32 378.9 32 336.2 32 296 52.5 271 87.1l-15 20.7zM469.6 288l-97.8 0c-21.2 0-40.6-12-50.1-31l-1.7-3.4-42.5 85.1c-4.1 8.3-12.7 13.5-22 13.3s-17.6-5.7-21.4-14.1l-49.3-109.5-10.5 25.2c-8.7 20.9-29.1 34.5-51.7 34.5l-80.2 0c47.2 73.8 123 141.7 170.4 177.9 12.4 9.4 27.6 14.1 43.1 14.1s30.8-4.6 43.1-14.1C346.6 429.7 422.4 361.8 469.6 288z" />
+                            </svg></div>
+                        <h3>Continuous monitoring</h3>
+                        <p>Anomaly detection on error rates and latency, always on.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M192 96c0-53 43-96 96-96s96 43 96 96l0 3.6c0 15.7-12.7 28.4-28.4 28.4l-135.1 0c-15.7 0-28.4-12.7-28.4-28.4l0-3.6zm345.6 12.8c10.6 14.1 7.7 34.2-6.4 44.8l-97.8 73.3c5.3 8.9 9.3 18.7 11.8 29.1l98.8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0 0 32c0 2.6-.1 5.3-.2 7.9l83.4 62.5c14.1 10.6 17 30.7 6.4 44.8s-30.7 17-44.8 6.4l-63.1-47.3c-23.2 44.2-66.5 76.2-117.7 83.9L312 280c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 230.2c-51.2-7.7-94.5-39.7-117.7-83.9L83.2 473.6c-14.1 10.6-34.2 7.7-44.8-6.4s-7.7-34.2 6.4-44.8l83.4-62.5c-.1-2.6-.2-5.2-.2-7.9l0-32-96 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l98.8 0c2.5-10.4 6.5-20.2 11.8-29.1L44.8 153.6c-14.1-10.6-17-30.7-6.4-44.8s30.7-17 44.8-6.4L192 184c12.3-5.1 25.8-8 40-8l112 0c14.2 0 27.7 2.8 40 8l108.8-81.6c14.1-10.6 34.2-7.7 44.8 6.4z" />
+                            </svg></div>
+                        <h3>Auto-diagnosis</h3>
+                        <p>Agent traces the failure to a specific commit or dependency.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 576 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M509.4 98.6c7.6-7.6 20.3-5.7 24.1 4.3 6.8 17.7 10.5 37 10.5 57.1 0 88.4-71.6 160-160 160-17.5 0-34.4-2.8-50.2-8L146.9 498.9c-28.1 28.1-73.7 28.1-101.8 0s-28.1-73.7 0-101.8L232 210.2c-5.2-15.8-8-32.6-8-50.2 0-88.4 71.6-160 160-160 20.1 0 39.4 3.7 57.1 10.5 10 3.8 11.8 16.5 4.3 24.1l-88.7 88.7c-3 3-4.7 7.1-4.7 11.3l0 41.4c0 8.8 7.2 16 16 16l41.4 0c4.2 0 8.3-1.7 11.3-4.7l88.7-88.7z" />
+                            </svg></div>
+                        <h3>Patch & re-verify</h3>
+                        <p>Fix generated, tested in isolation, and staged for review.</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon"><svg class="ico" viewBox="0 0 640 512" aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M286 304c98.5 0 178.3 79.8 178.3 178.3 0 16.4-13.3 29.7-29.7 29.7L78 512c-16.4 0-29.7-13.3-29.7-29.7 0-98.5 79.8-178.3 178.3-178.3l59.4 0zM585.7 105.9c7.8-10.7 22.8-13.1 33.5-5.3s13.1 22.8 5.3 33.5L522.1 274.9c-4.2 5.7-10.7 9.4-17.7 9.8s-14-2.2-18.9-7.3l-46.4-48c-9.2-9.5-9-24.7 .6-33.9 9.5-9.2 24.7-8.9 33.9 .6l26.5 27.4 85.6-117.7zM256.3 248a120 120 0 1 1 0-240 120 120 0 1 1 0 240z" />
+                            </svg></div>
+                        <h3>Human sign-off</h3>
+                        <p>A developer approves before anything reaches production.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 5 · The
+                    Developer Paradigm Shift</span></div>
+        </section>
+
+        <!-- SLIDE 28 : Socio-economic impact -->
+        <section class="slide dark">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">28</span> Ethics, Governance & Finale</div>
+                <h2 class="head">Socio-economic impact & job transition realities</h2>
+            </div>
+            <div class="body-area">
+                <div class="grid-3" style="margin-bottom:22px;">
+                    <div class="card">
+                        <div class="stat">~60%</div>
+                        <p>Drop in entry-level developer postings between 2022 and 2024 as AI absorbed routine tasks.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="stat">&lt;6%</div>
+                        <p>Share of new hires at some startups who are new graduates, per recent hiring breakdowns.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat">+17.7%</div>
+                        <p>Reported salary premium for juniors who can demonstrate real AI/ML fluency.</p>
+                    </div>
+                </div>
+                <p class="lede" style="max-width:none;">The honest picture is mixed, not apocalyptic: some employers —
+                    including OpenAI's own early-career hiring track — are actively recruiting junior engineers who grew
+                    up fluent in these tools, precisely because they're needed to build the next generation of them.</p>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 6 · Ethics,
+                    Governance & Finale</span></div>
+        </section>
+
+        <!-- SLIDE 29 : Open vs Closed source -->
+        <section class="slide">
+            <div class="slide-head">
+                <div class="eyebrow"><span class="num">29</span> Ethics, Governance & Finale</div>
+                <h2 class="head">Open source vs. closed source sovereignty</h2>
+            </div>
+            <div class="body-area">
+                <table class="dtable">
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Open-weight models</th>
+                        <th>Closed frontier models</th>
+                    </tr>
+                    <tr>
+                        <td>Transparency</td>
+                        <td>Weights inspectable, self-hostable</td>
+                        <td>Black box, accessed via API only</td>
+                    </tr>
+                    <tr>
+                        <td>Capability ceiling</td>
+                        <td>Trails frontier by months to a year</td>
+                        <td>Sets the current state of the art</td>
+                    </tr>
+                    <tr>
+                        <td>Governance</td>
+                        <td>Distributed, harder to enforce safety norms</td>
+                        <td>Centralized, but concentrates power</td>
+                    </tr>
+                    <tr>
+                        <td>National sovereignty</td>
+                        <td>Lets countries build independent AI capacity</td>
+                        <td>Creates dependency on a few providers</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="slide-foot"><span class="brand">AGI & The Developer's Future</span><span>Module 6 · Ethics,
+                    Governance & Finale</span></div>
+        </section>
+
+        <!-- SLIDE 30 : Conclusion / Q&A -->
+        <section class="slide wine-bg">
+            <div class="body-area"
+                style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;">
+                <div class="pill" style="background:rgba(255,255,255,0.16);color:#fff;"><svg class="ico"
+                        viewBox="0 0 576 512" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z" />
+                    </svg> Open Floor</div>
+                <h1 class="big" style="color:#fff;max-width:16ch;margin-top:20px;">The frontier keeps moving. Your
+                    fundamentals don't have to.</h1>
+                <p class="lede" style="color:rgba(255,255,255,0.85);max-width:60ch;">AGI's exact arrival date is
+                    contested — 2026, 2029, or never under current architectures, depending on who you ask. What's
+                    certain: the developers who thrive will be the ones who can specify, verify, and reason about
+                    systems an AI writes for them.</p>
+                <div style="margin-top:30px;">
+                    <span style="font-weight:700;">Questions & Discussion</span>
+                    <p style="font-size:14px;color:rgba(255,255,255,0.75);margin-top:6px;">Raise a topic from any module
+                        — or ask what this means for your next six months.</p>
+                </div>
+            </div>
+            <div class="slide-foot" style="color:rgba(255,255,255,0.6);"><span class="brand" style="color:#fff;">AGI &
+                    The Developer's Future</span><span>Module 6 · Ethics, Governance & Finale</span></div>
+        </section>
+
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="controls">
+        <span class="ctrl-count" id="ctrlCount">1 / 30</span>
+        <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide"><svg class="ico" viewBox="0 0 320 512"
+                aria-hidden="true">
+                <path fill="currentColor"
+                    d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z" />
+            </svg></button>
+        <button class="ctrl-btn" id="nextBtn" aria-label="Next slide"><svg class="ico" viewBox="0 0 320 512"
+                aria-hidden="true">
+                <path fill="currentColor"
+                    d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z" />
+            </svg></button>
+    </div>
+
+    <script>
+        (function () {
+            var slides = document.querySelectorAll('.slide');
+            var total = slides.length;
+            var idx = 0;
+            var countEl = document.getElementById('ctrlCount');
+            var fillEl = document.getElementById('progressFill');
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
+
+            function render() {
+                slides.forEach(function (s, i) { s.classList.toggle('active', i === idx); });
+                countEl.textContent = (idx + 1) + ' / ' + total;
+                fillEl.style.width = ((idx + 1) / total * 100) + '%';
+                prevBtn.disabled = idx === 0;
+                nextBtn.disabled = idx === total - 1;
+            }
+            function go(n) {
+                idx = Math.max(0, Math.min(total - 1, n));
+                render();
+            }
+            prevBtn.addEventListener('click', function () { go(idx - 1); });
+            nextBtn.addEventListener('click', function () { go(idx + 1); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(idx + 1); }
+                else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(idx - 1); }
+            });
+            render();
+        })();
+    </script>
+</body>
+
+</html>
