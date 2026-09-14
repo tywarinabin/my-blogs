@@ -156,7 +156,7 @@ const posts = [
     id: 'future-of-agi',
     title: 'The Future of AGI',
     excerpt: 'Delving into the possibilities and challenges of building Artificial General Intelligence.',
-    category: 'agi',
+    category: 'research',
     image: 'https://picsum.photos/seed/agi/600/400',
     date: 'Sep 1, 2026',
     readTime: '6 min read',
@@ -199,18 +199,27 @@ function createCardHTML(post, options = {}) {
   return `
     <article class="glass-card overflow-hidden group blog-item relative" data-category="${post.category}">
       <a href="${post.url}" class="absolute inset-0 z-10"${linkAttrs}><span class="sr-only">Read article</span></a>
-      <div class="h-48 bg-slate-200 overflow-hidden">
-        <img src="${post.image}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+      <div class="h-48 bg-slate-200 overflow-hidden relative">
+        <img src="${post.image}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute top-4 left-4">
+          <span class="category-badge ${cat.bgClass} ${cat.textClass}">
+            <i class="fas ${cat.icon}"></i>
+            ${cat.name}
+          </span>
+        </div>
       </div>
       <div class="p-6">
-        <span class="text-xs font-bold ${cat.badgeClass} uppercase tracking-wider">${cat.name}</span>
-        <h3 class="text-xl font-bold mt-2 mb-3">${post.title}</h3>
+        <h3 class="text-xl font-bold mt-2 mb-3 group-hover:${cat.textClass} transition-colors duration-300">${post.title}</h3>
         <p class="text-slate-500 text-sm mb-4 line-clamp-2">${post.excerpt}</p>
-        ${showDate ? `<div class="flex items-center text-xs text-slate-400 mb-3"><i class="far fa-calendar mr-2"></i> ${post.date}</div>` : ''}
-        <div class="mt-2 text-right border-t border-slate-100 pt-3">
-          <a href="${post.url}" class="inline-flex items-center text-xs font-semibold ${cat.textClass} hover:opacity-80 transition-colors"${linkAttrs}>
-            View <i class="fas fa-arrow-right ml-1.5"></i>
-          </a>
+        ${showDate ? `<div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+          <span class="flex items-center"><i class="far fa-calendar mr-2"></i> ${post.date}</span>
+          <span class="flex items-center"><i class="far fa-clock mr-2"></i> ${post.readTime}</span>
+        </div>` : ''}
+        <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+          <span class="text-xs text-slate-400 uppercase tracking-wide">Read More</span>
+          <div class="w-10 h-10 rounded-full ${cat.bgClass} ${cat.textClass} flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i class="fas fa-arrow-right"></i>
+          </div>
         </div>
       </div>
     </article>
