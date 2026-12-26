@@ -42,12 +42,22 @@ All agents follow these constraints:
 
 ---
 
-## Related Files & Skills
-- `CLAUDE.md` — Primary AI project context & invariants
-- `README.md` — Human-readable project overview & file tree
-- `Agent.md` — Step-by-step guide for adding blogs, docs, news, culture, or achievements
-- `docs/portal-architecture.md` — Modular architecture specification
-- `.agents/skills/inside-nepal-content/SKILL.md` — Automated AEO/GEO/SEO content publishing workflow & canonical HTML template
-- `.agents/skills/inside-nepal-seo-audit/SKILL.md` — Automated AEO/GEO/SEO & layout-invariant audit workflow
-- `.claude/agents/nepal-content-publisher.md` — Publisher subagent definition
-- `.claude/agents/aeo-seo-auditor.md` — Auditor subagent definition
+## Related Files, Skills & Agents
+All AI skills, generic agent roles, and expansion plans live under the tool-agnostic `.agents/` directory:
+
+- **Skills (`.agents/skills/`):**
+  - `inside-nepal-content/SKILL.md` (+ `templates/canonical-page.html`) — Automated AEO/GEO/SEO content creation & registry wiring
+  - `inside-nepal-seo-audit/SKILL.md` — Automated AEO/GEO/SEO & schema audit
+  - `inside-nepal-i18n/SKILL.md` — Bilingual `EN | नेपाली` localization workflow
+  - `inside-nepal-ui-layout/SKILL.md` — 3-column layout, fixed header, scrollspy, dynamic counts, and PJAX invariants
+  - `inside-nepal-privacy-legal/SKILL.md` — GDPR cookie consent, `terms.html`, `privacy.html`, and XSS safety
+- **Agents (`.agents/agents/`):**
+  - `nepal-content-publisher.md` — Content research, authoring, registration, and indexing
+  - `aeo-seo-auditor.md` — JSON-LD `@graph`, `sitemap.xml`, `llms.txt`, and citation auditor
+  - `frontend-ui-maintainer.md` — CSS, JS shell, scaling, and PJAX maintainer
+  - `bilingual-i18n-specialist.md` — English / नेपाली translation specialist
+  - `privacy-compliance-reviewer.md` — Cookie consent, legal pages, and XSS reviewer
+- **Plans (`.agents/plans/`):**
+  - `portal-expansion-roadmap.md` & `aeo-geo-seo-checklist.md`
+- **Core Project Docs:**
+  - `CLAUDE.md`, `README.md`, `Agent.md`, `docs/portal-architecture.md`, `.agents/README.md`

@@ -60,6 +60,7 @@ my-blogs/
 ├── travel/                     # Standalone travel/temples guide (uses scripts/i18n.js)
 ├── scripts/i18n.js             # Standalone translator retained for travel/temples.html
 ├── docs/portal-architecture.md # Detailed modular architecture notes
+├── .agents/                    # Generic AI skills (5), agent roles (5), and plans/checklists
 ├── CNAME                       # Custom domain: blog.nabin-tiwari.com.np
 ├── robots.txt                  # Search & AI crawler directives
 ├── sitemap.xml                 # Canonical sitemap with lastmod dates

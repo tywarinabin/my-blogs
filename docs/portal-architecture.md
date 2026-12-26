@@ -20,6 +20,7 @@
 - `content/data/*.js` — Per-type registries (`guides.js`, `docs.js`, `news.js`, `culture.js`, `research.js`, `blogs.js`, `achievements.js`)
 - `content/docs/*.html`, `content/blogs/*.html`, `content/culture/*.html` — Canonical static pages
 - `content/news/`, `content/achievements/` — Folder placeholders for future expansion
+- `.agents/` — Generic AI skills (`skills/`), agent definitions (`agents/`), and roadmaps/checklists (`plans/`)
 - `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` — Search engine and AI citation endpoints
 
 ## Key Design Decisions

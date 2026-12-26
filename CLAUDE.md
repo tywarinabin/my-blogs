@@ -37,6 +37,12 @@ This file provides authoritative project context and engineering rules for AI as
 - `assets/js/portal.js` — Renders `#portal-header` (including top-right `EN | नेपाली` toggle & `/` search), `#portal-sidebar` (live filter with **dynamic match counts** `#sidebarTotalCount` and per-group counts), right TOC with scroll-position **scrollspy** (`setupTocScrollSpy`), `#portal-prev-next`, `#portal-footer`, centralized page controllers (`mountHome`, `mountSection`, `mountDirectory`), and zero-reload PJAX soft router (`navigateSoft` + `popstate`).
 - `assets/js/reader.js` — `PortalReader` for `blog.html`, including empty/not-found fallback and dynamic JSON-LD.
 
+### Generic AI Configuration (`.agents/`)
+- `.agents/README.md` — Hub overview and invariants for any AI assistant
+- `.agents/skills/` — 5 reusable skills: `inside-nepal-content`, `inside-nepal-seo-audit`, `inside-nepal-i18n`, `inside-nepal-ui-layout`, `inside-nepal-privacy-legal`
+- `.agents/agents/` — 5 generic agent roles: `nepal-content-publisher`, `aeo-seo-auditor`, `frontend-ui-maintainer`, `bilingual-i18n-specialist`, `privacy-compliance-reviewer`
+- `.agents/plans/` — `portal-expansion-roadmap.md` and `aeo-geo-seo-checklist.md`
+
 ### Content & Discovery (`content/`, root SEO)
 - `content/data/*.js` — Modular content registries (`guides.js`, `docs.js`, `news.js`, `culture.js`, `research.js`, `blogs.js`, `achievements.js`).
 - `content/docs/*.html`, `content/blogs/*.html`, `content/culture/*.html` — Canonical static HTML pages using `data-base="../.."` and `@graph` JSON-LD (`BreadcrumbList`, `TechArticle`/`HowTo`/`Article`, `FAQPage`).
