@@ -1,79 +1,93 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Blogs - Inside Nabin</title>
+  <title>Complete Directory — Inside Nepal Knowledge Portal</title>
+  <meta name="description" content="Search and filter all Nepal tech docs, help guides, news updates, cultural references, research playbooks, blogs, and achievements.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="geo.region" content="NP">
+  <link rel="canonical" href="https://blog.nabin-tiwari.com.np/categories.html">
+  <meta property="og:site_name" content="Inside Nepal">
+  <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="categories.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/registry.js"></script>
+  <script src="content/data/guides.js"></script>
+  <script src="content/data/docs.js"></script>
+  <script src="content/data/news.js"></script>
+  <script src="content/data/culture.js"></script>
+  <script src="content/data/research.js"></script>
+  <script src="content/data/blogs.js"></script>
+  <script src="content/data/achievements.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/consent.js" defer></script>
+  <script src="assets/js/portal.js" defer></script>
 </head>
-<body class="font-sans text-gray-800 relative bg-slate-50 min-h-screen">
-  <!-- Liquid Background Blobs -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-    <div class="blob bg-purple-200 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
-    <div class="blob bg-blue-200 w-[600px] h-[600px] bottom-[-200px] right-[-100px]" style="animation-delay: -3s;"></div>
+
+<body class="bg-white text-slate-900 min-h-screen" data-base="." data-section="all" data-page="directory">
+  <div id="portal-header"></div>
+
+  <div class="portal-shell has-toc">
+    <aside id="portal-sidebar" class="portal-sidebar hidden lg:block" aria-label="Portal sections and pages"></aside>
+
+    <main id="portal-article-body" class="bg-white px-5 sm:px-8 lg:px-10 py-6 min-w-0">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center gap-2 mb-4">
+        <a href="index.html" class="hover:text-emerald-700 font-medium" data-i18n="breadcrumbPortal">Portal</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <span class="font-semibold text-slate-800" data-i18n="completeDirectory">Complete Directory</span>
+      </nav>
+
+      <header class="border-b border-slate-200 pb-6 mb-6">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2"
+          data-lang-en="Complete Topic &amp; Guide Directory"
+          data-lang-np="सम्पूर्ण विषय तथा निर्देशिका सूची">Complete Topic &amp; Guide Directory</h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-3xl mb-5"
+          data-lang-en="Filter every guide, technical doc, news update, cultural reference, research playbook, blog, and achievement by category, tag (including others), or keyword."
+          data-lang-np="सबै निर्देशिका, प्राविधिक दस्तावेज, समाचार, संस्कृति, अनुसन्धान, ब्लग र उपलब्धिहरू वर्ग, ट्याग (others सहित) वा शब्दद्वारा छान्नुहोस्।">
+          Filter every guide, technical doc, news update, cultural reference, research playbook, blog, and achievement by category, tag (including <code>others</code>), or keyword.
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between mb-4">
+          <div class="flex flex-wrap gap-2" id="filters"></div>
+          <div class="relative w-full md:w-72 shrink-0">
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="directorySearch" type="search" placeholder="Filter by keyword or tag..."
+              aria-label="Filter directory"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:border-emerald-600">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="tag-filters"></div>
+      </header>
+
+      <div class="grid sm:grid-cols-2 gap-4" id="blog-grid"></div>
+
+      <footer class="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+        <span>&copy; 2026 Inside Nepal Knowledge Portal.</span>
+        <a href="index.html" class="text-emerald-700 font-semibold hover:underline" data-i18n="portalOverview">Back to Portal Overview</a>
+      </footer>
+    </main>
+
+    <aside class="portal-toc hidden xl:block p-5" aria-label="On this page">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="onThisPage">On This Page</p>
+      <ul id="portal-toc-list" class="space-y-1.5 mb-6"></ul>
+      <div class="border-t border-slate-200 pt-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5" data-i18n="quickNepalLinks">Quick Nepal Links</p>
+        <ul class="space-y-2 text-xs">
+          <li><a href="content/docs/com-np-domain.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> .com.np Eligibility &amp; DNS</a></li>
+          <li><a href="content/docs/it-company-registration-nepal.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> OCR &amp; PAN/VAT Checklist</a></li>
+          <li><a href="content/docs/nepal-tech-payments-compliance.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> Dollar Card &amp; Cloud Billing</a></li>
+        </ul>
+      </div>
+    </aside>
   </div>
 
-  <!-- Navigation -->
-  <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl glass rounded-full z-50 px-6 py-3 flex justify-between items-center">
-    <a href="index.html" class="flex items-center gap-3">
-      <span class="font-bold text-xl text-blue-600"><i class="fas fa-arrow-left"></i> Home</span>
-    </a>
-    <span class="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">All Stories</span>
-  </nav>
-
-  <!-- Content -->
-  <section class="pt-24 md:pt-32 pb-20 px-4 md:px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-12 md:mb-16">
-        <h1 class="text-4xl md:text-6xl font-bold mb-4 md:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">All Stories</h1>
-        <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto mb-8">Explore articles across technology, travel, food, lifestyle, and research</p>
-
-        <!-- Filters -->
-        <div class="flex flex-wrap justify-center gap-2 md:gap-3" id="filters"></div>
-      </div>
-
-      <!-- Blog Grid -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" id="blog-grid"></div>
-    </div>
-  </section>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const filtersContainer = document.getElementById('filters');
-
-      function renderFilters() {
-        const allButton = `<button class="filter-btn active px-3 py-1.5 md:px-5 md:py-2 text-xs md:text-sm rounded-full glass border border-blue-400 text-blue-600 font-semibold" data-filter="all">All</button>`;
-        const categoryButtons = Object.values(categories).map(cat => `
-          <button class="filter-btn px-3 py-1.5 md:px-5 md:py-2 text-xs md:text-sm rounded-full glass border border-transparent hover:border-slate-300 text-slate-600 font-medium transition-colors" data-filter="${cat.id}">${cat.name}</button>
-        `).join('');
-        filtersContainer.innerHTML = allButton + categoryButtons;
-      }
-
-      function setActiveFilter(activeBtn) {
-        document.querySelectorAll('.filter-btn').forEach(f => {
-          f.classList.remove('border-blue-400', 'text-blue-600', 'font-semibold', 'active');
-          f.classList.add('border-transparent', 'text-slate-600', 'font-medium');
-        });
-        activeBtn.classList.remove('border-transparent', 'text-slate-600', 'font-medium');
-        activeBtn.classList.add('border-blue-400', 'text-blue-600', 'font-semibold', 'active');
-      }
-
-      renderFilters();
-      renderBlogGrid('blog-grid', 'all', { showDate: true });
-
-      filtersContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-
-        setActiveFilter(btn);
-        const category = btn.getAttribute('data-filter');
-        renderBlogGrid('blog-grid', category, { showDate: true });
-      });
-    });
-  </script>
 </body>
+
 </html>

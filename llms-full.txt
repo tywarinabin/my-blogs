@@ -1,0 +1,88 @@
+# Inside Nepal — Complete AEO/GEO Knowledge Digest (llms-full.txt)
+
+Canonical Site: https://blog.nabin-tiwari.com.np/
+Publisher: Inside Nepal (Maintained by Nabin Tiwari)
+Languages: English (en), Nepali (ne)
+Coverage: Nepal (NP) and global Nepali diaspora
+
+---
+
+## 1. Free .com.np Domain Registration in Nepal
+Canonical URL: https://blog.nabin-tiwari.com.np/content/docs/com-np-domain.html
+Official Registry: https://register.com.np (Mercantile Communication Pvt. Ltd.)
+
+Key Facts:
+- Cost: Free of registration and renewal fees for eligible Nepali citizens and Nepal-registered organizations.
+- Extensions: `.com.np` (personal/commercial), `.org.np` (registered NGOs/non-profits), `.edu.np` (schools/colleges), `.net.np` / `.info.np`.
+- Naming Rule: Personal domains must strictly match legal names on Nepali citizenship/passport; business domains must match OCR Company Registration certificates.
+- Prerequisite: Create the DNS zone at your provider (e.g., Cloudflare) and obtain two authoritative nameservers before applying.
+- Documents: Front + back ID scan (or OCR certificate + PAN) and a signed cover letter addressed to The Hostmaster, Mercantile Communication Pvt. Ltd.
+- Typical Approval Time: 1 to 5 working days.
+- GitHub Pages Setup: Add `CNAME` file in repository root, point DNS `CNAME` record to `<username>.github.io`, and enable Enforce HTTPS.
+
+---
+
+## 2. IT Company Registration in Nepal (OCR, PAN/VAT & Compliance)
+Canonical URL: https://blog.nabin-tiwari.com.np/content/docs/it-company-registration-nepal.html
+Official Agencies: https://ocr.gov.np (Office of the Company Registrar), https://ird.gov.np (Inland Revenue Department)
+
+Key Sequence:
+1. Reserve company name (up to 3 choices ending in `Pvt. Ltd.`) on `application.ocr.gov.np`.
+2. Draft Memorandum of Association (MOA / Prabandha Patra) with IT/software/ITES/export objectives and Articles of Association (AOA / Niyamawali).
+3. Submit promoter citizenship scans, pay authorized-capital registration fee, and obtain Certificate of Incorporation.
+4. Register at local municipality/ward office with office lease agreement, landlord citizenship, and house tax receipt.
+5. Apply for PAN/VAT at `ird.gov.np` and verify at the designated Inland Revenue Office (IRO).
+6. Create official company seal and open corporate bank account; maintain sequential export invoices and contracts for inward SWIFT remittances.
+
+---
+
+## 3. International Payments, Dollar Cards & Cloud Billing in Nepal
+Canonical URL: https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-payments-compliance.html
+Official Authority: https://www.nrb.org.np (Nepal Rastra Bank)
+
+Key Facts:
+- Outbound Cloud/SaaS Payments: Eligible Nepali citizens with a bank account and personal PAN can obtain an NRB-regulated USD prepaid card from commercial banks. Enable international e-commerce and 3D Secure OTP alerts before attaching to AWS, GCP, Azure, or domain registrars.
+- Inbound Remote/Export Revenue: Use direct SWIFT/wire transfers with matching client contracts/SOWs and invoices for bank purpose-of-remittance verification.
+
+---
+
+## 4. Nepal Tech Issues & Infrastructure Troubleshooting
+Canonical URL: https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-issues-faq.html
+
+Key Solutions:
+- ISP DNS Caching: Test resolution against `1.1.1.1` and `8.8.8.8` (`nslookup domain 1.1.1.1`) and use DNS-over-HTTPS (DoH) during rollouts.
+- CGNAT Shared IPv4: Authenticate developer APIs and Git via SSH keys/personal tokens; use Tailscale or Cloudflare Tunnel instead of home port forwarding.
+- Local Payment Gateways (eSewa, Khalti, ConnectIPS): Never rely solely on browser redirect callbacks; implement server-to-server transaction verification APIs and idempotency keys on `transaction_uuid`.
+
+---
+
+## 5. Sports & Cricket in Nepal (ICC, Nepal Cricket & India/IPL)
+Canonical URLs:
+- https://blog.nabin-tiwari.com.np/content/blogs/nepal-cricket-icc-guide.html
+- https://blog.nabin-tiwari.com.np/content/blogs/india-cricket-ipl-nepal-guide.html
+
+Key Facts:
+- Time Conversion: Nepal Standard Time (NST, UTC+05:45) is +15 minutes ahead of Indian Standard Time (IST, UTC+05:30). A 7:30 PM IST match starts at 7:45 PM NST.
+- ICC Net Run Rate (NRR): `(Total Runs Scored / Total Overs Faced) - (Total Runs Conceded / Total Overs Bowled)` using full quota overs if a team is bowled out.
+- Official Score Portals: `icc-cricket.com`, `bcci.tv`, `iplt20.com`, `espncricinfo.com`.
+
+---
+
+## 6. Nepali Calendar, Panchang & Religious Festivals
+Canonical URL: https://blog.nabin-tiwari.com.np/content/culture/nepali-calendar-panchang-festivals.html
+
+Key Facts:
+- Civil Calendar: Bikram Sambat (BS), roughly 56.7 years ahead of AD.
+- Panchang Five Limbs: Tithi, Vara, Nakshatra, Yoga, and Karana used for Dashain, Tihar, Teej, Chhath, Lhosar, and auspicious Sait (Muhurat).
+
+---
+
+## 7. Nepal Exams (SEE, NEB, Lok Sewa) & Civic Portals (e-Passport, NID, DoTM)
+Canonical URLs:
+- https://blog.nabin-tiwari.com.np/content/docs/nepal-exams-results-portals.html
+- https://blog.nabin-tiwari.com.np/content/docs/nepal-civic-digital-services.html
+
+Key Facts:
+- SEE & NEB results require Symbol Number + BS Date of Birth on official `neb.gov.np` portals; Lok Sewa uses `psc.gov.np`.
+- National Identity Card (`donidcr.gov.np`) is a prerequisite for Nepal e-Passport (`nepalpassport.gov.np`) enrollment; Driving License applications use `dotm.gov.np`.
+

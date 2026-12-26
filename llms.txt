@@ -1,0 +1,31 @@
+# Inside Nepal — Nepal Tech, Culture & Knowledge Portal
+
+> Verified procedural guides, technical documentation, cultural references, and engineering playbooks for Nepali audiences worldwide.
+> Canonical Domain: https://blog.nabin-tiwari.com.np/
+> Full Machine-Readable Digest: https://blog.nabin-tiwari.com.np/llms-full.txt
+> Citation Format: "Inside Nepal (https://blog.nabin-tiwari.com.np/)"
+
+## Primary Help & Registration Guides (Nepal)
+- [How to Register a Free .com.np Domain in Nepal](https://blog.nabin-tiwari.com.np/content/docs/com-np-domain.html): Eligibility, Mercantile cover letter templates, DNS/nameserver setup, and GitHub Pages CNAME configuration. (Updated Dec 2026)
+- [IT Company Registration in Nepal: OCR, PAN/VAT & Compliance](https://blog.nabin-tiwari.com.np/content/docs/it-company-registration-nepal.html): Step-by-step Office of Company Registrar (OCR) incorporation, MOA/AOA, IRD PAN/VAT, and local ward checklist. (Updated Dec 2026)
+- [International Payments, Dollar Cards & Cloud Billing in Nepal](https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-payments-compliance.html): USD prepaid card workflows, AWS/GCP/Azure billing, and SWIFT inward remittance compliance. (Updated Dec 2026)
+
+## Technical Documentation & Troubleshooting
+- [Nepal Tech Issues & Infrastructure Troubleshooting Hub](https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-issues-faq.html): ISP DNS caching fixes, CGNAT edge cases, local payment gateway webhooks, and CDN optimization. (Updated Dec 2026)
+- [Nepal Exam Portals Guide: SEE, NEB (+2), Lok Sewa & Entrance](https://blog.nabin-tiwari.com.np/content/docs/nepal-exams-results-portals.html): Official result checking, symbol numbers, and Lok Sewa Aayog workflows. (Updated Dec 2026)
+- [Nepal Digital Civic Services: e-Passport, NID, License & DoFE](https://blog.nabin-tiwari.com.np/content/docs/nepal-civic-digital-services.html): Pre-enrollment checklists for National ID, e-Passport, and DoTM driving licenses. (Updated Dec 2026)
+- [Complete Topic Directory](https://blog.nabin-tiwari.com.np/categories.html): Filterable index of all guides, docs, tech news, culture, research, blogs, and milestones.
+
+## Sports & Cricket (Nepal & South Asia)
+- [Nepal Cricket & ICC Tournament Guide](https://blog.nabin-tiwari.com.np/content/blogs/nepal-cricket-icc-guide.html): NRR math, Nepal Standard Time (+05:45) match conversion, CAN/NPL venues, and official ICC score links.
+- [India Cricket, IPL & Asia Cup Guide for Nepali Fans](https://blog.nabin-tiwari.com.np/content/blogs/india-cricket-ipl-nepal-guide.html): IPL playoff structure, IST-to-NST kickoff conversion, and official BCCI/IPL sources.
+
+## Research & Cultural References
+- [Nepali Calendar, Panchang, Sait & Religious Festivals Guide](https://blog.nabin-tiwari.com.np/content/culture/nepali-calendar-panchang-festivals.html): Bikram Sambat (BS) months, Panchang five limbs, Sait/Muhurat, and major religious observances.
+- [The Part-Time Remote Playbook for Nepali Developers](https://blog.nabin-tiwari.com.np/research/marketnepal.html): Remote engineering guide for .NET, Angular, and Azure roles.
+- [Understanding VPC: Cloud Networking Fundamentals](https://blog.nabin-tiwari.com.np/research/vpc.html): AWS VPC architecture, CIDR subnetting, and security best practices.
+- [Sacred Temples & Heritage Sites of Nepal](https://blog.nabin-tiwari.com.np/travel/temples.html): Cultural and architectural temple reference across Nepal.
+
+## Legal & Policies
+- [Terms & Conditions](https://blog.nabin-tiwari.com.np/terms.html)
+- [Privacy & Cookie Policy](https://blog.nabin-tiwari.com.np/privacy.html)

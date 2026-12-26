@@ -4,236 +4,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog Post - Inside Nabin</title>
+  <title>Reader — Inside Nepal Knowledge Portal</title>
+  <meta name="description" content="Read technical guides, cultural references, news digests, and engineering notes on Inside Nepal.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="geo.region" content="NP">
+  <link rel="canonical" href="https://blog.nabin-tiwari.com.np/blog.html">
+  <meta property="og:site_name" content="Inside Nepal">
+  <meta property="og:type" content="article">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            'sans': ['Outfit', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/registry.js"></script>
+  <script src="content/data/guides.js"></script>
+  <script src="content/data/docs.js"></script>
+  <script src="content/data/news.js"></script>
+  <script src="content/data/culture.js"></script>
+  <script src="content/data/research.js"></script>
+  <script src="content/data/blogs.js"></script>
+  <script src="content/data/achievements.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/consent.js" defer></script>
+  <script src="assets/js/portal.js" defer></script>
+  <script src="assets/js/reader.js" defer></script>
 </head>
 
-<body class="font-sans text-gray-800 relative bg-slate-50 min-h-screen">
-  <!-- Liquid Background Blobs -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-    <div class="blob bg-blue-300 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
-    <div class="blob bg-purple-300 w-[600px] h-[600px] bottom-[-200px] right-[-100px]" style="animation-delay: -3s;">
-    </div>
-  </div>
+<body class="bg-white text-slate-900 min-h-screen" data-base="." data-section="blogs" data-page="reader">
+  <div id="portal-header"></div>
 
-  <!-- Navigation -->
-  <nav
-    class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl glass rounded-full z-50 px-6 py-3 flex justify-between items-center">
-    <a href="categories.html"
-      class="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors group">
-      <div
-        class="w-8 h-8 rounded-full bg-white/50 flex items-center justify-center group-hover:bg-blue-100 transition-colors">
-        <i class="fas fa-arrow-left text-sm"></i>
+  <div class="portal-shell has-toc">
+    <aside id="portal-sidebar" class="portal-sidebar hidden lg:block" aria-label="Portal sections and pages"></aside>
+
+    <main id="portal-article-body" class="bg-white px-5 sm:px-8 lg:px-10 py-6 min-w-0">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex flex-wrap items-center gap-2 mb-4">
+        <a href="index.html" class="hover:text-emerald-700 font-medium">Portal</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <a id="blog-breadcrumb-cat" href="categories.html" class="hover:text-emerald-700 font-medium">Section</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <span id="blog-breadcrumb-title" class="text-slate-800 font-semibold truncate max-w-xs sm:max-w-md">Article</span>
+      </nav>
+
+      <header class="border-b border-slate-200 pb-5 mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="blog-category" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Article
+          </span>
+          <span class="text-xs text-slate-500"><i class="far fa-calendar mr-1"></i> <span id="blog-date">2026</span></span>
+          <span class="text-xs text-slate-500"><i class="far fa-clock mr-1"></i> <span id="blog-read-time">5 min read</span></span>
+        </div>
+        <h1 id="blog-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">Article</h1>
+        <div id="blog-tags" class="flex flex-wrap gap-1.5"></div>
+      </header>
+
+      <div id="blog-image-wrap" class="mb-6 hidden">
+        <img id="blog-image" src="" alt="Article cover" class="w-full h-56 sm:h-72 object-cover rounded-xl border border-slate-200">
       </div>
-      <span class="font-semibold text-sm">Back</span>
-    </a>
-    <a href="index.html"
-      class="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
-      Inside Nabin
-    </a>
-  </nav>
 
-  <!-- Hero Section -->
-  <header class="pt-32 pb-10 px-6 max-w-4xl mx-auto text-center relative">
-    <span id="blog-category"
-      class="inline-block px-4 py-1.5 rounded-full glass border border-blue-200 text-blue-600 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
-      Technology
-    </span>
-    <h1 id="blog-title" class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight tracking-tight text-slate-800">
-      The Future of Liquid UI Design
-    </h1>
+      <article id="blog-content" class="doc-prose max-w-none"></article>
 
-    <div class="flex items-center justify-center gap-4 text-sm text-slate-500 font-medium flex-wrap">
-      <div class="flex items-center gap-2">
-        <img src="https://ui-avatars.com/api/?name=Nabin+Tiwari&background=random" alt="Author"
-          class="w-8 h-8 rounded-full">
-        <span class="font-semibold text-slate-700">Nabin Tiwari</span>
-      </div>
-      <span class="w-1.5 h-1.5 rounded-full bg-slate-300 hidden md:block"></span>
-      <span class="flex items-center"><i class="far fa-calendar mr-2"></i> <span id="blog-date">Aug 21,
-          2026</span></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-slate-300 hidden md:block"></span>
-      <span class="flex items-center"><i class="far fa-clock mr-2"></i> 5 min read</span>
-    </div>
-  </header>
+      <div id="portal-prev-next" class="grid sm:grid-cols-2 gap-4 mt-10 pt-6 border-t border-slate-200"></div>
 
-  <!-- Hero Image -->
-  <div class="max-w-3xl mx-auto px-6 mb-12 relative group">
-    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop" id="blog-image"
-      alt="Blog cover"
-      class="w-full h-[250px] md:h-[350px] object-cover rounded-3xl shadow-xl shadow-blue-900/5 group-hover:shadow-2xl transition-all duration-500">
-  </div>
+      <section class="mt-10 pt-8 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900" data-i18n="relatedEntries">Related Entries</h2>
+          <a href="categories.html" class="text-xs font-semibold text-emerald-700 hover:underline" data-i18n="viewDirectory">View Directory &rarr;</a>
+        </div>
+        <div id="related-posts" class="grid sm:grid-cols-3 gap-4"></div>
+      </section>
 
-  <!-- Main Layout with Sticky Sidebar -->
-  <div class="max-w-5xl mx-auto px-6 flex flex-col lg:flex-row gap-12 pb-20">
+      <footer class="mt-10 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+        <span>&copy; 2026 Inside Nepal Knowledge Portal.</span>
+        <span>Technical, cultural &amp; registration reference</span>
+      </footer>
+    </main>
 
-    <!-- Left Sidebar (Share) -->
-    <aside class="hidden lg:flex flex-col gap-4 w-16 sticky top-32 h-fit items-center pt-4">
-      <div class="w-[2px] h-12 bg-slate-200 mb-2"></div>
-      <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-2"
-        style="writing-mode: vertical-rl; transform: rotate(180deg);">Share</p>
-      <a href="#"
-        class="w-10 h-10 rounded-full glass border-transparent hover:border-blue-400 flex items-center justify-center text-blue-500 hover:text-white hover:bg-blue-500 hover:scale-110 transition-all shadow-sm">
-        <i class="fab fa-twitter"></i>
-      </a>
-      <a href="#"
-        class="w-10 h-10 rounded-full glass border-transparent hover:border-blue-700 flex items-center justify-center text-blue-700 hover:text-white hover:bg-blue-700 hover:scale-110 transition-all shadow-sm">
-        <i class="fab fa-linkedin-in"></i>
-      </a>
-      <a href="#"
-        class="w-10 h-10 rounded-full glass border-transparent hover:border-pink-600 flex items-center justify-center text-pink-600 hover:text-white hover:bg-pink-600 hover:scale-110 transition-all shadow-sm">
-        <i class="fab fa-instagram"></i>
-      </a>
-      <a href="#"
-        class="w-10 h-10 rounded-full glass border-transparent hover:border-slate-800 flex items-center justify-center text-slate-600 hover:text-white hover:bg-slate-800 hover:scale-110 transition-all shadow-sm">
-        <i class="fas fa-link"></i>
-      </a>
-      <div class="w-[2px] h-12 bg-slate-200 mt-2"></div>
+    <aside class="portal-toc hidden xl:block p-5" aria-label="On this page">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="onThisPage">On This Page</p>
+      <ul id="portal-toc-list" class="space-y-1.5"></ul>
     </aside>
-
-    <!-- Article Body -->
-    <article
-      class="flex-1 max-w-3xl prose prose-lg prose-slate prose-headings:font-bold prose-headings:text-slate-800 prose-a:text-blue-600 prose-img:rounded-2xl leading-relaxed mx-auto lg:mx-0">
-      <!-- Dynamic Content Injection -->
-      <div id="blog-content"></div>
-
-      <!-- Mobile Share -->
-      <div class="flex lg:hidden items-center justify-center gap-4 mt-10 pt-10 border-t border-slate-200">
-        <span class="text-sm font-bold text-slate-500 uppercase tracking-widest">Share</span>
-        <div class="flex gap-3">
-          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-blue-500"><i
-              class="fab fa-twitter"></i></a>
-          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-blue-700"><i
-              class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-pink-600"><i
-              class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-
-      <!-- Tags -->
-      <div class="flex flex-wrap items-center gap-3 mt-10 lg:mt-12 pt-8 border-t border-slate-200">
-        <span class="text-sm font-semibold text-slate-500 mr-2 uppercase tracking-wide">Tags:</span>
-        <a href="#"
-          class="px-4 py-1.5 glass border border-slate-200 rounded-full text-xs font-bold text-slate-600 hover:border-blue-400 hover:text-blue-600 hover:shadow-md transition-all">#Design</a>
-        <a href="#"
-          class="px-4 py-1.5 glass border border-slate-200 rounded-full text-xs font-bold text-slate-600 hover:border-blue-400 hover:text-blue-600 hover:shadow-md transition-all">#UI/UX</a>
-        <a href="#"
-          class="px-4 py-1.5 glass border border-slate-200 rounded-full text-xs font-bold text-slate-600 hover:border-blue-400 hover:text-blue-600 hover:shadow-md transition-all">#WebDev</a>
-      </div>
-
-      <!-- Author Box -->
-      <div
-        class="glass-card mt-12 p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left bg-white/60">
-        <img src="https://ui-avatars.com/api/?name=Nabin+Tiwari&background=0D8ABC&color=fff&size=128" alt="Nabin Tiwari"
-          class="w-24 h-24 md:w-32 md:h-32 rounded-full shadow-xl ring-4 ring-white/80">
-        <div class="flex-1">
-          <h4 class="text-2xl font-bold text-slate-800 mb-2">Nabin Tiwari</h4>
-          <p class="text-slate-600 text-base mb-6 leading-relaxed">Creative developer and designer exploring the fluid
-            boundaries between code and aesthetics. Passionate about minimalist digital experiences and modern web
-            technologies.</p>
-          <button class="liquid-btn px-8 py-2.5 text-sm font-bold shadow-lg shadow-purple-500/30">Follow on
-            Twitter</button>
-        </div>
-      </div>
-
-    </article>
   </div>
-
-  <!-- Related Posts -->
-  <section class="py-24 bg-gradient-to-b from-white/30 to-white/70 border-t border-slate-200/50 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex justify-between items-end mb-12">
-        <div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-800">More Ripples</h2>
-          <p class="text-slate-500">Keep exploring related stories</p>
-        </div>
-        <a href="categories.html" class="hidden md:inline-block text-blue-600 font-semibold hover:underline">View
-          all</a>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Post 1 -->
-        <article class="glass-card overflow-hidden group relative">
-          <a href="blog.html#lost-in-the-maldives" class="absolute inset-0 z-10"><span class="sr-only">Read article</span></a>
-          <div class="h-52 bg-slate-200 overflow-hidden relative">
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop" alt="Travel"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            </div>
-          </div>
-          <div class="p-6">
-            <span
-              class="inline-block px-3 py-1 bg-green-100 text-green-600 rounded-full text-xs font-bold uppercase tracking-wider mb-3">Travel</span>
-            <h3 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors">Lost in the Maldives</h3>
-            <p class="text-slate-500 text-sm line-clamp-2">A vivid journey through crystal clear waters and white sandy
-              beaches.</p>
-          </div>
-        </article>
-
-        <!-- Post 2 -->
-        <article class="glass-card overflow-hidden group relative">
-          <a href="blog.html#mastering-the-perfect-pasta" class="absolute inset-0 z-10"><span class="sr-only">Read article</span></a>
-          <div class="h-52 bg-slate-200 overflow-hidden relative">
-            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&h=400&fit=crop" alt="Food"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            </div>
-          </div>
-          <div class="p-6">
-            <span
-              class="inline-block px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-bold uppercase tracking-wider mb-3">Food</span>
-            <h3 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors">Mastering the Perfect Pasta
-            </h3>
-            <p class="text-slate-500 text-sm line-clamp-2">Secrets passed down from generations to make the perfect al
-              dente pasta from scratch.</p>
-          </div>
-        </article>
-
-        <!-- Post 3 -->
-        <article class="glass-card overflow-hidden group relative">
-          <a href="blog.html#minimalist-living-space" class="absolute inset-0 z-10"><span class="sr-only">Read article</span></a>
-          <div class="h-52 bg-slate-200 overflow-hidden relative">
-            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=600&h=400&fit=crop" alt="Lifestyle"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            </div>
-          </div>
-          <div class="p-6">
-            <span
-              class="inline-block px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-xs font-bold uppercase tracking-wider mb-3">Lifestyle</span>
-            <h3 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors">Minimalist Living Space</h3>
-            <p class="text-slate-500 text-sm line-clamp-2">How letting go of physical things gave me more space to
-              breathe.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-10 text-center text-slate-500 text-sm">
-    <p>&copy; 2026 Inside Nabin. Flowing with creativity.</p>
-  </footer>
-
-  <script src="blogs.js"></script>
-  <script src="blog-detail.js"></script>
 </body>
 
 </html>

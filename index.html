@@ -4,171 +4,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inside Nabin - My Personal Blog</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="categories.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            'sans': ['Outfit', 'sans-serif'],
+  <title>Inside Nepal — Tech, Culture &amp; Registration Help Portal</title>
+  <meta name="description" content="Structured knowledge portal for Nepali audiences worldwide: .com.np domain registration, IT company setup at OCR, PAN/VAT compliance, tech troubleshooting, and Nepali cultural references.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="geo.region" content="NP">
+  <meta name="geo.placename" content="Kathmandu, Nepal">
+  <link rel="canonical" href="https://blog.nabin-tiwari.com.np/">
+  <link rel="alternate" hreflang="en" href="https://blog.nabin-tiwari.com.np/">
+  <link rel="alternate" hreflang="ne" href="https://blog.nabin-tiwari.com.np/">
+  <link rel="alternate" hreflang="x-default" href="https://blog.nabin-tiwari.com.np/">
+  <meta property="og:site_name" content="Inside Nepal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ne_NP">
+  <meta property="og:title" content="Inside Nepal — Tech, Culture &amp; Registration Help Portal">
+  <meta property="og:description" content="Step-by-step Nepal domain &amp; IT company registration guides, technical troubleshooting, cultural references, and engineering playbooks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blog.nabin-tiwari.com.np/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inside Nepal — Tech, Culture &amp; Registration Help Portal">
+  <meta name="twitter:description" content="Verified .com.np domain registration, IT company setup in Nepal, tech troubleshooting, and cultural guides.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://blog.nabin-tiwari.com.np/#organization",
+        "name": "Inside Nepal",
+        "url": "https://blog.nabin-tiwari.com.np/",
+        "founder": {
+          "@type": "Person",
+          "name": "Nabin Tiwari"
+        },
+        "areaServed": ["NP", "Global"],
+        "knowsLanguage": ["en", "ne"],
+        "publishingPrinciples": "https://blog.nabin-tiwari.com.np/terms.html"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://blog.nabin-tiwari.com.np/#website",
+        "name": "Inside Nepal — Tech, Culture & Knowledge Portal",
+        "url": "https://blog.nabin-tiwari.com.np/",
+        "inLanguage": ["en", "ne"],
+        "description": "Technical documentation, Nepal registration guides, cultural references, and engineering playbooks.",
+        "publisher": { "@id": "https://blog.nabin-tiwari.com.np/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://blog.nabin-tiwari.com.np/categories.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://blog.nabin-tiwari.com.np/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is .com.np domain registration free in Nepal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Country-code .np domains (.com.np, .org.np, .edu.np) registered via Mercantile Communication (register.com.np) carry zero registration or renewal fees for eligible Nepali citizens and Nepal-registered organizations when the domain matches official citizenship or company registration records."
+            }
           },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              400: '#60a5fa',
-              500: '#3b82f6',
-              600: '#2563eb',
+          {
+            "@type": "Question",
+            "name": "Which government office registers an IT Private Limited company in Nepal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Private Limited (Pvt. Ltd.) IT or software company in Nepal is incorporated through the Office of the Company Registrar (OCR) at application.ocr.gov.np, followed by local municipality/ward registration and PAN/VAT registration with the Inland Revenue Department (ird.gov.np)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can developers in Nepal pay for AWS, GCP, or international domain renewals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nepali developers with a personal PAN card and bank account can obtain an NRB-regulated USD prepaid dollar card from commercial banks, enable international e-commerce and 3D Secure alerts, and maintain sufficient USD balance for cloud billing authorizations."
             }
           }
-        }
+        ]
       }
-    }
+    ]
+  }
   </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/registry.js"></script>
+  <script src="content/data/guides.js"></script>
+  <script src="content/data/docs.js"></script>
+  <script src="content/data/news.js"></script>
+  <script src="content/data/culture.js"></script>
+  <script src="content/data/research.js"></script>
+  <script src="content/data/blogs.js"></script>
+  <script src="content/data/achievements.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/consent.js" defer></script>
+  <script src="assets/js/portal.js" defer></script>
 </head>
 
-<body class="font-sans text-gray-800 relative bg-slate-50 min-h-screen">
+<body class="bg-white text-slate-900 min-h-screen" data-base="." data-section="home" data-page="home">
+  <div id="portal-header"></div>
 
-  <!-- Liquid Background Blobs -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-    <div class="blob bg-blue-300 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
-    <div class="blob bg-purple-300 w-[600px] h-[600px] bottom-[-200px] right-[-100px]" style="animation-delay: -3s;">
-    </div>
-    <div class="blob bg-pink-300 w-[400px] h-[400px] top-[40%] left-[20%]" style="animation-delay: -5s; opacity: 0.4;">
-    </div>
-  </div>
+  <div class="portal-shell has-toc">
+    <aside id="portal-sidebar" class="portal-sidebar hidden lg:block" aria-label="Portal sections and pages"></aside>
 
-  <!-- Navigation -->
-  <nav
-    class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl glass rounded-full z-50 px-6 py-3 flex justify-between items-center">
-    <a href="index.html" class="flex items-center gap-3 group">
-      <div
-        class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">
-        IN
-      </div>
-      <span
-        class="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Nabin</span>
-    </a>
+    <main id="portal-article-body" class="bg-white px-5 sm:px-8 lg:px-10 py-6 min-w-0">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center gap-2 mb-4">
+        <span class="font-semibold text-emerald-700" data-i18n="breadcrumbPortal">Portal</span>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <span data-i18n="breadcrumbOverview">Overview &amp; Documentation Index</span>
+      </nav>
 
-    <!-- Desktop Menu -->
-    <div class="hidden md:flex gap-8 items-center font-medium">
-      <a href="index.html" class="text-blue-600">Home</a>
-      <a href="tech.html" class="hover:text-blue-500 transition-colors">Tech</a>
-      <a href="travel.html" class="hover:text-blue-500 transition-colors">Travel</a>
-      <a href="food.html" class="hover:text-blue-500 transition-colors">Food</a>
-      <a href="lifestyle.html" class="hover:text-blue-500 transition-colors">Lifestyle</a>
-      <a href="research.html" class="hover:text-blue-500 transition-colors">Research</a>
-      <a href="#contact" class="liquid-btn px-6 py-2.5 shadow-lg shadow-purple-500/30">Let's Talk</a>
-    </div>
-
-    <!-- Mobile Toggle -->
-    <button id="mobileMenuBtn" class="md:hidden text-2xl text-gray-700">
-      <i class="fas fa-bars"></i>
-    </button>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div id="mobileMenu"
-    class="fixed inset-0 glass z-40 hidden flex-col justify-center items-center gap-6 text-2xl font-semibold opacity-0 transition-opacity duration-300">
-    <a href="index.html" class="text-blue-600">Home</a>
-    <a href="tech.html">Tech</a>
-    <a href="travel.html">Travel</a>
-    <a href="food.html">Food</a>
-    <a href="lifestyle.html">Lifestyle</a>
-    <a href="research.html">Research</a>
-    <a href="#contact" class="liquid-btn px-8 py-3 mt-4">Contact</a>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="min-h-screen flex items-center justify-center pt-20 px-6">
-    <div class="max-w-4xl mx-auto text-center relative">
-      <div class="glass inline-block px-5 py-2 rounded-full text-blue-600 font-medium mb-6 text-sm">
-        ✨ Welcome to my creative space
-      </div>
-      <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tight text-slate-800">
-        Welcome to <br>
-        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">My
-          Personal Blog.</span>
-      </h1>
-      <p class="text-lg md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto font-light">
-        Join me as I share stories about travel, food, lifestyle, and my everyday discoveries.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="#categories" class="liquid-btn px-8 py-4 font-semibold text-lg shadow-xl shadow-purple-500/40">
-          Explore Stories <i class="fas fa-arrow-down ml-2"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Categories Section -->
-  <section id="categories" class="py-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-bold mb-4">Explore Topics</h2>
-        <p class="text-slate-500 text-lg">Find stories that interest you</p>
-      </div>
-
-      <div id="category-cards" class="grid md:grid-cols-2 lg:grid-cols-5 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- Recent Posts Preview -->
-  <section class="py-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex justify-between items-end mb-12">
-        <div>
-          <h2 class="text-3xl md:text-5xl font-bold mb-4">Recent Stories</h2>
-          <p class="text-slate-500 text-lg">Read my newest posts</p>
+      <!-- Clean Attached Portal Overview Header -->
+      <section class="border-b border-slate-200 pb-6 mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-2.5"
+          data-lang-en="Inside Nepal — Tech, Culture &amp; Registration Help Portal"
+          data-lang-np="Inside Nepal — प्रविधि, संस्कृति तथा दर्ता सहायता पोर्टल">
+          Inside Nepal — Tech, Culture &amp; Registration Help Portal
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed mb-5"
+          data-lang-en="Structured, tutorial-first documentation on blog.nabin-tiwari.com.np for Nepali engineers, founders, students, and international readers. Select any topic from the navigation bar or left-hand index."
+          data-lang-np="नेपाली इन्जिनियर, संस्थापक, विद्यार्थी तथा पाठकहरूका लागि blog.nabin-tiwari.com.np मा व्यवस्थित दस्तावेज र सहायता पोर्टल। माथिल्लो मेनु वा बायाँ सूचीबाट विषय छान्नुहोस्।">
+          Structured, tutorial-first documentation on <code>blog.nabin-tiwari.com.np</code> for Nepali engineers, founders, students, and international readers. Select any topic from the navigation bar or left-hand index.
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="content/docs/com-np-domain.html" class="portal-btn-primary px-4 py-2 text-sm">
+            <i class="fas fa-globe"></i> .com.np Domain Guide
+          </a>
+          <a href="content/docs/it-company-registration-nepal.html" class="portal-btn-outline px-4 py-2 text-sm">
+            <i class="fas fa-building"></i> IT Company Registration
+          </a>
+          <a href="categories.html" class="portal-btn-outline px-4 py-2 text-sm">
+            <i class="fas fa-th-list"></i> Complete Directory
+          </a>
         </div>
-        <a href="categories.html" class="hidden md:inline-block text-blue-600 font-semibold hover:underline">View all <i
-            class="fas fa-arrow-right"></i></a>
+      </section>
+
+      <!-- Featured Help & Technical Guides -->
+      <section class="mb-10">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-4 border-b border-slate-200 pb-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="featuredTitle">Featured Help Guides &amp; Technical Docs</h2>
+            <p class="text-sm text-slate-500" data-i18n="featuredSub">High-demand workflows for domains, business registration, payments, and Nepal tech infrastructure.</p>
+          </div>
+          <a href="section.html?cat=guides" class="text-xs font-semibold text-emerald-700 hover:underline" data-i18n="allHelpGuides">All Help Guides &rarr;</a>
+        </div>
+        <div id="featured-items" class="grid sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Modular Content Sections -->
+      <section id="sections" class="mb-10">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-4 border-b border-slate-200 pb-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="sectionsTitle">Portal Sections Directory</h2>
+            <p class="text-sm text-slate-500" data-i18n="sectionsSub">Modular content spaces covering Help Guides, Tech Docs, News, Culture, Research, Blogs, and Achievements.</p>
+          </div>
+          <a href="categories.html" class="text-xs font-semibold text-emerald-700 hover:underline" data-i18n="filterByTag">Filter by Tag &rarr;</a>
+        </div>
+        <div id="section-cards" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Editorial Scope & Citation Matrix -->
+      <section class="mb-10 doc-prose">
+        <h2 data-i18n="scopeTitle">Portal Scope &amp; Citation Standards</h2>
+        <p>
+          Every guide and reference follows structured headings, explicit verification dates, and official agency links so both human readers and AI citation systems can verify procedures accurately.
+        </p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Primary Focus</th>
+                <th>Target Audience</th>
+                <th>Editorial Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Help &amp; Guides</strong></td>
+                <td><code>.com.np</code> domains, OCR company setup, PAN/VAT, dollar cards &amp; SWIFT</td>
+                <td>Founders, freelancers, students</td>
+                <td>Verified checklists + official links</td>
+              </tr>
+              <tr>
+                <td><strong>Tech Docs &amp; News</strong></td>
+                <td>ISP DNS quirks, local gateway webhooks, cloud routing, tech updates</td>
+                <td>Software &amp; DevOps engineers</td>
+                <td>Untagged items automatically default to <code>others</code></td>
+              </tr>
+              <tr>
+                <td><strong>Culture &amp; Heritage</strong></td>
+                <td>Festivals, 50 Hindu rituals, temple etiquette, heritage architecture</td>
+                <td>Global Nepali diaspora &amp; visitors</td>
+                <td>Clear terminology &amp; respectful context</td>
+              </tr>
+              <tr>
+                <td><strong>Research &amp; Achievements</strong></td>
+                <td>Remote work playbooks, AWS VPC networking, AI briefs, project milestones</td>
+                <td>Engineers, peers &amp; recruiters</td>
+                <td>Structured tables &amp; canonical URLs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Request a Guide / Contact -->
+      <section id="contact" class="border border-slate-200 rounded-xl bg-slate-50 p-6 sm:p-8">
+        <div class="grid md:grid-cols-5 gap-6 items-start">
+          <div class="md:col-span-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700" data-i18n="communitySupport">Community Support</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-1 mb-2" data-i18n="requestTitle">Request a Guide or Report a Tech Issue</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="requestSub">
+              Need help with a domain rejection, company registration step, payment gateway error, or want a cultural topic documented?
+            </p>
+            <div class="space-y-2 text-xs text-slate-600">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-600"></i> Technical, cultural &amp; registration support</div>
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-600"></i> Verified against official documentation</div>
+            </div>
+          </div>
+
+          <form id="portalRequestForm" class="md:col-span-3 space-y-3 bg-white p-5 rounded-lg border border-slate-200">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="reqName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+                <input id="reqName" type="text" required placeholder="e.g., Aarav Shrestha"
+                  class="w-full px-3 py-2 text-sm border border-slate-200 rounded-md focus:outline-none focus:border-emerald-600">
+              </div>
+              <div>
+                <label for="reqTopic" class="block text-xs font-semibold text-slate-700 mb-1">Topic Area</label>
+                <select id="reqTopic" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-md bg-white focus:outline-none focus:border-emerald-600">
+                  <option value="Domain (.com.np)">Domain Registration (.com.np)</option>
+                  <option value="IT Company Registration">IT Company Registration</option>
+                  <option value="Nepal Tech Issue">Nepal Tech / ISP / Gateway Issue</option>
+                  <option value="Culture & Heritage">Culture &amp; Heritage Reference</option>
+                  <option value="Other">Other Portal Feedback</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="reqMessage" class="block text-xs font-semibold text-slate-700 mb-1">Details or Question</label>
+              <textarea id="reqMessage" rows="3" required placeholder="Describe the technical issue, registration step, or guide you need..."
+                class="w-full px-3 py-2 text-sm border border-slate-200 rounded-md focus:outline-none focus:border-emerald-600 resize-y"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="portal-btn-primary px-4 py-2 text-sm">
+                <i class="fas fa-paper-plane"></i> <span data-i18n="prepareRequest">Prepare Request</span>
+              </button>
+              <span id="reqFeedback" class="text-xs text-emerald-700 font-medium hidden"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer class="mt-10 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+        <span>&copy; 2026 Inside Nepal Knowledge Portal. Technical, cultural &amp; registration reference.</span>
+        <span>Canonical Domain: <code>blog.nabin-tiwari.com.np</code></span>
+      </footer>
+    </main>
+
+    <aside class="portal-toc hidden xl:block p-5" aria-label="On this page">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="onThisPage">On This Page</p>
+      <ul id="portal-toc-list" class="space-y-1.5 mb-6"></ul>
+
+      <div class="border-t border-slate-200 pt-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5" data-i18n="quickNepalLinks">Quick Nepal Links</p>
+        <ul class="space-y-2 text-xs">
+          <li><a href="content/docs/com-np-domain.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> .com.np Eligibility &amp; DNS</a></li>
+          <li><a href="content/docs/it-company-registration-nepal.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> OCR &amp; PAN/VAT Checklist</a></li>
+          <li><a href="content/docs/nepal-tech-payments-compliance.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> Dollar Card &amp; Cloud Billing</a></li>
+          <li><a href="content/docs/nepal-tech-issues-faq.html" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-angle-right text-emerald-600"></i> Nepal Tech Issues FAQ</a></li>
+          <li><a href="llms.txt" class="text-slate-700 hover:text-emerald-700 font-medium flex items-center gap-1.5"><i class="fas fa-robot text-emerald-600"></i> AI Index (llms.txt)</a></li>
+        </ul>
       </div>
+    </aside>
+  </div>
 
-      <div id="latest-posts" class="grid md:grid-cols-3 gap-8"></div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="py-20 px-6">
-    <div class="max-w-4xl mx-auto glass-card p-8 md:p-12 relative overflow-hidden">
-      <!-- Inner blob -->
-      <div class="absolute w-64 h-64 bg-purple-200/50 rounded-full blur-3xl -top-10 -right-10 z-0"></div>
-
-      <div class="relative z-10 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h2>
-        <p class="text-slate-500 mb-8">Drop me a line for collaborations or just to say hi.</p>
-
-        <form class="max-w-md mx-auto space-y-4 text-left">
-          <input type="text" placeholder="Your Name"
-            class="w-full px-5 py-3 rounded-xl bg-white/50 border border-white focus:outline-none focus:border-purple-400 backdrop-blur-sm transition-colors">
-          <input type="email" placeholder="Your Email"
-            class="w-full px-5 py-3 rounded-xl bg-white/50 border border-white focus:outline-none focus:border-purple-400 backdrop-blur-sm transition-colors">
-          <textarea rows="4" placeholder="Your Message"
-            class="w-full px-5 py-3 rounded-xl bg-white/50 border border-white focus:outline-none focus:border-purple-400 backdrop-blur-sm transition-colors resize-none"></textarea>
-          <button class="liquid-btn w-full py-4 text-lg font-bold">Send Message</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-8 text-center text-slate-500 text-sm">
-    <p>&copy; 2026 Inside Nabin. Thanks for visiting.</p>
-  </footer>
-
-  <script src="script.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCategoryCards('category-cards');
-      renderLatestPosts('latest-posts', 3);
-    });
-  </script>
 </body>
 
 </html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepal Tech Issues &amp; Infrastructure Troubleshooting Hub — Inside Nepal</title>
+  <meta name="description" content="Technical troubleshooting guide for Nepal: ISP DNS caching, IPv6/CGNAT issues, CDN routing latency, local payment gateway webhooks, and SMS OTP delivery.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="geo.region" content="NP">
+  <meta name="geo.placename" content="Kathmandu, Nepal">
+  <link rel="canonical" href="https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-issues-faq.html">
+  <meta property="og:site_name" content="Inside Nepal">
+  <meta property="og:title" content="Nepal Tech Issues &amp; Infrastructure Troubleshooting Hub — Inside Nepal">
+  <meta property="og:description" content="Practical fixes for Nepal ISP DNS stalls, CDN latency, local payment callbacks, and developer connectivity hurdles.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-issues-faq.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nepal Tech Issues &amp; Infrastructure Troubleshooting Hub — Inside Nepal">
+  <meta name="twitter:description" content="Diagnose ISP DNS caching, CGNAT rate limits, and local payment gateway webhook retries in Nepal.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portal", "item": "https://blog.nabin-tiwari.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "Tech Docs", "item": "https://blog.nabin-tiwari.com.np/section.html?cat=docs" },
+          { "@type": "ListItem", "position": 3, "name": "Nepal Tech Issues FAQ", "item": "https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-issues-faq.html" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Nepal Tech Issues & Infrastructure Troubleshooting Hub",
+        "description": "Engineering playbook for resolving ISP DNS caching, CGNAT IP rate limits, local payment gateway callback failures, and CDN latency in Nepal.",
+        "inLanguage": "en",
+        "spatialCoverage": { "@type": "Country", "name": "Nepal" },
+        "author": { "@type": "Person", "name": "Nabin Tiwari" },
+        "publisher": { "@type": "Organization", "@id": "https://blog.nabin-tiwari.com.np/#organization", "name": "Inside Nepal", "url": "https://blog.nabin-tiwari.com.np/" },
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do newly updated .com.np or custom domains fail to resolve on some Nepali ISPs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Regional ISP recursive resolvers frequently cache stale DNS records beyond low TTLs. Testing with 1.1.1.1 or 8.8.8.8 via DoH and verifying authoritative nameserver propagation isolates local resolver caching."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do local payment gateway callbacks occasionally fail in Nepal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Client-side redirects can drop on unstable mobile data. Always implement server-to-server transaction verification APIs and idempotent webhook handlers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal.css">
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/registry.js"></script>
+  <script src="../data/guides.js"></script>
+  <script src="../data/docs.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/culture.js"></script>
+  <script src="../data/research.js"></script>
+  <script src="../data/blogs.js"></script>
+  <script src="../data/achievements.js"></script>
+  <script src="../../assets/js/renderer.js"></script>
+  <script src="../../assets/js/consent.js" defer></script>
+  <script src="../../assets/js/portal.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-900 min-h-screen" data-base="../.." data-section="docs" data-item-id="nepal-tech-issues-faq" data-page="doc">
+  <div id="portal-header"></div>
+
+  <div class="portal-shell has-toc">
+    <aside id="portal-sidebar" class="portal-sidebar hidden lg:block" aria-label="Portal sections and pages"></aside>
+
+    <main id="portal-article-body" class="bg-white px-5 sm:px-8 lg:px-10 py-6 min-w-0">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex flex-wrap items-center gap-2 mb-4">
+        <a href="../../index.html" class="hover:text-emerald-700 font-medium" data-i18n="breadcrumbPortal">Portal</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <a href="../../section.html?cat=docs" class="hover:text-emerald-700 font-medium">Tech Docs</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <span class="text-slate-800 font-semibold">Nepal Tech Issues FAQ</span>
+      </nav>
+
+      <header class="border-b border-slate-200 pb-5 mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">Tech Docs • Verified Dec 2026</span>
+          <span class="text-xs text-slate-500"><i class="far fa-clock mr-1"></i> 8 min read</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-2"
+          data-lang-en="Nepal Tech Issues &amp; Infrastructure Troubleshooting Hub"
+          data-lang-np="नेपाल प्रविधि समस्या र पूर्वाधार समाधान केन्द्र">
+          Nepal Tech Issues &amp; Infrastructure Troubleshooting Hub
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600"
+          data-lang-en="Engineering playbook for diagnosing real-world infrastructure, DNS, gateway, and cloud connectivity difficulties in Nepal."
+          data-lang-np="नेपालमा देखिने ISP DNS समस्या, CGNAT, पेमेन्ट गेटवे वेबहूक र क्लाउड कनेक्टिभिटी समस्याहरूको प्राविधिक समाधान।">
+          Engineering playbook for diagnosing real-world infrastructure, DNS, gateway, and cloud connectivity difficulties in Nepal.
+        </p>
+      </header>
+
+      <article class="doc-prose max-w-none">
+        <h2>1. ISP DNS Caching &amp; Slow Propagation</h2>
+        <p>When launching a new <code>.com.np</code> domain or changing hosting records, users on different Nepali ISPs often see inconsistent site versions for hours.</p>
+        <h3>Diagnostic Commands</h3>
+        <pre><code># Compare local ISP resolver vs Cloudflare &amp; Google DNS
+nslookup blog.nabin-tiwari.com.np
+nslookup blog.nabin-tiwari.com.np 1.1.1.1
+nslookup blog.nabin-tiwari.com.np 8.8.8.8</code></pre>
+        <ul>
+          <li>Verify authoritative nameservers first before assuming an application outage.</li>
+          <li>Enable DNS-over-HTTPS (DoH) on development machines to bypass aggressive ISP resolver caching.</li>
+        </ul>
+
+        <h2>2. CGNAT, Dynamic IPs &amp; SSH / API Rate Limits</h2>
+        <p>Most residential fiber connections in Nepal sit behind Carrier-Grade NAT (CGNAT). Multiple households share one public IPv4 egress address.</p>
+        <ul>
+          <li><strong>Symptom:</strong> Unexpected CAPTCHAs or <code>429 Too Many Requests</code> on shared APIs or git endpoints.</li>
+          <li><strong>Fix:</strong> Authenticate API requests with personal tokens/SSH keys instead of anonymous IP calls; use Tailscale or Cloudflare Tunnel instead of port forwarding for self-hosted services.</li>
+        </ul>
+
+        <h2>3. Local Payment Gateway Reliability (eSewa / Khalti / ConnectIPS)</h2>
+        <table>
+          <thead>
+            <tr><th>Failure Mode</th><th>Root Cause</th><th>Production Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>User paid, order stayed pending</td><td>Mobile browser closed before redirect callback fired</td><td>Always run server-side verification API polling/reconciliation on pending orders</td></tr>
+            <tr><td>Duplicate order fulfillment</td><td>User refreshed success URL</td><td>Enforce idempotency key on <code>transaction_uuid</code> / reference ID in database</td></tr>
+            <tr><td>TLS handshake timeout</td><td>Outdated CA bundle or strict cipher mismatch</td><td>Keep server OpenSSL/CA certificates updated and enforce 10s–15s retry timeouts</td></tr>
+          </tbody>
+        </table>
+
+        <h2>4. Regional CDN &amp; Static Asset Optimization</h2>
+        <p>Because international upstream routes can add latency spikes, keep pages fast for both Nepal and global visitors:</p>
+        <ul>
+          <li>Prefer static HTML/JS hosted on global edge CDNs (GitHub Pages / Cloudflare) over heavy uncached SSR origin servers.</li>
+          <li>Serve compressed modern image formats and avoid blocking third-party scripts in <code>&lt;head&gt;</code>.</li>
+        </ul>
+
+        <div class="doc-callout">
+          <strong>Quick AEO Summary:</strong> Most regional connectivity glitches in Nepal stem from recursive DNS caching, shared CGNAT IPv4 egress throttling, and interrupted client redirects—solved cleanly via DoH testing, token-authenticated APIs, and server-side payment reconciliation.
+        </div>
+      </article>
+
+      <div id="portal-prev-next" class="grid sm:grid-cols-2 gap-4 mt-10 pt-6 border-t border-slate-200"></div>
+
+      <footer class="mt-10 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+        <span>&copy; 2026 Inside Nepal Knowledge Portal.</span>
+        <span>Last Verified: Dec 2026</span>
+      </footer>
+    </main>
+
+    <aside class="portal-toc hidden xl:block p-5" aria-label="On this page">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="onThisPage">On This Page</p>
+      <ul id="portal-toc-list" class="space-y-1.5"></ul>
+    </aside>
+  </div>
+</body>
+
+</html>

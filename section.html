@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section Hub — Inside Nepal Knowledge Portal</title>
+  <meta name="description" content="Explore modular portal sections: Help &amp; Registration Guides, Technical Documentation, Tech News, Culture &amp; Heritage, Research, Blogs, and Achievements.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="geo.region" content="NP">
+  <link rel="canonical" href="https://blog.nabin-tiwari.com.np/section.html">
+  <meta property="og:site_name" content="Inside Nepal">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/registry.js"></script>
+  <script src="content/data/guides.js"></script>
+  <script src="content/data/docs.js"></script>
+  <script src="content/data/news.js"></script>
+  <script src="content/data/culture.js"></script>
+  <script src="content/data/research.js"></script>
+  <script src="content/data/blogs.js"></script>
+  <script src="content/data/achievements.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/consent.js" defer></script>
+  <script src="assets/js/portal.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-900 min-h-screen" data-base="." data-section="guides" data-page="section">
+  <div id="portal-header"></div>
+
+  <div class="portal-shell has-toc">
+    <aside id="portal-sidebar" class="portal-sidebar hidden lg:block" aria-label="Portal sections and pages"></aside>
+
+    <main id="portal-article-body" class="bg-white px-5 sm:px-8 lg:px-10 py-6 min-w-0">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center gap-2 mb-4">
+        <a href="index.html" class="hover:text-emerald-700 font-medium" data-i18n="breadcrumbPortal">Portal</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <span id="section-breadcrumb" class="font-semibold text-slate-800">Section</span>
+      </nav>
+
+      <header class="border-b border-slate-200 pb-6 mb-6">
+        <span id="section-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 mb-3">
+          Section
+        </span>
+        <h1 id="section-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Section</h1>
+        <p id="section-description" class="text-sm sm:text-base text-slate-600 max-w-3xl"></p>
+      </header>
+
+      <section class="doc-prose mb-8">
+        <h2 data-lang-en="Section Scope &amp; Key Topics" data-lang-np="खण्डको दायरा र मुख्य विषयहरू">Section Scope &amp; Key Topics</h2>
+        <ul id="section-points"></ul>
+
+        <h2 data-lang-en="Available Entries &amp; Guides" data-lang-np="उपलब्ध लेख तथा निर्देशिकाहरू">Available Entries &amp; Guides</h2>
+      </section>
+
+      <div id="section-tag-filters" class="flex flex-wrap gap-2 mb-5"></div>
+      <div id="section-posts" class="grid sm:grid-cols-2 gap-4"></div>
+
+      <footer class="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+        <span>&copy; 2026 Inside Nepal Knowledge Portal.</span>
+        <a href="categories.html" class="text-emerald-700 font-semibold hover:underline">Full Topic Directory</a>
+      </footer>
+    </main>
+
+    <aside class="portal-toc hidden xl:block p-5" aria-label="On this page">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="onThisPage">On This Page</p>
+      <ul id="portal-toc-list" class="space-y-1.5"></ul>
+    </aside>
+  </div>
+
+</body>
+
+</html>
