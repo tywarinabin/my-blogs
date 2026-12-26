@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}} — Inside Nepal</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="geo.region" content="NP">
+  <meta name="geo.placename" content="Kathmandu, Nepal">
+  <link rel="canonical" href="https://blog.nabin-tiwari.com.np/content/{{FOLDER}}/{{SLUG}}.html">
+  <meta property="og:site_name" content="Inside Nepal">
+  <meta property="og:title" content="{{TITLE}} — Inside Nepal">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.nabin-tiwari.com.np/content/{{FOLDER}}/{{SLUG}}.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}} — Inside Nepal">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portal", "item": "https://blog.nabin-tiwari.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "{{CATEGORY_NAME}}", "item": "https://blog.nabin-tiwari.com.np/section.html?cat={{CATEGORY_ID}}" },
+          { "@type": "ListItem", "position": 3, "name": "{{SHORT_TITLE}}", "item": "https://blog.nabin-tiwari.com.np/content/{{FOLDER}}/{{SLUG}}.html" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "{{TITLE}}",
+        "description": "{{DESCRIPTION}}",
+        "inLanguage": "en",
+        "spatialCoverage": { "@type": "Country", "name": "Nepal" },
+        "author": { "@type": "Person", "name": "Nabin Tiwari" },
+        "publisher": { "@type": "Organization", "@id": "https://blog.nabin-tiwari.com.np/#organization", "name": "Inside Nepal" },
+        "datePublished": "{{YYYY-MM-DD}}",
+        "dateModified": "{{YYYY-MM-DD}}",
+        "citation": ["{{OFFICIAL_SOURCE_URL}}"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "{{FAQ_QUESTION}}",
+            "acceptedAnswer": { "@type": "Answer", "text": "{{FAQ_ANSWER}}" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/portal.css">
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/registry.js"></script>
+  <script src="../data/guides.js"></script>
+  <script src="../data/docs.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/culture.js"></script>
+  <script src="../data/research.js"></script>
+  <script src="../data/blogs.js"></script>
+  <script src="../data/achievements.js"></script>
+  <script src="../../assets/js/renderer.js"></script>
+  <script src="../../assets/js/consent.js" defer></script>
+  <script src="../../assets/js/portal.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-900 min-h-screen" data-base="../.." data-section="{{CATEGORY_ID}}" data-item-id="{{ITEM_ID}}" data-page="doc">
+  <div id="portal-header"></div>
+
+  <div class="portal-shell has-toc">
+    <aside id="portal-sidebar" class="portal-sidebar hidden lg:block" aria-label="Portal sections and pages"></aside>
+
+    <main id="portal-article-body" class="bg-white px-5 sm:px-8 lg:px-10 py-6 min-w-0">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex flex-wrap items-center gap-2 mb-4">
+        <a href="../../index.html" class="hover:text-emerald-700 font-medium" data-i18n="breadcrumbPortal">Portal</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <a href="../../section.html?cat={{CATEGORY_ID}}" class="hover:text-emerald-700 font-medium">{{CATEGORY_NAME}}</a>
+        <i class="fas fa-chevron-right text-[10px]"></i>
+        <span class="text-slate-800 font-semibold">{{SHORT_TITLE}}</span>
+      </nav>
+
+      <header class="border-b border-slate-200 pb-5 mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">{{BADGE_LABEL}}</span>
+          <span class="text-xs text-slate-500"><i class="far fa-clock mr-1"></i> {{READ_TIME}}</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-2"
+          data-lang-en="{{TITLE}}"
+          data-lang-np="{{TITLE_NP}}">
+          {{TITLE}}
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600"
+          data-lang-en="{{DESCRIPTION}}"
+          data-lang-np="{{DESCRIPTION_NP}}">
+          {{DESCRIPTION}}
+        </p>
+      </header>
+
+      <article class="doc-prose max-w-none">
+        <div class="doc-callout">
+          <strong>Quick Answer:</strong> {{QUICK_ANSWER}}
+        </div>
+
+        <h2>1. Overview &amp; Key Details</h2>
+        <p>{{BODY_INTRO}}</p>
+
+        <h2>2. Official Sources &amp; Citations</h2>
+        <ul>
+          <li><a href="{{OFFICIAL_SOURCE_URL}}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold hover:underline">{{OFFICIAL_SOURCE_NAME}}</a></li>
+        </ul>
+      </article>
+
+      <div id="portal-prev-next" class="grid sm:grid-cols-2 gap-4 mt-10 pt-6 border-t border-slate-200"></div>
+      <footer id="portal-footer" class="mt-10 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap justify-between items-center gap-3"></footer>
+    </main>
+
+    <aside class="portal-toc hidden xl:block p-5" aria-label="On this page">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="onThisPage">On This Page</p>
+      <ul id="portal-toc-list" class="space-y-1.5"></ul>
+    </aside>
+  </div>
+</body>
+
+</html>

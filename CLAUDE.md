@@ -1,106 +1,56 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides authoritative project context and engineering rules for AI assistants working in **Inside Nepal** (`blog.nabin-tiwari.com.np`).
+
+---
 
 ## Project Overview
 
-Personal blog website "Inside Nabin" built with Tailwind CSS and vanilla JavaScript. Clean, professional design with purple theme. No build process or dependencies required. Hosted on GitHub Pages at blog.nabin-tiwari.com.np.
+- **Brand:** `Inside Nepal` (monogram `IN`)
+- **Domain:** `https://blog.nabin-tiwari.com.np/` (via `CNAME`, deployed on GitHub Pages from `master`)
+- **Purpose:** Global, zero-build static knowledge portal serving Nepali engineers, founders, students, and international audiences across Nepal registration guides (`.com.np`, OCR IT company, payments), technical troubleshooting, tech news, culture/Panchang/rituals, cricket/sports, exams/civic services, research playbooks, blogs, and achievements.
+- **Stack:** Vanilla HTML5, ES6+ JavaScript (no bundler, no `npm`, must work on both `https://` and `file://`), Tailwind CSS via Play CDN, Font Awesome 6.4, `DM Sans` + `JetBrains Mono`.
 
-## Development
+---
 
-Simply open `index.html` in a browser. For live reload, 
-```
+## Architecture & File Map
 
-## File Structure
+### Root Entrypoints
+- `index.html` — Portal Home (`data-page="home"`), includes `@graph` JSON-LD (`Organization`, `WebSite`, `FAQPage`).
+- `section.html` — Single unified category hub (`?cat=<id>`, `data-page="section"`), injects dynamic `CollectionPage` + `BreadcrumbList` JSON-LD.
+- `blog.html` — Single dynamic reader (`?id=<slug>` or `#<slug>`, `data-page="reader"`), injects dynamic `Article` + `BreadcrumbList` JSON-LD.
+- `categories.html` — Full keyword/category/tag directory (`data-page="directory"`).
+- `terms.html` & `privacy.html` — Legal & GDPR/ePrivacy cookie policy pages (`data-page="legal"`).
 
-```
-index.html      - Home page with hero, about, blog section, newsletter, contact
-blog.html       - Individual blog post page with clean URL routing
-category.html   - Category listing page (filtered blog posts)
-script.js       - Home page logic and blog data
-blog.js         - Blog detail page logic with content rendering
-category.js     - Category page logic and filtering
-.htaccess       - URL rewriting for clean blog URLs
-```
+### Modular Assets (`assets/`)
+- `assets/css/portal.css` — Consolidated stylesheet. **Critical layout invariants:**
+  - `--portal-header-h: 96px` (`#portal-header` is `position: fixed; top: 0; left: 0; right: 0; height: 96px; z-index: 40`).
+  - `html { overflow-y: scroll; scrollbar-gutter: stable; font-size: 16px !important; scroll-padding-top: calc(var(--portal-header-h) + 16px); }`.
+  - `html, body { font-family: 'DM Sans', ... !important; }`, `body { overflow-x: clip; }` (NEVER `overflow-x: hidden`, which breaks `position: sticky` on sidebars).
+  - `.portal-shell` is uniformly 3-column at `xl:` (`272px minmax(0, 1fr) 240px`) across every portal page so font scale and container width never shift between pages.
+  - `.doc-prose pre` (`max-width: 100%; overflow-x: auto`) and `.doc-prose table` (`display: block; overflow-x: auto`) prevent horizontal zoom-out on narrow viewports.
+- `assets/js/config.js` — `SITE_CONFIG` and `CONTENT_TYPES` (`guides`, `docs`, `news`, `culture`, `research`, `blogs`, `achievements`).
+- `assets/js/i18n.js` — `PortalI18n` (`en` / `np`, persisted in `localStorage.getItem('siteLang')`).
+- `assets/js/registry.js` — `PortalRegistry` (`register`, `getAll`, `getById`, `getByCategory`, `getFeatured`, `search`, `getAllTags`). Normalizes empty/omitted `tags` to `['others']`.
+- `assets/js/renderer.js` — XSS-safe `PortalUI` (`escapeHTML`, `resolveUrl`, `createCardHTML`, `renderItems` with `showReset`/`onReset` empty states, `renderSectionCards`).
+- `assets/js/consent.js` — `PortalConsent` GDPR/ePrivacy cookie banner & preferences modal (`insideNepalCookieConsent` in `localStorage`). Equal-prominence `Accept Necessary Only` and `Accept All`; optional categories unchecked by default; `Tab` focus trap & `Escape` close; reopened via `[data-open-cookie-settings]` in footer.
+- `assets/js/portal.js` — Renders `#portal-header` (including top-right `EN | नेपाली` toggle & `/` search), `#portal-sidebar` (live filter with **dynamic match counts** `#sidebarTotalCount` and per-group counts), right TOC with scroll-position **scrollspy** (`setupTocScrollSpy`), `#portal-prev-next`, `#portal-footer`, centralized page controllers (`mountHome`, `mountSection`, `mountDirectory`), and zero-reload PJAX soft router (`navigateSoft` + `popstate`).
+- `assets/js/reader.js` — `PortalReader` for `blog.html`, including empty/not-found fallback and dynamic JSON-LD.
 
-## Architecture
+### Content & Discovery (`content/`, root SEO)
+- `content/data/*.js` — Modular content registries (`guides.js`, `docs.js`, `news.js`, `culture.js`, `research.js`, `blogs.js`, `achievements.js`).
+- `content/docs/*.html`, `content/blogs/*.html`, `content/culture/*.html` — Canonical static HTML pages using `data-base="../.."` and `@graph` JSON-LD (`BreadcrumbList`, `TechArticle`/`HowTo`/`Article`, `FAQPage`).
+- `content/news/` & `content/achievements/` — Folder placeholders ready for standalone pages.
+- `research/*.html` & `travel/temples.html` — Legacy standalone decks/pages preserved intact (`travel/temples.html` uses `scripts/i18n.js`).
+- `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` — Search & AI citation endpoints.
 
-### Design System
-- **Brand:** "Inside Nabin" with custom gradient logo (IN monogram)
-- **Theme:** Purple/Indigo gradient throughout (`purple-600` to `indigo-600`)
-- **Font:** Poppins (Google Fonts)
-- **Styling:** Tailwind CSS CDN - no build process
-- **Layout:** Clean, professional, modern with curved elements and smooth animations
+---
 
-### Content Management
-All blog posts stored in `blogData` array (duplicated in `script.js`, `blog.js`, and `category.js`). Each post requires:
-- `id`, `title`, `excerpt`, `image`, `date`, `author`, `readTime`, `category`, `featured`
-- `content` (HTML string, only needed in `blog.js` for full article rendering)
+## Development & Invariants for Future AI Sessions
 
-To add/edit posts: Update array in **all three** JavaScript files.
-
-### URL Structure & Routing
-Blog posts use hash-based URLs (GitHub Pages compatible):
-- Pattern: `blog.html#article-title-slug`
-- Generated via `generateSlug()` - converts title to lowercase, hyphenated slug
-- Example: "Exploring the Hidden Temples" → `blog.html#exploring-the-hidden-temples`
-- `getSlugFromURL()` extracts slug from hash, with fallback to path for Apache servers
-- `.htaccess` provided for Apache hosting (not used on GitHub Pages)
-
-### Page Components
-
-**Home page:**
-- Hero with animated gradient blobs
-- About section with 3 feature cards
-- Featured blog posts (3 posts where `featured: true`)
-- Newsletter subscription section
-- Contact form with styled inputs
-- Professional footer
-
-**Blog detail page:**
-- Full article with rich content formatting
-- Category badge, author info, read time
-- Share buttons (social media)
-- Related posts (same category, max 2)
-- Prose styling for article content
-
-**Navigation:**
-- Fixed header with logo, nav links, CTA button
-- Mobile: Centered menu items, hamburger toggle
-- Purple gradient accents on hover states
-
-### JavaScript Functions
-
-**script.js:**
-- `generateSlug(title)` - Create URL-friendly slug
-- `renderFeaturedPosts()` - Display 3 featured posts with purple CTA buttons
-- `setupMobileMenu()` - Mobile navigation toggle
-- `setupContactForm()` - Form submission handler
-- `setupSmoothScroll()` - Anchor link smoothing
-- `setupNavbarScroll()` - Shadow effect on scroll
-- `addBlobAnimation()` - Inject CSS for hero blob animation
-
-**blog.js:**
-- `getSlugFromURL()` - Extract slug from pathname
-- `findBlogBySlug()` - Match slug to blog post
-- `renderBlogPost()` - Display full article with formatting
-- `renderRelatedPosts()` - Show 2 related articles
-- `showError()` - 404 state for invalid slugs
-
-**category.js:**
-- `getURLParameter()` - Parse `?category=X`
-- `renderCategoryHeader()` - Dynamic category header with icon and description
-- `renderBlogPosts()` - Filter and display by category with article count
-- `highlightActivePill()` - Mark active category in filter pills
-- Filter pills at top for quick category switching
-
-## Deployment
-
-Deployed via GitHub Pages from `master` branch. Push to `master` to deploy (rebuilds automatically in 1-2 minutes). CNAME file maintains custom domain.
-
-## External Resources
-
-- Tailwind CSS 3.x via CDN
-- Google Fonts: Inter font family
-- Font Awesome 6.4.0 CDN for icons
-- Unsplash for blog post images
+1. **No Build Tools / `file://` Safe:** Never introduce ES module `import/export` across scripts or npm build steps; keep `<script>` tags ordered (`config.js` -> `i18n.js` -> `registry.js` -> `content/data/*.js` -> `renderer.js` -> `consent.js`/`portal.js`).
+2. **Maintain Uniform UI Scaling:** All portal pages must use `<div class="portal-shell has-toc">`, `py-6`, `text-2xl sm:text-3xl` `<h1>`, and `grid sm:grid-cols-2 gap-4` for card grids.
+3. **Preserve Top-Navbar `EN | नेपाली` Toggle:** Keep language toggle in top-most navbar (`buildHeaderHTML` in `portal.js`), NOT inside the sidebar.
+4. **Preserve Dynamic Counts & State Cleanup:** Sidebar counts must reflect filtered matches dynamically; clear `.active` / `aria-current` and detach `tocScrollHandler` cleanly on transitions.
+5. **Preserve Cookie Consent & Legal Links:** Never add non-essential tracking prior to `PortalConsent` approval; keep `terms.html`, `privacy.html`, and `Cookie Settings` in `renderFooter()`.
+6. **Verify Before Finishing:** Validate all JS syntax, JSON-LD `@graph` parsing, `PortalRegistry` item resolution, `['others']` tag fallback, and relative HTML links.

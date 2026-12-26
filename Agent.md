@@ -1,77 +1,63 @@
-# Adding a New Blog Post
+# Adding Content to Inside Nepal
 
-This guide explains how to add a new blog post to the **Inside Nabin** project. Since this is a static, vanilla HTML/JS project, you will need to update a few different files manually to ensure your new post appears everywhere it should.
+This guide explains how to add a new **Help Guide**, **Technical Doc**, **Tech News**, **Cultural Reference**, **Research Playbook**, **Blog**, or **Achievement** to **Inside Nepal** (`blog.nabin-tiwari.com.np`).
+
+Because the architecture is loosely coupled, adding a new item only requires editing the matching registry under `content/data/` (and optionally adding a static HTML page under `content/<type>/` for maximum AEO/GEO/SEO indexing).
 
 ---
 
-## 1. Add the Content to `blogs.js`
+## 1. Register the Entry in `content/data/<type>.js`
 
-This is the most important step. All blog content is dynamically rendered on the detail page using the data stored here.
+Choose the matching data module:
+- `content/data/guides.js` (`category: 'guides'`)
+- `content/data/docs.js` (`category: 'docs'`)
+- `content/data/news.js` (`category: 'news'`)
+- `content/data/culture.js` (`category: 'culture'`)
+- `content/data/research.js` (`category: 'research'`)
+- `content/data/blogs.js` (`category: 'blogs'`)
+- `content/data/achievements.js` (`category: 'achievements'`)
 
-1. Open `blogs.js`.
-2. Add a new entry to the `blogData` object. 
-3. The key should be a URL-friendly slug (e.g., `'my-new-adventure'`). This slug will be used in the URL hash (e.g., `blog.html#my-new-adventure`).
-4. Fill in the `title`, `category`, `img`, and `content` properties.
-
-**Example:**
+**Example (Dynamic Reader Mode via `blog.html?id=...`):**
 ```javascript
-'my-new-adventure': {
-  title: 'My New Adventure',
-  category: 'Travel', // Choose: Technology, Travel, Food, or Lifestyle
-  img: 'https://images.unsplash.com/photo-123456789?w=800&h=400&fit=crop',
-  content: `
-    <p class="text-xl md:text-2xl text-slate-700 font-light leading-relaxed mb-8">
-      This is the introduction to my new post.
-    </p>
-    <p>Here is the main body of the article...</p>
-  `
-}
+PortalRegistry.register([
+  {
+    id: 'my-new-update',
+    title: 'Clear Title Here',
+    excerpt: 'Concise 1-2 sentence summary for cards, search, and meta description.',
+    category: 'news',
+    docType: 'Tech News',
+    region: 'Nepal / Global',
+    lastVerified: 'Dec 2026',
+    date: 'Dec 26, 2026',
+    readTime: '4 min read',
+    // Optional: if omitted or empty [], PortalRegistry automatically assigns ['others']
+    tags: ['dns', 'cloud'],
+    url: 'blog.html?id=my-new-update',
+    content: `
+      <p>Introduction paragraph.</p>
+      <h2>First Section</h2>
+      <p>Details appear in the center column and populate the right-hand TOC automatically.</p>
+    `
+  }
+]);
 ```
 
----
-
-## 2. Add a Card to `categories.html` (All Stories Page)
-
-To ensure users can find your post when browsing all articles:
-
-1. Open `categories.html`.
-2. Locate the `<div id="blog-grid">` section.
-3. Copy an existing `<article>` block and paste it into the grid.
-4. Update the following attributes:
-   - `data-category="..."`: Set this to the lowercase category name (e.g., `tech`, `travel`, `food`, or `lifestyle`) so the filter buttons work.
-   - `href="blog.html#your-slug"`: Update the absolute link covering the card.
-   - Image `src`: Update the cover image URL.
-   - The category pill tag text.
-   - The `<h3 >` title.
-   - The `<p>` description text.
+> **Automatic `others` Tag Rule:** If you omit `tags` or pass `tags: []` (common for general news), `PortalRegistry` automatically sets `tags: ['others']`.
 
 ---
 
-## 3. Add a Card to the Specific Category Page
+## 2. (Recommended for SEO & AI Citations) Create a Standalone Page
 
-If your new post is about "Technology", you should add it to the `tech.html` page.
-
-1. Open the relevant category page (e.g., `tech.html`, `travel.html`, `food.html`, `lifestyle.html`).
-2. Copy an existing `<article>` card inside the `<div class="grid gap-8">`.
-3. Update the image, title, description, and link (`href="blog.html#your-slug"`) just like you did in `categories.html`.
-
----
-
-## 4. (Optional) Add to "Latest Ripples" in `index.html`
-
-If you want your new post to be featured on the homepage:
-
-1. Open `index.html`.
-2. Find the "Latest Ripples" section (`<!-- Recent Posts Preview -->`).
-3. Replace one of the older `<article>` cards with a new card containing the details of your new post.
-4. Make sure to update the `href="blog.html#your-slug"` on the absolute anchor tag.
+For evergreen guides, sports blogs, cultural references, or technical documentation:
+1. Copy an existing canonical page (e.g., `content/docs/com-np-domain.html` or `content/blogs/nepal-cricket-icc-guide.html`).
+2. Keep `<body data-base="../.." data-section="<category>" data-item-id="<your-id>" data-page="doc">`.
+3. Update `<title>`, `<meta name="description">`, `<link rel="canonical">`, OpenGraph/Twitter tags, and the `@graph` JSON-LD (`BreadcrumbList`, `Article`/`TechArticle`/`HowTo`, and `FAQPage`).
+4. Set `url: 'content/<folder>/<your-slug>.html'` in `content/data/<type>.js`.
+5. If adding a new subfolder under `content/`, make sure `isSoftNavigable()` in `assets/js/portal.js` includes it if PJAX soft routing is desired.
+6. Add the canonical URL to `sitemap.xml`, `llms.txt`, and `llms-full.txt`.
 
 ---
 
-## 5. (Optional) Add to "More Ripples" in `blog.html`
+## 3. Optional Nepali Translation (`assets/js/i18n.js`)
 
-If you want the new post to appear at the bottom of other articles as a suggested read:
-
-1. Open `blog.html`.
-2. Find the "More Ripples" section at the bottom.
-3. Swap out one of the existing `<article>` cards with your new post details, updating the `href` appropriately.
+Add an entry in `ITEM_NP` inside `assets/js/i18n.js` keyed by your item `id`, plus `data-lang-en` / `data-lang-np` attributes on your HTML `<h1>` and subtitle so the top-navbar **`EN | नेपाली`** toggle translates your entry cleanly.

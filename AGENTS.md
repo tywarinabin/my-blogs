@@ -1,14 +1,14 @@
 # AGENTS.md
 
-Custom subagent definitions for "Inside Nabin" blog project.
+Custom subagent definitions and engineering conventions for the **Inside Nepal** (`blog.nabin-tiwari.com.np`) portal project.
 
 ## Overview
 
-Project uses vanilla JS + Tailwind CSS with no build process. All agents follow these constraints:
-- No npm dependencies
-- Direct file editing (Read/Edit/Write tools)
-- Test changes by opening HTML in browser
-- Maintain liquidmorphism design aesthetic
+Zero-build static knowledge portal using vanilla JS + Tailwind CSS (CDN) + `assets/css/portal.css`.
+All agents follow these constraints:
+- No npm dependencies or bundlers (must work directly in browser and GitHub Pages)
+- Direct file editing (`read_file` / `edit_file` / `write_file`)
+- Preserve uniform 3-column layout, fixed `96px` header, top-navbar `EN | नेपाली` toggle, dynamic sidebar counts, scrollspy TOC, PJAX routing, and GDPR cookie consent compliance
 
 ---
 
@@ -17,146 +17,37 @@ Project uses vanilla JS + Tailwind CSS with no build process. All agents follow 
 **Purpose:** Generate feature docs for new components/modules.
 
 **When triggered:**
-- After implementing new feature (blog post, page, component)
+- After implementing new feature (guide, blog, doc, module, or schema)
 - User explicitly requests documentation
-- Adding new category or routing logic
+- Adding new content type or routing logic
 
-**Deliverable:** Create `docs/<feature-name>.md` with:
-```markdown
-# Feature Name
-
-## Overview
-Brief summary (2-3 sentences)
-
-## Files
-- `file.html` - Purpose
-- `file.js` - Logic
-
-## Design Decisions
-- Why approach X over Y
-- Trade-offs considered
-
-## Usage Example
-\```html
-<!-- code snippet -->
-\```
-
-## Dependencies
-- External resources (CDN, fonts, etc)
-```
-
-**Process:**
-1. Read related HTML/JS files
-2. Identify feature scope and purpose
-3. Document routing, data structures, interactions
-4. Add usage examples
-5. Note any external dependencies
+**Deliverable:** Create/update `docs/<feature-name>.md` covering:
+- Overview, file map, design decisions, usage examples, and external dependencies.
 
 ---
 
 ## code-reviewer
 
-**Purpose:** Review code quality after implementation.
-
-**When triggered:**
-- After completing feature work
-- After refactoring
-- Before committing significant changes
+**Purpose:** Review code quality, security, and UI invariants after implementation.
 
 **Focus areas:**
-1. **Security:** XSS prevention, sanitization, CSP-friendly
-2. **Architecture:** Clean separation (content in categories.js, presentation in HTML, behavior in JS)
-3. **Accessibility:** Semantic HTML, proper ARIA, keyboard nav, screen reader support
-4. **Performance:** Image optimization, CDN usage, unnecessary DOM manipulation
-5. **Code quality:** DRY principle, short functions (<15 lines), shallow nesting (<3 levels)
-6. **Maintainability:** Consistent naming, no dead code, clear comments only where necessary
-
-**Deliverable:** Report with:
-- Issues found (categorized by severity)
-- Recommendations
-- Code snippets for fixes
-
-**Process:**
-1. Read changed files
-2. Check against SOLID principles and Onion Architecture (where applicable to JS modules)
-3. Verify no hardcoded values (use `categories` object)
-4. Ensure mobile responsiveness
-5. Validate liquidmorphism design consistency (glass-card, liquid-btn, blobs)
+1. **Security:** Use `PortalUI.escapeHTML()` and safe URL resolution; never inject unescaped user/data strings into `innerHTML`; preserve `PortalConsent` gating.
+2. **Architecture:** Keep config in `assets/js/config.js`, data in `content/data/*.js`, i18n in `assets/js/i18n.js`, rendering in `assets/js/renderer.js`, and shell/routing in `assets/js/portal.js`.
+3. **Layout & UX Consistency:**
+   - Verify `html { overflow-y: scroll; scrollbar-gutter: stable; font-size: 16px !important; }` and `body { overflow-x: clip; }`.
+   - Verify `#portal-header` remains `position: fixed` (`96px`) and sidebars stay sticky at `top: 96px`.
+   - Verify active states clear cleanly and empty states render with reset controls.
+4. **AEO / GEO / SEO:** Confirm valid JSON-LD (`@graph`), canonical URLs, `geo.region="NP"`, and updates to `sitemap.xml`, `llms.txt`, and `llms-full.txt`.
+5. **Accessibility & Mobile:** Keyboard `/` search, `Tab` modal focus trap, `Escape` close, ARIA attributes, and horizontal overflow protection on tables/code blocks.
 
 ---
 
-## Best Practices
-
-### Design System
-- Use existing `categories` object for all category metadata
-- Apply proper category classes: `badgeClass`, `textClass`, `bgClass`, `borderClass`
-- Maintain glass-card styling (backdrop-filter, rounded-3xl, hover effects)
-- Use Font Awesome icons with semantic meaning
-
-### Content Management
-- All blog posts stored in `posts` array in `categories.js`
-- Update `posts` array when adding new content (don't duplicate across files)
-- Use URL patterns: `blog.html#slug` or dedicated pages (`research/slug.html`)
-
-### Code Organization
-```
-index.html         → Home page
-categories.html    → All posts with filters
-[category].html    → Category-specific pages
-categories.js      → Single source of truth (posts + category metadata)
-script.js          → Home page interactions
-style.css          → Custom liquidmorphism styles
-```
-
-### Mobile-First
-- Use Tailwind responsive prefixes (`md:`, `lg:`)
-- Test hamburger menu functionality
-- Ensure touch targets ≥44px
-- Verify glass effects work on mobile Safari
-
----
-
-## Testing Checklist
-
-Before marking work complete:
-- [ ] Open HTML in browser
-- [ ] Test on mobile viewport (DevTools responsive mode)
-- [ ] Verify all links work
-- [ ] Check category filters function correctly
-- [ ] Validate glass effects render properly
-- [ ] Test keyboard navigation
-- [ ] Inspect hover states
-- [ ] Confirm external links open in new tab
-
----
-
-## Common Pitfalls
-
-1. **Hardcoded category styles:** Always use `categories[id].textClass` etc, never `text-blue-600` directly in blog card rendering
-2. **Duplicate data:** Update `categories.js` once, not multiple JS files
-3. **Build tools:** Never suggest webpack/vite/npm scripts — project runs directly
-4. **Over-engineering:** Prefer simple JS over frameworks/abstractions
-5. **Missing mobile styles:** Always include `md:` and `lg:` breakpoints in Tailwind classes
-
----
-
-## Agent Collaboration
-
-**Sequential workflow:**
-1. Implement feature (main Claude session)
-2. Review code (code-reviewer agent)
-3. Generate docs (code-documenter agent)
-
-**When to skip agents:**
-- Typo fixes
-- Copy changes
-- Single-line edits
-- CSS tweaks
-
----
-
-## Related Files
-- `CLAUDE.md` - Project instructions
-- `categories.js` - Data source of truth
-- `style.css` - Custom design system
-- `docs/` - Feature documentation (generated by code-documenter)
+## Related Files & Skills
+- `CLAUDE.md` — Primary AI project context & invariants
+- `README.md` — Human-readable project overview & file tree
+- `Agent.md` — Step-by-step guide for adding blogs, docs, news, culture, or achievements
+- `docs/portal-architecture.md` — Modular architecture specification
+- `.agents/skills/inside-nepal-content/SKILL.md` — Automated AEO/GEO/SEO content publishing workflow & canonical HTML template
+- `.agents/skills/inside-nepal-seo-audit/SKILL.md` — Automated AEO/GEO/SEO & layout-invariant audit workflow
+- `.claude/agents/nepal-content-publisher.md` — Publisher subagent definition
+- `.claude/agents/aeo-seo-auditor.md` — Auditor subagent definition
