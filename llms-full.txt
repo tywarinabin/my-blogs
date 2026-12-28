@@ -86,3 +86,17 @@ Key Facts:
 - SEE & NEB results require Symbol Number + BS Date of Birth on official `neb.gov.np` portals; Lok Sewa uses `psc.gov.np`.
 - National Identity Card (`donidcr.gov.np`) is a prerequisite for Nepal e-Passport (`nepalpassport.gov.np`) enrollment; Driving License applications use `dotm.gov.np`.
 
+---
+
+## 8. Nepal Telecom Report for Foreigners (NTC vs Ncell, Packs & USSD Codes)
+Canonical URL: https://blog.nabin-tiwari.com.np/content/docs/nepal-telecom-guide-foreigners.html
+Official Portals: https://www.ntc.net.np/ (Nepal Telecom), https://www.ncell.com.np/ (Ncell), https://www.nta.gov.np/ (NTA)
+
+Key Facts:
+- Carriers: Nepal Telecom (NTC / Namaste — widest rural/trekking coverage) and Ncell (strong urban 4G & TouristPro SIM/eSIM plans).
+- NTC USSD: Balance `*400#`, Pack Status `*1415*55#`, Buy Data/Voice/Night Packs `*1415#`, Recharge `*411*<PIN>#` / `*102*<PIN>#`, Own Number `*9#`, 4G `*444#`.
+- Ncell USSD: Balance `*101#` or `*901#`, Data/Night Packs `*17123#` or `*123#`, Voice Packs `*17118#`, Recharge `*102*<PIN>#` / `*122*<PIN>#`, Own Number `*103#`.
+- Standard PAYG Rates: ~NPR 1.50–2.05/min local calls and ~NPR 1.00/MB data (excl. tax; Ncell ~NPR 1.27/MB incl. tax). Always activate a pack before turning on mobile data.
+- Ncell TouristPro Bundles: Sprinter (7 days, NPR 595), Explorer (14 days, NPR 995), Voyager (28 days, NPR 1,995).
+
+

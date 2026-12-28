@@ -4,6 +4,20 @@
 
 PortalRegistry.register([
   {
+    id: 'nepal-telecom-guide-foreigners',
+    title: 'Nepal Telecom Report for Foreigners: SIM, Recharge, Data & Voice Packs, Night Plans & USSD Codes',
+    excerpt: 'Special report explaining how Nepali telecommunications work for tourists: NTC (Namaste) vs Ncell tourist SIMs/eSIMs, recharge methods, data/voice/night packs, PAYG rates, and balance check codes.',
+    category: 'news',
+    docType: 'Special Report',
+    region: 'Nepal / Global',
+    lastVerified: 'Dec 2026',
+    date: 'Dec 29, 2026',
+    readTime: '8 min read',
+    tags: ['telecom', 'ntc', 'ncell', 'sim-card', 'tourist-guide', 'data-plans'],
+    featured: true,
+    url: 'content/docs/nepal-telecom-guide-foreigners.html'
+  },
+  {
     id: 'np-dns-tls-best-practices-2026',
     title: 'Technical Note: Optimizing TLS & DNS Propagation for .np Domains',
     excerpt: 'Practical DNSSEC, Cloudflare CNAME flattening, and GitHub Pages apex-vs-subdomain configuration notes for Nepali webmasters.',

@@ -14,6 +14,7 @@
 - [Nepal Tech Issues & Infrastructure Troubleshooting Hub](https://blog.nabin-tiwari.com.np/content/docs/nepal-tech-issues-faq.html): ISP DNS caching fixes, CGNAT edge cases, local payment gateway webhooks, and CDN optimization. (Updated Dec 2026)
 - [Nepal Exam Portals Guide: SEE, NEB (+2), Lok Sewa & Entrance](https://blog.nabin-tiwari.com.np/content/docs/nepal-exams-results-portals.html): Official result checking, symbol numbers, and Lok Sewa Aayog workflows. (Updated Dec 2026)
 - [Nepal Digital Civic Services: e-Passport, NID, License & DoFE](https://blog.nabin-tiwari.com.np/content/docs/nepal-civic-digital-services.html): Pre-enrollment checklists for National ID, e-Passport, and DoTM driving licenses. (Updated Dec 2026)
+- [Nepal Telecom Report for Foreigners](https://blog.nabin-tiwari.com.np/content/docs/nepal-telecom-guide-foreigners.html): NTC (Namaste) vs Ncell tourist SIM/eSIM guide covering recharge methods, data/voice/night packs, PAYG rates, and USSD balance codes. (Updated Dec 2026)
 - [Complete Topic Directory](https://blog.nabin-tiwari.com.np/categories.html): Filterable index of all guides, docs, tech news, culture, research, blogs, and milestones.
 
 ## Sports & Cricket (Nepal & South Asia)
