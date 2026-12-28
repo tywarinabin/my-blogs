@@ -41,15 +41,18 @@ For every canonical page under `content/<folder>/<slug>.html` (start from `templ
    - Add `data-lang-en="..."` and `data-lang-np="..."` on `<h1>` and subtitle.
    - Include `<footer id="portal-footer"></footer>` (populated automatically by `portal.js` with Terms, Privacy, and Cookie Settings).
 
-## 3. Wire Registry, i18n, PJAX & Sitemaps
-1. Register the item in `content/data/<type>.js` via `PortalRegistry.register([...])`.
-2. Add Nepali `title` and `excerpt` translations in `ITEM_NP` inside `assets/js/i18n.js`.
-3. Confirm the subfolder (`docs|blogs|culture|news|achievements`) is matched in `isSoftNavigable()` in `assets/js/portal.js`.
-4. Add the canonical URL with `<lastmod>` to `sitemap.xml`, and add a summary entry to `llms.txt` and `llms-full.txt`.
+## 3. Wire Registry, Index/TOC Visibility, i18n, PJAX & Sitemaps
+1. Register the item in `content/data/<type>.js` via `PortalRegistry.register([...])` so it appears automatically in the left sidebar (`#portal-sidebar`), category hub (`section.html?cat=<type>`), and directory (`categories.html`).
+2. **Home Index & Featured Visibility:** If the new page is marked `featured: true`, verify `PortalRegistry.getFeatured(<limit>)` in `assets/js/portal.js` is high enough so it is **not** truncated off `#featured-items` on `index.html`. For flagship guides or special reports, also add a link under **Quick Nepal Links** in the right-hand TOC `<aside class="portal-toc">` on `index.html`.
+3. **Page TOC Scrollspy:** Confirm every standalone page includes `<ul id="portal-toc-list"></ul>` inside `<aside class="portal-toc">` and uses semantic `<h2>`/`<h3>` headings inside `<article class="doc-prose">` so the right-hand TOC auto-populates with scrollspy.
+4. Add Nepali `title` and `excerpt` translations in `ITEM_NP` inside `assets/js/i18n.js`.
+5. Confirm the subfolder (`docs|blogs|culture|news|achievements`) is matched in `isSoftNavigable()` in `assets/js/portal.js`.
+6. Add the canonical URL with `<lastmod>` to `sitemap.xml`, and add a summary entry to `llms.txt` and `llms-full.txt`.
 
 ## 4. Verify Before Finishing
 Run a Node check verifying:
 - `assets/js/*.js` and `content/data/*.js` parse and register cleanly (`PortalRegistry.getById('<id>')` exists).
+- If `featured: true`, `PortalRegistry.getFeatured(<limit>)` on `index.html` includes the new item (no silent cap truncation).
 - Untagged items normalize to `tags: ['others']`.
 - All JSON-LD `@graph` blocks parse via `JSON.parse`.
 - Every local `src` and `href` resolves on disk.

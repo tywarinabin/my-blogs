@@ -17,6 +17,8 @@ Before authoring any content:
    - `@graph` JSON-LD (`BreadcrumbList`, `Article`/`TechArticle`/`HowTo`, `FAQPage`, `spatialCoverage: Nepal`)
    - `robots`, `geo.region="NP"`, `canonical`, OpenGraph, and Twitter meta tags
    - `data-lang-en` / `data-lang-np` attributes + `ITEM_NP` entry in `assets/js/i18n.js`
-   - Registration in `content/data/<type>.js` (auto `['others']` tag fallback if tags omitted)
+   - Registration in `content/data/<type>.js` (auto `['others']` tag fallback if tags omitted) so it appears in `#portal-sidebar`, `section.html?cat=<type>`, and `categories.html`
+   - Home index visibility: if `featured: true`, verify `PortalRegistry.getFeatured(<limit>)` in `assets/js/portal.js` includes it (do not let the limit truncate new featured entries), and add flagship guides/reports to **Quick Nepal Links** in `index.html`'s right-hand `.portal-toc`
+   - Semantic `<h2>`/`<h3>` headings + `<ul id="portal-toc-list"></ul>` inside `<aside class="portal-toc">` so scrollspy TOC renders cleanly
    - Updates to `sitemap.xml`, `llms.txt`, and `llms-full.txt`
-5. Validate JS syntax, JSON-LD parsing, and local links before finishing.
+5. Validate JS syntax, JSON-LD parsing, `PortalRegistry.getFeatured(<limit>)` inclusion, and local links before finishing.

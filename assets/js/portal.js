@@ -485,7 +485,7 @@
 
   /* Centralized Page Controllers (eliminate inline page script duplication & support PJAX) */
   function mountHome() {
-    PortalUI.renderItems('featured-items', PortalRegistry.getFeatured(4), { basePath: '.' });
+    PortalUI.renderItems('featured-items', PortalRegistry.getFeatured(6), { basePath: '.' });
     PortalUI.renderSectionCards('section-cards', '.');
 
     const form = document.getElementById('portalRequestForm');
